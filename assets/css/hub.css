@@ -7737,3 +7737,50 @@ button.hero-step-card {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+
+/* === Unslop Craft & Calm Chrome Pass (2026-11-29) === */
+.pulse-dot,
+.pulse-glow,
+.b-pulse,
+.ch-pulse,
+.pulse-layer,
+.mock-cta-accent {
+  animation: none !important;
+}
+
+.hero-portal.hero-clean {
+  background: var(--bg-surface, #0f172a) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+.hero-headline {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+}
+
+.hero-headline-gradient {
+  background: none !important;
+  -webkit-text-fill-color: inherit !important;
+  color: inherit !important;
+}
+
+.btn-primary,
+.btn.btn-primary {
+  box-shadow: none !important;
+  font-weight: 500 !important;
+}
+
+.blog-article,
+.faq-card,
+.topic-card {
+  box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.utility-progress-pill,
+#utility-progress-text,
+.mock-score-pct {
+  font-variant-numeric: tabular-nums;
+}

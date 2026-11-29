@@ -565,64 +565,27 @@
 </nav>
 <!-- Hero Section -->
 <section class="hero-portal hero-clean" id="hero-landing">
-  <div class="hero-eyebrow">
-    <span class="pulse-dot"></span>
-    <span>100% Free · No Login Required · Updated for 2026</span>
+  <div class="hero-eyebrow" style="gap:8px;">
+    <span style="width:6px;height:6px;border-radius:999px;background:#38bdf8;display:inline-block;" aria-hidden="true"></span>
+    <span>Free · No sign-up · Updated Nov 2026</span>
   </div>
-  <h1 class="hero-headline">
-    Crack Your Next MuleSoft Interview — <br/>
-    <span class="hero-headline-gradient">320 Real Scenarios &amp; Live Labs</span>
+  <h1 class="hero-headline" style="text-align:left;max-width:820px;">
+    Crack Your Next MuleSoft Interview — 320 Real Scenarios &amp; Live Labs
   </h1>
-  <p class="hero-description">
-    <strong>What is this site?</strong> A free, all-in-one MuleSoft interview preparation &amp; hands-on practice workspace. Prepare for <strong>Developer, Senior, Tech Lead &amp; Architect</strong> interviews with real production Q&amp;As, an in-browser DataWeave 2.0 playground, CloudHub vCore sizing calculator, and timed mock interviews.
+  <p class="hero-description" style="text-align:left;max-width:740px;">
+    Production Q&amp;As for Developer, Senior, Tech Lead, and Architect interviews, paired with an in-browser DataWeave 2.0 playground, CloudHub vCore sizing calculator, and timed mock panels.
   </p>
 
-  <div class="hero-who-pills" aria-label="Who this site is built for">
-    <span class="hero-who-pill">💻 MuleSoft Developers</span>
-    <span class="hero-who-pill">🚀 Senior &amp; Tech Leads</span>
-    <span class="hero-who-pill">🏛️ Integration Architects</span>
-    <span class="hero-who-pill">⚡ Instant Browser Labs · Zero Sign-Up</span>
-  </div>
-
-  <!-- Primary CTA Row -->
-  <div class="hero-cta-row">
-    <a class="btn btn-primary hero-cta-btn" href="#mod-a" onclick="jumpToSectionTool('mod-a'); return false;">
-      <span>🚀 Start Learning (Module A)</span>
-    </a>
+  <!-- Primary + Secondary CTA Row (Quiet Chrome) -->
+  <div class="hero-cta-row" style="justify-content:flex-start;">
+    <button type="button" class="btn btn-primary hero-cta-btn" id="hero-mock-btn" onclick="openMockInterviewModal()">
+      <span>Start Timed Mock Interview</span>
+    </button>
     <button type="button" class="btn hero-cta-btn has-tooltip" id="hero-practice-btn" onclick="togglePracticeMode(true)" data-tooltip="Hides all answers so you can quiz yourself before revealing">
-      <span>🎯 Practice Mode (Hide Answers)</span>
+      <span>Practice Mode (Hide Answers)</span>
     </button>
-    <button type="button" class="btn hero-cta-btn has-tooltip" onclick="openDataWeaveModal()" data-tooltip="Open the interactive 26-scenario DataWeave 2.0 Playground">
-      <span>🧪 Open DW Playground</span>
-    </button>
-    <button type="button" class="btn hero-cta-btn mock-cta-accent has-tooltip" id="hero-mock-btn" onclick="openMockInterviewModal()" data-tooltip="Take a timed mock interview (5–15 Qs) with live countdown &amp; readiness scorecard">
-      <span>⏱️ Timed Mock Interview</span>
-    </button>
-  </div>
-
-  <!-- 1-Click Goal Onboarding Strip -->
-  <div class="hero-goal-label">👋 New here? Pick your goal to start in 1 click:</div>
-  <div class="hero-steps-grid" aria-label="Pick your goal to start in 1 click">
-    <button type="button" class="hero-step-card" onclick="jumpToSectionTool('mod-t')">
-      <span class="hero-step-num">1</span>
-      <span class="hero-step-body">
-        <span class="hero-step-title">⚡ Interview Tomorrow? (Rapid Prep)</span>
-        <span class="hero-step-desc">Jump straight to the 16-topic Quick Reference Cheat Sheet, top interview traps &amp; 30-min checklist.</span>
-      </span>
-    </button>
-    <button type="button" class="hero-step-card" onclick="openDataWeaveModal()">
-      <span class="hero-step-num">2</span>
-      <span class="hero-step-body">
-        <span class="hero-step-title">🧪 Practice DataWeave &amp; Live Labs</span>
-        <span class="hero-step-desc">Run 26 DataWeave 2.0 scripts in-browser, auto-generate DW from JSON/XML, or size workers in the vCore Calculator.</span>
-      </span>
-    </button>
-    <button type="button" class="hero-step-card" onclick="openMockInterviewModal()">
-      <span class="hero-step-num">3</span>
-      <span class="hero-step-body">
-        <span class="hero-step-title">🎯 Test Yourself (Timed Mock Panel)</span>
-        <span class="hero-step-desc">Take a 5–15 question timed mock interview with live countdown, self-grading &amp; readiness scorecard.</span>
-      </span>
+    <button type="button" class="btn btn-outline hero-cta-btn" onclick="openDataWeaveModal()">
+      <span>Open DW Playground</span>
     </button>
   </div>
 
