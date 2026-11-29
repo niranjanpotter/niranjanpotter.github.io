@@ -11,7 +11,7 @@
     "elementId": "mod-a-q2",
     "title": "What is API-led connectivity and why did you use it?",
     "tag": "Q2",
-    "answer": "API-led organizes integrations into 3 reusable layers eliminating point-to-point coupling:\nLAYER PURPOSE ENTERPRISE EXAMPLE\nXAPI —\nExperience\nChannel-specific auth + validation + response\nformatting\naccmain-empdsk-xapi — employee\ndesktop channel\nPAPI — Process Business orchestration, parallel calls, async\npatterns\nbilling-inquiry-papi — SAP + DynamoDB\nin parallel\nSAPI — System Reusable backend access — one per system sap-sapi reused by 4 PAPIs ="
+    "answer": "API-led organizes integrations into 3 reusable layers eliminating point-to-point coupling:\nLAYER PURPOSE ENTERPRISE EXAMPLE\nXAPI —\nExperience\nChannel-specific auth + validation + response\nformatting\ncustomer-portal-xapi — employee\ndesktop channel\nPAPI — Process Business orchestration, parallel calls, async\npatterns\norder-fulfillment-papi — SAP + DynamoDB\nin parallel\nSAPI — System Reusable backend access — one per system sap-sapi reused by 4 PAPIs ="
   },
   {
     "id": 2,
@@ -438,14 +438,14 @@
     "elementId": "mod-q-q0",
     "title": "What naming conventions do you follow across API layers and Mule projects?",
     "tag": "STD",
-    "answer": "ELEMENT CONVENTION EXAMPLE\nFlow names kebab-case + HTTP method get-billing-inquiry-flow\nSub-flows descriptive + suffix validate-request-sub-flow\nVariables camelCase correlationId, sapResponse\nConfig properties dot-notation sap.billing.host, mq.queue.preferences\nRAML types PascalCase BillingResponse, CustomerAccount\nR 📝 DataWeave 2.0 Reference\nOPERATOR EXAMPLE RESULT / USE\nmap payload map (item) -> {id: item.accountId} Transform each element. Retu"
+    "answer": "ELEMENT CONVENTION EXAMPLE\nFlow names kebab-case + HTTP method get-orders-inquiry-flow\nSub-flows descriptive + suffix validate-request-sub-flow\nVariables camelCase correlationId, sapResponse\nConfig properties dot-notation sap.billing.host, mq.queue.preferences\nRAML types PascalCase BillingResponse, CustomerAccount\nR 📝 DataWeave 2.0 Reference\nOPERATOR EXAMPLE RESULT / USE\nmap payload map (item) -> {id: item.accountId} Transform each element. Retu"
   },
   {
     "id": 63,
     "elementId": "mod-q-q1",
     "title": "Describe your Billing Inquiry flow end to end.",
     "tag": "Q1",
-    "answer": "📋 BILLING INQUIRY FLOW — GET /BILLING/INQUIRY\n1.Salesforce Employee Desktop calls customer-billing-xapi with OAuth token\n2.XAPI validates Client ID policy → calls billing-inquiry-papi\n3.PAPI uses Scatter-Gather to call SAP Billing SAPI + DynamoDB Preferences SAPI in parallel\n4.SAP SAPI: HTTP OData call → returns XML with billing details, charges, contract info\n5.DynamoDB SAPI: HTTP + SigV4 → returns customer display preferences\n6.DataWeave merges"
+    "answer": "📋 ORDER INQUIRY FLOW — GET /BILLING/INQUIRY\n1.Salesforce Employee Desktop calls customer-billing-xapi with OAuth token\n2.XAPI validates Client ID policy → calls order-fulfillment-papi\n3.PAPI uses Scatter-Gather to call SAP Billing SAPI + DynamoDB Preferences SAPI in parallel\n4.SAP SAPI: HTTP OData call → returns XML with billing details, charges, contract info\n5.DynamoDB SAPI: HTTP + SigV4 → returns customer display preferences\n6.DataWeave merges"
   },
   {
     "id": 64,

@@ -80,14 +80,14 @@
                      ▼                    ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │  XAPI (Experience Layer)  — per channel                         │
-│  billing-inquiry-empdsk-xapi  |  billing-inquiry-mobile-xapi    │
+│  orders-portal-xapi  |  orders-inquiry-mobile-xapi    │
 │  [Auth + Validation + Channel-specific response formatting]     │
 └───────────────────────────┬─────────────────────────────────────┘
                             │  Internal Client ID
                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │  PAPI (Process Layer)  — business orchestration                 │
-│  billing-inquiry-papi                                           │
+│  order-fulfillment-papi                                           │
 │  [Scatter-Gather: calls SAP-SAPI + DynamoDB-SAPI in PARALLEL]   │
 └───────────┬──────────────────────────┬──────────────────────────┘
             │                          │

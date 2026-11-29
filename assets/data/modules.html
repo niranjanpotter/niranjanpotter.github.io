@@ -3146,7 +3146,7 @@ status: vars.httpStatus,
 errorCode: "SAP_TIMEOUT",
 message: "Upstream SAP system unavailable",
 details: error.description,
-apiName: "billing-inquiry-xapi",
+apiName: "orders-portal-xapi",
 apiVersion: "v2.0.0"
 }</code><button type="button" class="code-copy-btn" aria-label="Copy code snippet to clipboard">📋 Copy</button></pre>
 </div>
@@ -4375,7 +4375,7 @@ apiVersion: "v2.0.0"
 <div class="table-scroll"><table class="responsive-table doc-table">
 <thead><tr><th>ELEMENT</th><th>CONVENTION</th><th>EXAMPLE</th></tr></thead>
 <tbody>
-<tr><td data-label="ELEMENT">Flow names</td><td data-label="CONVENTION">kebab-case + HTTP method</td><td data-label="EXAMPLE"><code>get-billing-inquiry-flow</code></td></tr>
+<tr><td data-label="ELEMENT">Flow names</td><td data-label="CONVENTION">kebab-case + HTTP method</td><td data-label="EXAMPLE"><code>get-orders-inquiry-flow</code></td></tr>
 <tr><td data-label="ELEMENT">Sub-flows</td><td data-label="CONVENTION">descriptive + suffix</td><td data-label="EXAMPLE"><code>validate-request-sub-flow</code></td></tr>
 <tr><td data-label="ELEMENT">Variables</td><td data-label="CONVENTION">camelCase</td><td data-label="EXAMPLE"><code>correlationId</code>, <code>sapResponse</code></td></tr>
 <tr><td data-label="ELEMENT">Config properties</td><td data-label="CONVENTION">dot-notation</td><td data-label="EXAMPLE"><code>sap.billing.host</code>, <code>mq.queue.preferences</code></td></tr>
@@ -4408,9 +4408,9 @@ apiVersion: "v2.0.0"
 <div class="answer-drawer-inner">
 <div class="answer-body-content">
 <div class="answer-badge-tag"><span class="badge badge-success">✓ ANSWER</span></div>
-<p class="doc-p">📋  BILLING INQUIRY FLOW — GET /BILLING/INQUIRY</p>
+<p class="doc-p">📋  ORDER INQUIRY FLOW — GET /BILLING/INQUIRY</p>
 <div class="doc-step-item"><span class="step-num">1.</span><span>Salesforce Employee Desktop calls customer-billing-xapi with OAuth token</span></div>
-<div class="doc-step-item"><span class="step-num">2.</span><span>XAPI validates Client ID policy → calls billing-inquiry-papi</span></div>
+<div class="doc-step-item"><span class="step-num">2.</span><span>XAPI validates Client ID policy → calls order-fulfillment-papi</span></div>
 <div class="doc-step-item"><span class="step-num">3.</span><span>PAPI uses Scatter-Gather to call SAP Billing SAPI + DynamoDB Preferences SAPI in parallel</span></div>
 <div class="doc-step-item"><span class="step-num">4.</span><span>SAP SAPI: HTTP OData call → returns XML with billing details, charges, contract info</span></div>
 <div class="doc-step-item"><span class="step-num">5.</span><span>DynamoDB SAPI: HTTP + SigV4 → returns customer display preferences</span></div>
@@ -9475,14 +9475,14 @@ zipCode: install.ns0#PremiseDetails?-ns0#PostalCode default ""
                      ▼                    ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │  XAPI (Experience Layer)  — per channel                         │
-│  billing-inquiry-empdsk-xapi  |  billing-inquiry-mobile-xapi    │
+│  orders-portal-xapi  |  orders-inquiry-mobile-xapi    │
 │  [Auth + Validation + Channel-specific response formatting]     │
 └───────────────────────────┬─────────────────────────────────────┘
                             │  Internal Client ID
                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │  PAPI (Process Layer)  — business orchestration                 │
-│  billing-inquiry-papi                                           │
+│  order-fulfillment-papi                                           │
 │  [Scatter-Gather: calls SAP-SAPI + DynamoDB-SAPI in PARALLEL]   │
 └───────────┬──────────────────────────┬──────────────────────────┘
             │                          │

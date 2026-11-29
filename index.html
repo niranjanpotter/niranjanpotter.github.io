@@ -697,112 +697,9 @@
 <div class="battleboard-section">
 <div class="battleboard-grid">
 <!-- Positive Column -->
-<div class="battleboard-col positive-col">
-<div class="battleboard-header">
-<div class="bb-header-icon">✅</div>
-<div class="bb-header-text">
-<h3 class="bb-title">KILLER PHRASES TO USE</h3>
-<span class="bb-subtitle">Signals Senior &amp; Architect Maturity</span>
-</div>
-</div>
-<ul class="battleboard-list">
-<li class="bb-item">
-<span class="bb-bullet">⚡</span>
-<div class="bb-content">
-<strong>"API-led connectivity with strict boundary separation"</strong>
-<p>Shows you understand decoupled architecture across Experience, Process, and System APIs.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">⚡</span>
-<div class="bb-content">
-<strong>"5M+ monthly API calls with 99.9% uptime SLA"</strong>
-<p>Grounds your answers in high-volume enterprise reality, not academic theory.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">⚡</span>
-<div class="bb-content">
-<strong>"95% MUnit branch coverage with all externals strictly mocked"</strong>
-<p>Demonstrates engineering discipline, CI/CD quality gates, and automated test rigor.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">⚡</span>
-<div class="bb-content">
-<strong>"SAP S/4HANA OData integration with idempotent queues &amp; DLQs"</strong>
-<p>Highlights enterprise ERP integration depth, manual ACK patterns, and poison message handling.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">⚡</span>
-<div class="bb-content">
-<strong>"Zero-downtime rolling deployments via CloudHub 2.0 Ingress"</strong>
-<p>Shows modern containerized CloudHub 2.0 (EKS) deployment and traffic-shifting knowledge.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">⚡</span>
-<div class="bb-content">
-<strong>"CorrelationId-based distributed end-to-end tracing via Splunk"</strong>
-<p>Proves you design for observability and production root-cause diagnostics.</p>
-</div>
-</li>
-</ul>
-</div>
-<!-- Negative Column -->
-<div class="battleboard-col negative-col">
-<div class="battleboard-header">
-<div class="bb-header-icon">❌</div>
-<div class="bb-header-text">
-<h3 class="bb-title">CAREER TRAPS — NEVER SAY THESE</h3>
-<span class="bb-subtitle">Instant Junior / Low-Impact Red Flags</span>
-</div>
-</div>
-<ul class="battleboard-list">
-<li class="bb-item">
-<span class="bb-bullet">🚫</span>
-<div class="bb-content">
-<strong>"I just follow what the team or lead tells me to do"</strong>
-<p class="bb-warn">Red flag: Shows zero technical ownership or architectural initiative.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">🚫</span>
-<div class="bb-content">
-<strong>"I'm not really sure, but I think that's how it works..."</strong>
-<p class="bb-warn">Red flag: Erodes confidence. If unsure, pivot to first-principles reasoning.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">🚫</span>
-<div class="bb-content">
-<strong>"I haven't used that connector or feature yet"</strong>
-<p class="bb-warn">Red flag: Better to say "While my primary production focus was SAP and DynamoDB, the protocol patterns (OData, REST, SDK) are identical."</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">🚫</span>
-<div class="bb-content">
-<strong>"It was mostly just basic CRUD operations"</strong>
-<p class="bb-warn">Red flag: Trivializes enterprise engineering and undercuts your perceived value.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">🚫</span>
-<div class="bb-content">
-<strong>"I only worked on a small isolated piece of the project"</strong>
-<p class="bb-warn">Red flag: Signals a siloed mindset instead of end-to-end platform awareness.</p>
-</div>
-</li>
-<li class="bb-item">
-<span class="bb-bullet">🚫</span>
-<div class="bb-content">
-<strong>"Error handling and security was configured by another team"</strong>
-<p class="bb-warn">Red flag: Senior developers and architects own resilience and zero-trust security.</p>
-</div>
-</li>
-</ul>
+<div class="battleboard-col positive-col" style="grid-column:1/-1;padding:16px 20px;">
+  <p class="doc-p" style="margin:0 0 8px 0;"><strong>What interviewers listen for:</strong> Frame every answer around concrete architecture and metrics — e.g., <em>"API-led separation across XAPI/PAPI/SAPI"</em>, <em>"5M+ monthly calls at 99.9% SLA"</em>, <em>"95% MUnit coverage with mocked externals"</em>, and <em>"CloudHub 2.0 zero-downtime rolling deploys with CorrelationId tracing"</em>.</p>
+  <p class="doc-p" style="margin:0;opacity:0.85;"><strong>Avoid red-flag phrasing:</strong> Skip passive or vague lines like <em>"I just followed the lead"</em>, <em>"I only did basic CRUD"</em>, or <em>"security was handled by another team"</em> — instead tie every layer back to resiliency, idempotency, and end-to-end ownership.</p>
 </div>
 </div>
 </div>
@@ -1180,11 +1077,11 @@
 <p class="doc-p">Experience</p>
 <p class="doc-p">Channel-specific auth + validation + response</p>
 <p class="doc-p">formatting</p>
-<p class="doc-p">accmain-empdsk-xapi — employee</p>
+<p class="doc-p">customer-portal-xapi — employee</p>
 <p class="doc-p">desktop channel</p>
 <p class="doc-p">PAPI — Process Business orchestration, parallel calls, async</p>
 <p class="doc-p">patterns</p>
-<p class="doc-p">billing-inquiry-papi — SAP + DynamoDB</p>
+<p class="doc-p">order-fulfillment-papi — SAP + DynamoDB</p>
 <p class="doc-p">in parallel</p>
 <p class="doc-p">SAPI — System Reusable backend access — one per system sap-sapi reused by 4 PAPIs = 75% code</p>
 <p class="doc-p">reduction</p>
