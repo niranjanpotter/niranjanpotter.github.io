@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MuleSoft 320 Interview Q&amp;As &amp; Topic Study Guides</title>
+    <link>https://niranjanpotter.github.io/</link>
+    <atom:link href="https://niranjanpotter.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>320 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 45 deep-dive topic modules.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 10:00:00 +0000</lastBuildDate>
+    <item>
+      <title>MuleSoft 320 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
+      <link>https://niranjanpotter.github.io/</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Interactive MuleSoft interview preparation hub with 320 real-world scenarios across 46 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
+    </item>
+    <item>
+      <title>Advanced DataWeave 2.0 Functions &amp; Real-World Transformations — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>lookup() constraints, mapObject vs pluck, dynamic property resolution, FlatFile FFD schemas, and streaming performance.</description>
+    </item>
+    <item>
+      <title>Advanced DataWeave Transformations &amp; Scripts — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.</description>
+    </item>
+    <item>
+      <title>Advanced MuleSoft Topics (Java 17, Agentforce AI) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/advanced-mulesoft-topics-java-17-agentforce-ai.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/advanced-mulesoft-topics-java-17-agentforce-ai.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Java 17 upgrade traps, Anypoint Code Builder vs Studio, Parent POM governance, and MuleSoft AI + Agentforce integration.</description>
+    </item>
+    <item>
+      <title>Anypoint MQ Deep Dive (Queues, Exchanges, DLQ) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/anypoint-mq-deep-dive-queues-exchanges-dlq.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/anypoint-mq-deep-dive-queues-exchanges-dlq.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Queue vs Exchange fan-out, MANUAL ack mode, idempotency with ObjectStore, cross-region disaster recovery, and VM comparison.</description>
+    </item>
+    <item>
+      <title>Anypoint Platform &amp; API Governance Masterclass — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/anypoint-platform-api-governance-masterclass.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/anypoint-platform-api-governance-masterclass.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Exchange lifecycle, Dedicated Load Balancer with VPC, node clustering failover, autodiscovery internals, and policy execution.</description>
+    </item>
+    <item>
+      <title>Architect: MuleSoft vs Competitors &amp; Objection Handling — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/architect-mulesoft-vs-competitors-objection-handling.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/architect-mulesoft-vs-competitors-objection-handling.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Comparing MuleSoft vs Boomi, Informatica IDMC, Apigee, Azure &amp; Kafka; handling 'Too Expensive' objection, TCO &amp; value model, and POC framework.</description>
+    </item>
+    <item>
+      <title>CloudHub 1.0 vs 2.0 &amp; Technical Lead Topics — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/cloudhub-1-0-vs-2-0-technical-lead-topics.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/cloudhub-1-0-vs-2-0-technical-lead-topics.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Shared spaces vs Private spaces, Ingress controllers, SLB vs DLB, vCore sizing formula, and zero-downtime rolling updates.</description>
+    </item>
+    <item>
+      <title>CloudHub &amp; Infrastructure Topology Deep Dive — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/cloudhub-infrastructure-topology-deep-dive.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/cloudhub-infrastructure-topology-deep-dive.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Horizontal vs vertical scaling, 100MB log limits, property encryption, persistent queues, and Maven CI/CD.</description>
+    </item>
+    <item>
+      <title>DataWeave 2.0 Reference &amp; Core Operators — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/dataweave-2-0-reference-core-operators.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-reference-core-operators.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Core functions, map, filter, reduce, groupBy, pluck, flatten, null safe navigation, default values, and PII masking.</description>
+    </item>
+    <item>
+      <title>20 Production Scenario Questions &amp; Cross-Questions (S1-S20) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-20-production-scenario-questions-cross-questions-s1-s20.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-20-production-scenario-questions-cross-questions-s1-s20.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>20 deep real-world production incident battlecards: SAP 500s, MQ duplicates, 10x traffic spikes, dual-write consistency, and 800ms DW bottlenecks.</description>
+    </item>
+    <item>
+      <title>2026 AI Agentforce, MCP &amp; Autonomous Agent Networks — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-2026-ai-agentforce-mcp-autonomous-agent-networks.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-2026-ai-agentforce-mcp-autonomous-agent-networks.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Scenario-based MuleSoft interview questions and architecture deep dive for 2026 AI Agentforce, MCP &amp; Autonomous Agent Networks.</description>
+    </item>
+    <item>
+      <title>2026 Modern Tech: Agentforce AI, MCP &amp; Snowflake — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-2026-modern-tech-agentforce-ai-mcp-snowflake.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-2026-modern-tech-agentforce-ai-mcp-snowflake.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>MuleSoft AI capabilities, Model Context Protocol (MCP) tool hosting, Terraform for API Manager policies, and Snowflake Batch loaders.</description>
+    </item>
+    <item>
+      <title>Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB &amp; gRPC) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-advanced-enterprise-connectors-snowflake-servicenow-workday-cos.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-advanced-enterprise-connectors-snowflake-servicenow-workday-cos.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Scenario-based MuleSoft interview questions and architecture deep dive for Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB &amp; gRPC).</description>
+    </item>
+    <item>
+      <title>API-led Connectivity Deep Dive (RAML, Policies) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-api-led-connectivity-deep-dive-raml-policies.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-api-led-connectivity-deep-dive-raml-policies.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>RAML 1.0 vs OAS 3.0, API Autodiscovery, API Manager policies (Client ID, Rate Limiting, JWT Validation), and Exchange assets.</description>
+    </item>
+    <item>
+      <title>Architect: Client Communication &amp; Stakeholder Alignment — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-architect-client-communication-stakeholder-alignment.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-architect-client-communication-stakeholder-alignment.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Translating technical concepts into plain English, 5 steps to deliver bad news, executive presentation scripts, and Jargon Buster.</description>
+    </item>
+    <item>
+      <title>Architect: How to Explain So Clients &amp; Interviewers Are Happy — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-architect-how-to-explain-so-clients-interviewers-are-happy.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-architect-how-to-explain-so-clients-interviewers-are-happy.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>What interviewers vs clients listen for, 5-step explanation framework, weak vs best side-by-side answers, and confidence phrase bank.</description>
+    </item>
+    <item>
+      <title>Architect: Masterclass Interview Q&amp;A (A1 to A19) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-architect-masterclass-interview-q-a-a1-to-a19.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-architect-masterclass-interview-q-a-a1-to-a19.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>19 enterprise architect questions: Sync vs Async, Sizing &amp; Scaling, CCoE &amp; Governance, Disaster Recovery, Deprecation, and Security.</description>
+    </item>
+    <item>
+      <title>Architect: Requirement Gathering &amp; Discovery Framework — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-architect-requirement-gathering-discovery-framework.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-architect-requirement-gathering-discovery-framework.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>8-part client discovery framework, discovery questionnaire, workshop agenda, delivery delighters, and sign-off checklist.</description>
+    </item>
+    <item>
+      <title>AWS Integration Patterns (S3, SQS, DynamoDB) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>AWS SigV4, S3 createObject, DynamoDB queries, SQS vs Anypoint MQ, and visibility timeout tuning.</description>
+    </item>
+    <item>
+      <title>B2B Integration, EDI (X12/EDIFACT) &amp; Partner Manager — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-b2b-integration-edi-x12-edifact-partner-manager.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-b2b-integration-edi-x12-edifact-partner-manager.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Scenario-based MuleSoft interview questions and architecture deep dive for B2B Integration, EDI (X12/EDIFACT) &amp; Partner Manager.</description>
+    </item>
+    <item>
+      <title>Batch Processing Deep Dive — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-batch-processing-deep-dive.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-batch-processing-deep-dive.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Input, Process, and On Complete phases, Batch Aggregator sizing, maxFailedRecords, and commit rollbacks.</description>
+    </item>
+    <item>
+      <title>Choice Router, First Successful &amp; Async Scopes — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-choice-router-first-successful-async-scopes.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-choice-router-first-successful-async-scopes.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Conditional routing, fallback execution, async fire-and-forget, and thread pool handover.</description>
+    </item>
+    <item>
+      <title>Core Connectors &amp; Protocols (HTTP, DB, JMS, Kafka, VM) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-core-connectors-protocols-http-db-jms-kafka-vm.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-core-connectors-protocols-http-db-jms-kafka-vm.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Mule Event structure, repeatable streaming, Database connection pooling, JMS vs Anypoint MQ vs Kafka, and VM Queues.</description>
+    </item>
+    <item>
+      <title>Enterprise Utility &amp; Energy Platform Deep Dive — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-enterprise-utility-energy-platform-deep-dive.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-enterprise-utility-energy-platform-deep-dive.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Full enterprise case study: 5M customers, 44 APIs, SAP S/4HANA billing, DynamoDB preferences, 55% latency drop.</description>
+    </item>
+    <item>
+      <title>Error Handling Deep Dive (Continue vs Propagate) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-error-handling-deep-dive-continue-vs-propagate.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-error-handling-deep-dive-continue-vs-propagate.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>On Error Continue vs Propagate, Try scope, standard error types, SAPI→PAPI→XAPI error bubbling, and standardized JSON error payloads.</description>
+    </item>
+    <item>
+      <title>ForEach &amp; Parallel ForEach Scopes — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-foreach-parallel-foreach-scopes.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-foreach-parallel-foreach-scopes.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Sequential vs parallel record processing, exception isolation, payload mutability, and memory impact.</description>
+    </item>
+    <item>
+      <title>Global Consulting Interview Questions (PWC, Deloitte, Hexaware) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Parallel ForEach sequential trick, governor limit avoidance, IDoc vs RFC, correlation propagation, and dynamic routing.</description>
+    </item>
+    <item>
+      <title>Interview Day Strategy &amp; STAR Method — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-interview-day-strategy-star-method.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-interview-day-strategy-star-method.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>STAR framework execution, 30-minute pre-interview checklist, handling unknown questions, and salary negotiation tactics.</description>
+    </item>
+    <item>
+      <title>Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 &amp; Retry Traps) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-late-2026-scenarios-mule-4-13-dw-util-jwt-tls-502-retry-traps.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-late-2026-scenarios-mule-4-13-dw-util-jwt-tls-502-retry-traps.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Fresh Oct–Nov 2026 scenarios: Until Successful non-retriable 4xx traps, STREAM_MAXIMUM_SIZE_EXCEEDED, DataWeave 2.13 native JWT &amp; JDK 17 JPMS fixes, Oct 31 TL</description>
+    </item>
+    <item>
+      <title>Live Whiteboard Architecture Guide &amp; Scripts — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-live-whiteboard-architecture-guide-scripts.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-live-whiteboard-architecture-guide-scripts.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Step-by-step whiteboard drawing formula, exact verbal walkthrough scripts, and phrases that demonstrate enterprise seniority.</description>
+    </item>
+    <item>
+      <title>MUnit Testing Framework &amp; Mocking — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-munit-testing-framework-mocking.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-munit-testing-framework-mocking.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Unit testing flows, mocking external HTTP/SAP/DB calls, testing 500 error scenarios, scheduler sub-flows, and SonarQube CI/CD gates.</description>
+    </item>
+    <item>
+      <title>OAuth 2.0 &amp; JWT Bearer Token Flow — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-oauth-2-0-jwt-bearer-token-flow.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-oauth-2-0-jwt-bearer-token-flow.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Connected App setup, X.509 certificate generation, zero-downtime key rotation, and multi-environment setup.</description>
+    </item>
+    <item>
+      <title>ObjectStore Deep Dive (OSv2, TTL, Watermarking) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-objectstore-deep-dive-osv2-ttl-watermarking.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-objectstore-deep-dive-osv2-ttl-watermarking.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Object Store v2 in CloudHub, TTL expiration, watermarking for incremental syncs, and Cache scope comparison.</description>
+    </item>
+    <item>
+      <title>Platform Events &amp; Change Data Capture (CDC) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-platform-events-change-data-capture-cdc.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-platform-events-change-data-capture-cdc.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Event replay channels, 72-hour retention, duplicate event deduplication, and CDC vs Platform Events.</description>
+    </item>
+    <item>
+      <title>Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry.</description>
+    </item>
+    <item>
+      <title>Production Best Practices &amp; Naming Standards — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-production-best-practices-naming-standards.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-production-best-practices-naming-standards.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Parent POM / BOM inheritance, secure property encryption, environmental config, and flow naming conventions.</description>
+    </item>
+    <item>
+      <title>Production Scenario Solutions &amp; Architecture Trade-offs — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-production-scenario-solutions-architecture-trade-offs.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-production-scenario-solutions-architecture-trade-offs.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Real-world incident mitigation, high-throughput large payload handling, batch restart recovery, and unmanaged API security.</description>
+    </item>
+    <item>
+      <title>Quick Reference Interview Cheat Sheet — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-quick-reference-interview-cheat-sheet.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-quick-reference-interview-cheat-sheet.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>High-yield rapid review: 30 critical one-liner definitions and standard interview answers.</description>
+    </item>
+    <item>
+      <title>Real Interview Q&amp;A Collection (Global Companies) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-real-interview-q-a-collection-global-companies.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-real-interview-q-a-collection-global-companies.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Real interview questions asked by Fortune 500 enterprises, banks, and major SI consultancies.</description>
+    </item>
+    <item>
+      <title>Salesforce Connector &amp; Bulk API 2.0 — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-salesforce-connector-bulk-api-2-0.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-salesforce-connector-bulk-api-2-0.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>SOQL operations, Upsert with External IDs, Bulk API v2, and Salesforce governor limits handling.</description>
+    </item>
+    <item>
+      <title>SAP + Salesforce End-to-End Integration — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-sap-salesforce-end-to-end-integration.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-sap-salesforce-end-to-end-integration.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Bidirectional sync, infinite loop prevention, SAP downtime resiliency, and dead-letter queues.</description>
+    </item>
+    <item>
+      <title>Scatter-Gather Router Deep Dive — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-scatter-gather-router-deep-dive.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-scatter-gather-router-deep-dive.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Multithreaded parallel calls, composite routing, output payload structure, and partial route failure handling.</description>
+    </item>
+    <item>
+      <title>Top 20 Interview Traps &amp; Senior Corrections (T1-T20) — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-top-20-interview-traps-senior-corrections-t1-t20.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-top-20-interview-traps-senior-corrections-t1-t20.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>20 classic trap questions where junior candidates fail and how senior engineers answer with precision.</description>
+    </item>
+    <item>
+      <title>Until Successful Scope &amp; Resiliency — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-until-successful-scope-resiliency.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-until-successful-scope-resiliency.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Retry frequency, exponential backoff, exhausted retry handling, and reconnection strategies.</description>
+    </item>
+    <item>
+      <title>Senior Java &amp; MuleSoft Technical Interview Mastery — MuleSoft Interview Q&amp;A (2026)</title>
+      <link>https://niranjanpotter.github.io/topics/senior-java-mulesoft-technical-interview-mastery.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/senior-java-mulesoft-technical-interview-mastery.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Production-tested 5–10 years senior engineering &amp; lead level interview preparation covering Java memory &amp; OOP foundations, Mule 4 reactive event internals, ba</description>
+    </item>
+  </channel>
+</rss>
