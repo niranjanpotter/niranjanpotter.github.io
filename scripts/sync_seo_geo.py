@@ -163,15 +163,26 @@ def write_sitemap(topics: list[dict]) -> None:
     (GH_ROOT / "sitemap.xml").write_text("\n".join(lines), encoding="utf-8")
 
 
+def detect_blog_guide_count() -> int:
+    idx = MH_ROOT / "index.html"
+    if idx.exists():
+        t = idx.read_text(encoding="utf-8", errors="ignore")
+        hrefs = set(re.findall(r'<a class="post-card"[^>]*href="([^"]+)"', t))
+        if hrefs:
+            return len(hrefs)
+    return 45
+
+
 def write_llms_files(topics: list[dict]) -> None:
+    blog_count = detect_blog_guide_count()
     llms_lines = [
         "# MuleSoft 320 Interview Q&As & Mock Labs (niranjanpotter.github.io)",
-        "> Interactive MuleSoft 4.x / Agentforce / CloudHub 2.0 interview preparation workbench curated by Niranjan Potter featuring 46 structured modules (320 scenario-based Q&As), a live browser DataWeave 2.0 Playground, Error Handling Simulator, CloudHub vCore Cost Calculator, Timed Mock Interview mode, and 45 dedicated topic study pages. For consolidated full Markdown reference, fetch https://niranjanpotter.github.io/llms-full.txt.",
+        f"> Interactive MuleSoft 4.x / Agentforce / CloudHub 2.0 interview preparation workbench curated by Niranjan Potter featuring {len(topics) + 1} structured modules (320 scenario-based Q&As), a live browser DataWeave 2.0 Playground, Error Handling Simulator, CloudHub vCore Cost Calculator, Timed Mock Interview mode, and {len(topics)} dedicated topic study pages. For consolidated full Markdown reference, fetch https://niranjanpotter.github.io/llms-full.txt.",
         "",
         "## Core Interactive Interview Workbench",
-        f"- [MuleSoft 320 Interview Q&A Hub (46 Modules, Mock Interview, DW Playground)]({BASE_URL}/): Searchable 320-question technical bank covering DataWeave 2.0, Mule 4.9 / 4.13 Edge internals, Batch Processing, Scatter-Gather, Anypoint MQ, Agentforce & MCP.",
+        f"- [MuleSoft 320 Interview Q&A Hub ({len(topics) + 1} Modules, Mock Interview, DW Playground)]({BASE_URL}/): Searchable 320-question technical bank covering DataWeave 2.0, Mule 4.9 / 4.13 Edge internals, Batch Processing, Scatter-Gather, Anypoint MQ, Agentforce & MCP.",
         "",
-        "## 45 MuleSoft Interview Topic Deep Dives (/topics/*.html)",
+        f"## {len(topics)} MuleSoft Interview Topic Deep Dives (/topics/*.html)",
     ]
     for t in topics:
         llms_lines.append(f"- [{t['title']}]({t['url']}): {t['desc']}")
@@ -180,7 +191,7 @@ def write_llms_files(topics: list[dict]) -> None:
         [
             "",
             "## Companion Production Setup Guides & Architect Tools by Niranjan Potter",
-            f"- [43 Free MuleSoft Production Setup Guides ({BLOG_URL}/)]({BLOG_URL}/): Hands-on guides including [Bitbucket Check-In & 2026 API Tokens]({BLOG_URL}/blog/how-to-push-mulesoft-code-to-bitbucket.html), [MuleSoft + Splunk HEC & Log4j2]({BLOG_URL}/blog/mulesoft-splunk-integration.html), and [MuleSoft vs Azure APIM POC]({BLOG_URL}/blog/mulesoft-vs-azure-api-management-poc.html).",
+            f"- [{blog_count} Free MuleSoft Production Setup Guides ({BLOG_URL}/)]({BLOG_URL}/): Hands-on guides including [MuleSoft IDP Setup]({BLOG_URL}/blog/mulesoft-idp-intelligent-document-processing-setup.html), [DataWeave CLI (dw)]({BLOG_URL}/blog/mulesoft-dataweave-cli-dw-setup-guide.html), [Bitbucket Check-In & 2026 API Tokens]({BLOG_URL}/blog/how-to-push-mulesoft-code-to-bitbucket.html), [MuleSoft + Splunk HEC & Log4j2]({BLOG_URL}/blog/mulesoft-splunk-integration.html), and [MuleSoft vs Azure APIM POC]({BLOG_URL}/blog/mulesoft-vs-azure-api-management-poc.html).",
             "- [Enterprise Integration Hub — JWT Decoder, JSON-to-DataWeave Mapper & 2026 Platform Radar](https://niranjanpotter.dpdns.org/): Free 100% browser-based integration utilities.",
             "- [Author LinkedIn](https://www.linkedin.com/in/niranjan-potter-551b49171) | [GitHub](https://github.com/niranjanpotter) | [DEV.to](https://dev.to/niranjan_potter)",
             "",
@@ -192,7 +203,7 @@ def write_llms_files(topics: list[dict]) -> None:
         f"# MuleSoft 320 Interview Q&As — Full AI Reference ({len(topics) + 1} Pages, Updated Dec 2026)",
         f"Canonical Root: {BASE_URL}/",
         "Author: Niranjan Potter (https://www.linkedin.com/in/niranjan-potter-551b49171)",
-        f"Companion Production Blog (43 Guides): {BLOG_URL}/",
+        f"Companion Production Blog ({blog_count} Guides): {BLOG_URL}/",
         "Companion Tools & Radar: https://niranjanpotter.dpdns.org/",
         "",
         "---",
