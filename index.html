@@ -119,6 +119,83 @@
   <noscript><link rel="stylesheet" href="assets/css/diagrams.min.css?v=202609"></noscript>
   <script src="assets/js/hub.min.js?v=202614" defer></script>
   <script src="assets/js/diagrams.min.js?v=202609" defer></script>
+  <style id="home-pro-polish">
+    :root { --ease-pro: cubic-bezier(0.23, 1, 0.32, 1); }
+    .hub-header { backdrop-filter: blur(14px); border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+    @media (min-width: 961px) {
+      .slim-utility-bar .utility-bar-left { display: none !important; }
+      .slim-utility-bar { min-height: 34px !important; padding: 4px 20px !important; background: transparent !important; border-bottom: 1px solid rgba(148, 163, 184, 0.08) !important; }
+      .slim-utility-bar .utility-bar-inner { justify-content: flex-end !important; }
+    }
+    .content-breadcrumb-bar {
+      padding: 8px 14px !important;
+      margin-bottom: 14px !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(148, 163, 184, 0.12) !important;
+      background: rgba(15, 23, 42, 0.35) !important;
+    }
+    .hero-portal.hero-clean {
+      padding: 26px 32px 24px !important;
+      border-radius: 18px !important;
+      border: 1px solid rgba(148, 163, 184, 0.14) !important;
+      background-image:
+        radial-gradient(560px circle at 12% 0%, rgba(56, 189, 248, 0.11), transparent 60%),
+        radial-gradient(480px circle at 88% 35%, rgba(62, 99, 221, 0.1), transparent 58%) !important;
+    }
+    .hero-headline {
+      letter-spacing: -0.03em !important;
+      line-height: 1.12 !important;
+      text-wrap: balance;
+      margin-bottom: 10px !important;
+    }
+    .hero-description {
+      line-height: 1.55 !important;
+      margin-bottom: 18px !important;
+      opacity: 0.88;
+    }
+    .hero-cta-btn, .metric-card, .linkedin-community-bar a, .linkedin-community-bar button {
+      transition: transform 180ms var(--ease-pro), box-shadow 180ms var(--ease-pro), border-color 180ms var(--ease-pro);
+    }
+    .hero-cta-btn:active, .linkedin-community-bar a:active, .linkedin-community-bar button:active {
+      transform: scale(0.98);
+    }
+    .metric-deck.metric-deck-compact {
+      margin: 18px 0 14px !important;
+      gap: 12px !important;
+    }
+    .metric-deck-compact .metric-card {
+      padding: 14px 16px !important;
+      border-radius: 12px !important;
+      border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    }
+    .metric-deck-compact .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.32) !important;
+    }
+    .linkedin-community-bar {
+      padding: 12px 16px !important;
+      margin: 0 0 14px !important;
+      border-radius: 12px !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+    .linkedin-community-desc {
+      margin: 2px 0 0 !important;
+      font-size: 0.82rem !important;
+      opacity: 0.82;
+    }
+    @media (max-width: 768px) {
+      .header-author { display: none !important; }
+      .slim-utility-bar { padding: 6px 12px !important; }
+      .content-breadcrumb-bar { display: none !important; }
+      .hero-portal.hero-clean { padding: 20px 16px !important; border-radius: 14px !important; }
+      .hero-headline { font-size: 1.62rem !important; line-height: 1.16 !important; }
+      .hero-description { font-size: 0.9rem !important; margin-bottom: 14px !important; }
+      .hero-cta-row { gap: 8px !important; }
+      .hero-cta-row .hero-cta-btn { width: 100%; justify-content: center; }
+      .metric-deck.metric-deck-compact { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+  </style>
 </head>
 <body>
 <a href="#mod-a" class="skip-link">Skip to content</a>
@@ -556,7 +633,7 @@
 <section class="hero-portal hero-clean" id="hero-landing">
   <div class="hero-eyebrow" style="gap:8px;">
     <span style="width:6px;height:6px;border-radius:999px;background:#38bdf8;display:inline-block;" aria-hidden="true"></span>
-    <span>Free · No sign-up · Updated Nov 2026</span>
+    <span>Free · No sign-up · Updated Dec 2026</span>
   </div>
   <h1 class="hero-headline" style="text-align:left;max-width:820px;">
     Crack Your Next MuleSoft Interview — 320 Real Scenarios &amp; Live Labs
@@ -602,7 +679,7 @@
   <div class="linkedin-community-bar" role="region" aria-label="Join the MuleSoft Discussion on LinkedIn">
     <div class="linkedin-community-copy">
       <div class="linkedin-community-title">💬 Built Free for the MuleSoft Community by Niranjan Potter</div>
-      <p class="linkedin-community-desc">Found this hub helpful — or faced a tricky MuleSoft interview question we should add next? Drop a comment on LinkedIn or share your Mock Interview score so fellow engineers can benefit too.</p>
+      <p class="linkedin-community-desc">Suggest a tricky interview question or share your Mock Interview score on LinkedIn.</p>
     </div>
     <div class="linkedin-community-actions">
       <a class="btn btn-sm btn-linkedin" href="https://www.linkedin.com/in/niranjan-potter-551b49171" target="_blank" rel="noopener noreferrer">💬 Comment on LinkedIn ↗</a>
