@@ -1,7 +1,7 @@
-/* Option A: Futuristic 3D Neural Knowledge Core + GSAP KPI Counters
+/* Clean Stripe/Linear-grade WebGL GLSL Ambient Aurora + GSAP KPI Counters
  * Scoped strictly to D:\niranjanpotter.github.io\index.html.
- * Guardrails: lazy-loaded post-FCP, IntersectionObserver pause, DPR <= 1.75,
- * static 3D frame on prefers-reduced-motion, lightweight fallback on mobile (<768px).
+ * Zero noisy wireframes behind text — velvety deep-space cyan/indigo shader light
+ * + soft micro-particles + GSAP counters + cursor-spotlight cards.
  */
 (function () {
   "use strict";
@@ -57,37 +57,22 @@
       ].filter((sel) => document.querySelector(sel));
 
       gsap.from(items, {
-        y: 14,
+        y: 12,
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.06,
+        duration: 0.55,
+        stagger: 0.055,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
 
-      const cards = document.querySelectorAll(".metric-deck-compact .metric-card");
-      if (cards.length) {
-        gsap.from(cards, {
-          y: 16,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.07,
-          delay: 0.16,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-        });
-      }
-
-      // Animate KPI counters (0 -> 46, 320, 26, 159)
       document.querySelectorAll(".metric-deck-compact .metric-val").forEach((el) => {
-        const raw = (el.textContent || "").trim();
-        const target = parseInt(raw, 10);
+        const target = parseInt((el.textContent || "").trim(), 10);
         if (!Number.isFinite(target) || target <= 0) return;
         const state = { v: 0 };
         gsap.to(state, {
           v: target,
-          duration: 1.1,
-          delay: 0.22,
+          duration: 1.0,
+          delay: 0.18,
           ease: "power2.out",
           onUpdate: () => {
             el.textContent = String(Math.round(state.v));
@@ -95,11 +80,11 @@
         });
       });
     } catch (_) {
-      // Static HTML renders cleanly without GSAP
+      // Static HTML renders cleanly
     }
   }
 
-  async function initThreeHero() {
+  async function initShaderHero() {
     if (window.innerWidth < 768) return;
     const hero = document.getElementById("hero-landing");
     const canvas = document.getElementById("hero-webgl-canvas");
@@ -116,117 +101,73 @@
         antialias: true,
         powerPreference: "high-performance",
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-      camera.position.set(0, 0.1, 9.4);
+      const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-      // Position neural core cleanly in upper-right open area beside the hero headline
-      const coreGroup = new THREE.Group();
-      coreGroup.position.set(3.45, 1.65, -0.4);
-      scene.add(coreGroup);
+      const uniforms = {
+        uTime: { value: 0.8 },
+        uMouse: { value: new THREE.Vector2(0.72, 0.25) },
+        uRes: { value: new THREE.Vector2(1000, 560) },
+      };
 
-      // Outer crystalline geodesic sphere
-      const outerSphere = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.75, 2),
-        new THREE.MeshBasicMaterial({
-          color: 0x00f0ff,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.22,
-        })
-      );
-      coreGroup.add(outerSphere);
+      const material = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          precision mediump float;
+          varying vec2 vUv;
+          uniform float uTime;
+          uniform vec2 uMouse;
+          uniform vec2 uRes;
 
-      // Inner glowing indigo dodecahedron
-      const innerCore = new THREE.Mesh(
-        new THREE.DodecahedronGeometry(0.95, 0),
-        new THREE.MeshBasicMaterial({
-          color: 0x6366f1,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.42,
-        })
-      );
-      coreGroup.add(innerCore);
+          void main() {
+            vec2 uv = vUv;
+            float aspect = uRes.x / max(uRes.y, 1.0);
+            vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+            vec2 m = vec2((uMouse.x - 0.5) * aspect, (1.0 - uMouse.y) - 0.5);
 
-      // Dual tilted telemetry halos
-      const halo1 = new THREE.Mesh(
-        new THREE.TorusGeometry(2.45, 0.014, 12, 96),
-        new THREE.MeshBasicMaterial({
-          color: 0x38bdf8,
-          transparent: true,
-          opacity: 0.28,
-        })
-      );
-      halo1.rotation.set(Math.PI * 0.42, Math.PI * 0.14, 0);
-      coreGroup.add(halo1);
+            // Smooth Stripe/Linear-style flowing aurora ribbons (zero wireframe clutter)
+            float wave1 = sin(p.x * 2.2 + uTime * 0.55) * 0.14 + cos(p.y * 2.6 - uTime * 0.4) * 0.1;
+            float d1 = length(p - vec2(0.55 + wave1, 0.22));
+            float glowCyan = exp(-d1 * d1 * 2.4) * 0.34;
 
-      const halo2 = new THREE.Mesh(
-        new THREE.TorusGeometry(3.05, 0.01, 12, 100),
-        new THREE.MeshBasicMaterial({
-          color: 0xd65db1,
-          transparent: true,
-          opacity: 0.2,
-        })
-      );
-      halo2.rotation.set(-Math.PI * 0.3, Math.PI * 0.38, 0);
-      coreGroup.add(halo2);
+            float d2 = length(p - vec2(-0.35, 0.32 - wave1 * 0.6));
+            float glowIndigo = exp(-d2 * d2 * 2.1) * 0.28;
 
-      // Orbiting knowledge nodes (representing 46 modules / 320 Q&As)
-      const palette = [0x00f0ff, 0x3e63dd, 0x10b981, 0xd65db1];
-      const nodeGeo = new THREE.SphereGeometry(0.068, 12, 12);
-      const orbiters = [];
-      for (let i = 0; i < 16; i++) {
-        const radius = 2.0 + (i % 3) * 0.65;
-        const angle = (i / 16) * Math.PI * 2;
-        const yOff = ((i % 5) - 2) * 0.42;
-        const mesh = new THREE.Mesh(
-          nodeGeo,
-          new THREE.MeshBasicMaterial({
-            color: palette[i % palette.length],
-            transparent: true,
-            opacity: 0.85,
-          })
-        );
-        mesh.position.set(
-          Math.cos(angle) * radius,
-          yOff,
-          Math.sin(angle) * radius * 0.7
-        );
-        coreGroup.add(mesh);
-        orbiters.push({ mesh, radius, angle, yOff, speed: 0.003 + (i % 4) * 0.0012 });
-      }
+            float dMouse = length(p - m);
+            float glowMouse = exp(-dMouse * dMouse * 4.5) * 0.16;
 
-      // Soft ambient particle field
-      const pCount = 120;
-      const pPos = new Float32Array(pCount * 3);
-      for (let i = 0; i < pCount; i++) {
-        pPos[i * 3] = (Math.random() - 0.5) * 16;
-        pPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
-        pPos[i * 3 + 2] = (Math.random() - 0.5) * 5 - 2;
-      }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-      const particles = new THREE.Points(
-        pGeo,
-        new THREE.PointsMaterial({
-          color: 0x7dd3fc,
-          size: 0.042,
-          transparent: true,
-          opacity: 0.38,
-        })
-      );
-      scene.add(particles);
+            // Subtle architectural top-right light beam
+            float beam = smoothstep(0.55, 0.0, abs(p.y - 0.18 - sin(p.x * 1.9 + uTime * 0.35) * 0.12)) * smoothstep(-0.6, 0.9, p.x) * 0.12;
+
+            vec3 col = vec3(0.0, 0.85, 1.0) * (glowCyan + beam)
+                     + vec3(0.28, 0.42, 0.96) * glowIndigo
+                     + vec3(0.22, 0.78, 0.98) * glowMouse;
+
+            float alpha = clamp(glowCyan + glowIndigo + glowMouse + beam, 0.0, 0.55);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `,
+      });
+
+      const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+      scene.add(quad);
 
       function resize() {
         const w = hero.clientWidth || window.innerWidth;
-        const h = hero.clientHeight || 560;
+        const h = hero.clientHeight || 540;
         renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        coreGroup.position.x = w < 1024 ? 2.2 : 3.45;
+        uniforms.uRes.value.set(w, h);
       }
       resize();
       if (window.ResizeObserver) {
@@ -235,14 +176,15 @@
         window.addEventListener("resize", resize, { passive: true });
       }
 
-      let tx = 0;
-      let ty = 0;
+      const targetMouse = new THREE.Vector2(0.72, 0.25);
       hero.addEventListener(
         "pointermove",
         (e) => {
           const r = hero.getBoundingClientRect();
-          tx = ((e.clientX - r.left) / r.width - 0.5) * 0.6;
-          ty = ((e.clientY - r.top) / r.height - 0.5) * 0.4;
+          targetMouse.set(
+            (e.clientX - r.left) / Math.max(r.width, 1),
+            (e.clientY - r.top) / Math.max(r.height, 1)
+          );
         },
         { passive: true }
       );
@@ -266,25 +208,8 @@
           return;
         }
         rafId = requestAnimationFrame(loop);
-
-        outerSphere.rotation.y += 0.0028;
-        outerSphere.rotation.x += 0.0011;
-        innerCore.rotation.y -= 0.0046;
-        innerCore.rotation.z += 0.0018;
-        halo1.rotation.z += 0.002;
-        halo2.rotation.z -= 0.0014;
-
-        for (let i = 0; i < orbiters.length; i++) {
-          const o = orbiters[i];
-          o.angle += o.speed;
-          o.mesh.position.x = Math.cos(o.angle) * o.radius;
-          o.mesh.position.z = Math.sin(o.angle) * o.radius * 0.7;
-        }
-
-        coreGroup.rotation.y += (tx * 0.5 - coreGroup.rotation.y) * 0.045;
-        coreGroup.rotation.x += (ty * 0.35 - coreGroup.rotation.x) * 0.045;
-        particles.rotation.y += 0.0005;
-
+        uniforms.uTime.value += 0.012;
+        uniforms.uMouse.value.lerp(targetMouse, 0.06);
         renderer.render(scene, camera);
       }
 
@@ -294,14 +219,14 @@
         loop();
       }
     } catch (_) {
-      // Graceful static fallback
+      // Static CSS fallback
     }
   }
 
   function boot() {
     initCursorSpotlights();
     initGSAP();
-    setTimeout(initThreeHero, 80);
+    setTimeout(initShaderHero, 80);
   }
 
   if (document.readyState === "loading") {
