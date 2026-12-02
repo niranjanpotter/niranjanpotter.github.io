@@ -117,10 +117,8 @@
   <link rel="stylesheet" href="assets/css/hub.min.css?v=202615">
   <link rel="stylesheet" href="assets/css/diagrams.min.css?v=202609" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/css/diagrams.min.css?v=202609"></noscript>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="assets/js/hub.min.js?v=202614" defer></script>
   <script src="assets/js/diagrams.min.js?v=202609" defer></script>
-  <script src="assets/js/home-3d-hero.js?v=20261202" defer></script>
   <style id="home-pro-polish">
     :root { --ease-pro: cubic-bezier(0.23, 1, 0.32, 1); }
     .hub-header { backdrop-filter: blur(14px); border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
@@ -143,22 +141,9 @@
       border-radius: 18px !important;
       border: 1px solid rgba(148, 163, 184, 0.16) !important;
       background-image:
-        radial-gradient(560px circle at 12% 0%, rgba(56, 189, 248, 0.11), transparent 60%),
-        radial-gradient(480px circle at 88% 35%, rgba(62, 99, 221, 0.12), transparent 58%) !important;
-    }
-    #hero-webgl-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      transition: opacity 700ms ease-out;
-    }
-    .hero-portal.hero-clean > *:not(#hero-webgl-canvas) {
-      position: relative;
-      z-index: 2;
+        radial-gradient(620px 340px at 88% 12%, rgba(0, 240, 255, 0.14), transparent 62%),
+        radial-gradient(560px 320px at 14% 0%, rgba(62, 99, 221, 0.16), transparent 60%),
+        radial-gradient(420px 260px at 65% 85%, rgba(16, 185, 129, 0.07), transparent 65%) !important;
     }
     .metric-deck-compact .metric-card,
     .linkedin-community-bar,
@@ -672,7 +657,6 @@
 </nav>
 <!-- Hero Section -->
 <section class="hero-portal hero-clean" id="hero-landing">
-  <canvas id="hero-webgl-canvas" aria-hidden="true"></canvas>
   <div class="hero-eyebrow" style="gap:8px;">
     <span style="width:6px;height:6px;border-radius:999px;background:#38bdf8;display:inline-block;" aria-hidden="true"></span>
     <span>Free · No sign-up · Updated Dec 2026</span>
@@ -1748,5 +1732,6 @@
   <button class="diagram-lightbox-close" id="diagramLightboxClose" aria-label="Close fullscreen view">×</button>
   <div class="diagram-lightbox-content" id="diagramLightboxContent"></div>
 </div>
+  <script>document.addEventListener('DOMContentLoaded',function(){if(window.innerWidth<768)return;document.querySelectorAll('.metric-deck-compact .metric-card,.linkedin-community-bar,.quick-start-strip>div').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});});});</script>
 </body>
 </html>
