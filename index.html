@@ -117,8 +117,10 @@
   <link rel="stylesheet" href="assets/css/hub.min.css?v=202615">
   <link rel="stylesheet" href="assets/css/diagrams.min.css?v=202609" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/css/diagrams.min.css?v=202609"></noscript>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="assets/js/hub.min.js?v=202614" defer></script>
   <script src="assets/js/diagrams.min.js?v=202609" defer></script>
+  <script src="assets/js/home-3d-hero.js?v=20261202" defer></script>
   <style id="home-pro-polish">
     :root { --ease-pro: cubic-bezier(0.23, 1, 0.32, 1); }
     .hub-header { backdrop-filter: blur(14px); border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
@@ -135,12 +137,51 @@
       background: rgba(15, 23, 42, 0.35) !important;
     }
     .hero-portal.hero-clean {
+      position: relative !important;
+      overflow: hidden !important;
       padding: 26px 32px 24px !important;
       border-radius: 18px !important;
-      border: 1px solid rgba(148, 163, 184, 0.14) !important;
+      border: 1px solid rgba(148, 163, 184, 0.16) !important;
       background-image:
         radial-gradient(560px circle at 12% 0%, rgba(56, 189, 248, 0.11), transparent 60%),
-        radial-gradient(480px circle at 88% 35%, rgba(62, 99, 221, 0.1), transparent 58%) !important;
+        radial-gradient(480px circle at 88% 35%, rgba(62, 99, 221, 0.12), transparent 58%) !important;
+    }
+    #hero-webgl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 700ms ease-out;
+    }
+    .hero-portal.hero-clean > *:not(#hero-webgl-canvas) {
+      position: relative;
+      z-index: 2;
+    }
+    .metric-deck-compact .metric-card,
+    .linkedin-community-bar,
+    .quick-start-strip > div {
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-deck-compact .metric-card::before,
+    .linkedin-community-bar::before,
+    .quick-start-strip > div::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 240, 255, 0.12), transparent 62%);
+      transition: opacity 220ms ease;
+    }
+    .metric-deck-compact .metric-card:hover::before,
+    .linkedin-community-bar:hover::before,
+    .quick-start-strip > div:hover::before {
+      opacity: 1;
     }
     .hero-headline {
       letter-spacing: -0.03em !important;
@@ -631,6 +672,7 @@
 </nav>
 <!-- Hero Section -->
 <section class="hero-portal hero-clean" id="hero-landing">
+  <canvas id="hero-webgl-canvas" aria-hidden="true"></canvas>
   <div class="hero-eyebrow" style="gap:8px;">
     <span style="width:6px;height:6px;border-radius:999px;background:#38bdf8;display:inline-block;" aria-hidden="true"></span>
     <span>Free · No sign-up · Updated Dec 2026</span>
@@ -689,7 +731,7 @@
   </div>
 
   <!-- 30-Second Quick Start Strip -->
-  <div role="note" aria-label="How to use this interview hub" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 14px 0;">
+  <div class="quick-start-strip" role="note" aria-label="How to use this interview hub" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 14px 0;">
     <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);font-size:0.84rem;"><strong>1. Pick a Module</strong><br><span style="opacity:0.8;">Filter by Developer, Senior, or Architect — or open any of the 45 topic URLs below.</span></div>
     <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);font-size:0.84rem;"><strong>2. Test Active Recall</strong><br><span style="opacity:0.8;">Click <strong>Practice Mode</strong> to hide all 320 answers and quiz yourself card by card.</span></div>
     <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);font-size:0.84rem;"><strong>3. Run Timed Mock</strong><br><span style="opacity:0.8;">Practice a 15-min panel interview and export your Readiness Scorecard.</span></div>
@@ -712,12 +754,12 @@
     </div>
   </div>
   <nav aria-label="Trending 2026 MuleSoft Engineering Guides" style="margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:0.85rem;">
-    <span style="font-weight:600;opacity:0.9;">🔥 Trending 2026 Guides:</span>
+    <span style="font-weight:600;opacity:0.9;">🔥 Trending Dec 2026 Guides:</span>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-idp-intelligent-document-processing-setup.html" target="_blank" rel="noopener">MuleSoft IDP Setup</a>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide.html" target="_blank" rel="noopener">DataWeave CLI (dw)</a>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket.html" target="_blank" rel="noopener">Bitbucket 2026 API Tokens</a>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration.html" target="_blank" rel="noopener">Splunk HEC &amp; Log4j2</a>
     <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mule-4-13-dataweave-2-13-jwt-jpms-upgrade-guide.html" target="_blank" rel="noopener">Mule 4.13 &amp; DW 2.13 JWT</a>
-    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/cloudhub-dlb-tls-502-maven-4-10-4-cicd-fixes.html" target="_blank" rel="noopener">CloudHub DLB 502 &amp; Maven 4.10.4</a>
-    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-vibes-agentforce-acb-dev-agent-setup.html" target="_blank" rel="noopener">MuleSoft Vibes &amp; Agentforce</a>
-    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/anypoint-studio-to-acb-migration-launch-json-guide.html" target="_blank" rel="noopener">Studio to ACB Migration</a>
-    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-omni-gateway-flex-gateway-pdk-redis-guide.html" target="_blank" rel="noopener">Omni &amp; Flex Gateway PDK</a>
     <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-agent-fabric-end-to-end-guide.html" target="_blank" rel="noopener">MuleSoft Agent Fabric</a>
   </nav>
 </section>
