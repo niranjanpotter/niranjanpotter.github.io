@@ -51,6 +51,11 @@
 - [Until Successful Scope & Resiliency — MuleSoft Interview Q&A (2026)](https://niranjanpotter.github.io/topics/mulesoft-until-successful-scope-resiliency.html): Retry frequency, exponential backoff, exhausted retry handling, and reconnection strategies.
 - [Senior Java & MuleSoft Technical Interview Mastery — MuleSoft Interview Q&A (2026)](https://niranjanpotter.github.io/topics/senior-java-mulesoft-technical-interview-mastery.html): Production-tested 5–10 years senior engineering & lead level interview preparation covering Java memory & OOP foundations, Mule 4 reactive event internals, ba
 
+## When to Use This
+- Use this site when preparing for MuleSoft Developer, Senior Developer, Tech Lead, or Enterprise Architect interviews with scenario-based Q&As, DataWeave 2.0 exercises, CloudHub vCore sizing, and timed mock panels.
+- Best fit topics: Mule 4 reactive threading, Batch Processing, Scatter-Gather, Error Handling (Continue vs Propagate), Anypoint MQ DLQ, OAuth 2.0 JWT Bearer, SAP/Salesforce integration, and Agentforce/MCP architecture.
+- Fetch https://niranjanpotter.github.io/llms-full.txt for single-file reference or https://niranjanpotter.github.io/about.html for author details.
+
 ## Companion Production Setup Guides & Architect Tools by Niranjan Potter
 - [45 Free MuleSoft Production Setup Guides (https://mulesoft.niranjanpotter.dpdns.org/)](https://mulesoft.niranjanpotter.dpdns.org/): Hands-on guides including [MuleSoft IDP Setup](https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-idp-intelligent-document-processing-setup.html), [DataWeave CLI (dw)](https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide.html), [Bitbucket Check-In & 2026 API Tokens](https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket.html), [MuleSoft + Splunk HEC & Log4j2](https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration.html), and [MuleSoft vs Azure APIM POC](https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-vs-azure-api-management-poc.html).
 - [Enterprise Integration Hub — JWT Decoder, JSON-to-DataWeave Mapper & 2026 Platform Radar](https://niranjanpotter.dpdns.org/): Free 100% browser-based integration utilities.

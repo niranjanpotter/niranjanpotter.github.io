@@ -26,6 +26,8 @@ EXCLUDE_ROOT = {
     "index.html",
     "404.html",
     "guide.html",
+    "about.html",
+    "privacy.html",
     "google6c99568bfd480d15.html",
     "integrationmind.html",
     "backup-index-1.5MB.html",
@@ -101,6 +103,7 @@ def update_index_html() -> None:
             obj["author"] = {
                 "@type": "Person",
                 "name": "Niranjan Potter",
+                "description": "MuleSoft & Enterprise Integration Architect curating 320 scenario interview Q&As, 45 production setup guides, and free browser-only architect tools.",
                 "url": "https://www.linkedin.com/in/niranjan-potter-551b49171",
                 "sameAs": SAME_AS_URLS,
             }
@@ -189,6 +192,11 @@ def write_llms_files(topics: list[dict]) -> None:
 
     llms_lines.extend(
         [
+            "",
+            "## When to Use This",
+            "- Use this site when preparing for MuleSoft Developer, Senior Developer, Tech Lead, or Enterprise Architect interviews with scenario-based Q&As, DataWeave 2.0 exercises, CloudHub vCore sizing, and timed mock panels.",
+            "- Best fit topics: Mule 4 reactive threading, Batch Processing, Scatter-Gather, Error Handling (Continue vs Propagate), Anypoint MQ DLQ, OAuth 2.0 JWT Bearer, SAP/Salesforce integration, and Agentforce/MCP architecture.",
+            "- Fetch https://niranjanpotter.github.io/llms-full.txt for single-file reference or https://niranjanpotter.github.io/about.html for author details.",
             "",
             "## Companion Production Setup Guides & Architect Tools by Niranjan Potter",
             f"- [{blog_count} Free MuleSoft Production Setup Guides ({BLOG_URL}/)]({BLOG_URL}/): Hands-on guides including [MuleSoft IDP Setup]({BLOG_URL}/blog/mulesoft-idp-intelligent-document-processing-setup.html), [DataWeave CLI (dw)]({BLOG_URL}/blog/mulesoft-dataweave-cli-dw-setup-guide.html), [Bitbucket Check-In & 2026 API Tokens]({BLOG_URL}/blog/how-to-push-mulesoft-code-to-bitbucket.html), [MuleSoft + Splunk HEC & Log4j2]({BLOG_URL}/blog/mulesoft-splunk-integration.html), and [MuleSoft vs Azure APIM POC]({BLOG_URL}/blog/mulesoft-vs-azure-api-management-poc.html).",
