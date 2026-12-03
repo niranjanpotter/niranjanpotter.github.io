@@ -1,13 +1,13 @@
-# MuleSoft 320 Interview Q&As — Full AI Reference (46 Pages, Updated Dec 2026)
+# MuleSoft 345 Interview Q&As — Full AI Reference (48 Pages, Updated Dec 2026)
 Canonical Root: https://niranjanpotter.github.io/
 Author: Niranjan Potter (https://www.linkedin.com/in/niranjan-potter-551b49171)
 Companion Production Blog (45 Guides): https://mulesoft.niranjanpotter.dpdns.org/
 Companion Tools & Radar: https://niranjanpotter.dpdns.org/
 
 ---
-## 1. Interactive MuleSoft 320 Interview Workbench
+## 1. Interactive MuleSoft 345 Interview Workbench
 URL: https://niranjanpotter.github.io/
-Quick Summary: 320 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 46 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.
+Quick Summary: 345 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 48 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.
 
 ---
 ## 2. Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Q&A (2026)
@@ -58,223 +58,235 @@ Summary: Horizontal vs vertical scaling, 100MB log limits, property encryption, 
 Key Topics Covered: ☁️ CloudHub & Infrastructure Topology Deep Dive | Horizontal scaling vs Vertical scaling in CloudHub — when do you choose which, and how does rolling update work? | What is the CloudHub log storage limit per application, and how do you implement external log streaming? | How do you mask sensitive properties in Runtime Manager and encrypt properties using the Secure Configuration Properties tool? | What are CloudHub Persistent Queues, how do they differ from VM queues, and what is their performance overhead? | In which timezone does the MuleSoft Scheduler component run, and how do you handle regional execution?
 
 ---
-## 10. DataWeave 2.0 Reference & Core Operators — MuleSoft Interview Q&A (2026)
+## 10. CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026) — MuleSoft Interview Q&A (2026)
+URL: https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html
+Summary: High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions
+Key Topics Covered: ☁️ CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026) | What is a Static IP in CloudHub, and in which exact scenarios does a Static IP get changed or released? | How does a MuleSoft Scheduler run in a multi-worker CloudHub environment, and what timezone does it use by default? | What is the default CloudHub log retention limit, and what happens to your logs when you delete a Mule application? | How do you prevent a Mule application hosted in CloudHub from being publicly accessible on the internet? | Can one Mule app access another Mule app's Object Store v2? Explain the 10 MB limit and Entry TTL vs Expiration Interval.
+
+---
+## 11. DataWeave 2.0 Reference & Core Operators — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/dataweave-2-0-reference-core-operators.html
 Summary: Core functions, map, filter, reduce, groupBy, pluck, flatten, null safe navigation, default values, and PII masking.
 Key Topics Covered: 💻 DataWeave 2.0 Reference & Core Operators | What is the difference between sub-flow and private flow? | What is the difference between VM connector and flow reference? | What is fan-in and fan-out? How do you implement them? | What are streaming strategies in MuleSoft? Which is the default? | How do you set up HTTPS connection in MuleSoft? One-way vs two-way SSL?
 
 ---
-## 11. 20 Production Scenario Questions & Cross-Questions (S1-S20) — MuleSoft Interview Q&A (2026)
+## 12. 20 Production Scenario Questions & Cross-Questions (S1-S20) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-20-production-scenario-questions-cross-questions-s1-s20.html
 Summary: 20 deep real-world production incident battlecards: SAP 500s, MQ duplicates, 10x traffic spikes, dual-write consistency, and 800ms DW bottlenecks.
 Key Topics Covered: 🚨 20 Production Scenario Questions & Cross-Questions (S1-S20) | Your MuleSoft PAPI calls SAP SAPI which calls SAP. SAP returns HTTP 500. Walk me | You have a Mule app deployed on CloudHub with 2 workers. An MQ message is | Your nightly batch job processes 50,000 records and restarts after 30,000 — how do you resume cleanly from record 30,001? | Your billing API suddenly gets 10x traffic (billing cycle spike). Response times | Your Scatter-Gather calls SAP (usually 800ms) and DynamoDB (usually 200ms).
 
 ---
-## 12. 2026 AI Agentforce, MCP & Autonomous Agent Networks — MuleSoft Interview Q&A (2026)
+## 13. 2026 AI Agentforce, MCP & Autonomous Agent Networks — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-2026-ai-agentforce-mcp-autonomous-agent-networks.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for 2026 AI Agentforce, MCP & Autonomous Agent Networks.
 Key Topics Covered: 🤖 2026 AI Agentforce, MCP & Autonomous Agent Networks | What is Anypoint Topic Center and how do you expose MuleSoft APIs as Salesforce Agentforce Actions? | What is the Model Context Protocol (MCP) Connector in MuleSoft and how does it connect AI Agents to enterprise APIs? | How does MuleSoft Model Proxy optimize LLM costs using Semantic Caching and fallback routing? | How do you define and orchestrate autonomous multi-agent networks in MuleSoft using agent-network.yaml? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 13. 2026 Modern Tech: Agentforce AI, MCP & Snowflake — MuleSoft Interview Q&A (2026)
+## 14. 2026 Modern Tech: Agentforce AI, MCP & Snowflake — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-2026-modern-tech-agentforce-ai-mcp-snowflake.html
 Summary: MuleSoft AI capabilities, Model Context Protocol (MCP) tool hosting, Terraform for API Manager policies, and Snowflake Batch loaders.
 Key Topics Covered: ❄️ 2026 Modern Tech: Agentforce AI, MCP & Snowflake | What is Anypoint Partner Manager (APM)? How does it differ from the X12 EDI Connector? | Your interviewer asks: "How would you integrate MuleSoft with Snowflake for a nightly ETL | What is the MuleSoft MCP Connector and how does it connect MuleSoft to AI agents? | What is the Anypoint Terraform Provider and why would you use it? | When would you choose Anypoint Secrets Manager over AWS Secrets Manager (or vice versa)?
 
 ---
-## 14. Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC) — MuleSoft Interview Q&A (2026)
+## 15. Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-advanced-enterprise-connectors-snowflake-servicenow-workday-cos.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC).
 Key Topics Covered: 🔌 Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC) | How do you integrate MuleSoft with Snowflake for high-volume data warehouse ingestion? | How do you implement gRPC services in MuleSoft with Protocol Buffers and HTTP/2 multiplexing? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 15. API-led Connectivity Deep Dive (RAML, Policies) — MuleSoft Interview Q&A (2026)
+## 16. API-led Connectivity Deep Dive (RAML, Policies) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-api-led-connectivity-deep-dive-raml-policies.html
 Summary: RAML 1.0 vs OAS 3.0, API Autodiscovery, API Manager policies (Client ID, Rate Limiting, JWT Validation), and Exchange assets.
 Key Topics Covered: 🏗️ API-led Connectivity Deep Dive (RAML, Policies) | What is RAML? Why do you design API specs before coding? | What is API AutoDiscovery? Why is it important? | What policies have you used in API Manager? | What is Anypoint Exchange? How do you use it? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 16. Architect: Client Communication & Stakeholder Alignment — MuleSoft Interview Q&A (2026)
+## 17. Architect: Client Communication & Stakeholder Alignment — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-architect-client-communication-stakeholder-alignment.html
 Summary: Translating technical concepts into plain English, 5 steps to deliver bad news, executive presentation scripts, and Jargon Buster.
 Key Topics Covered: 🗣️ Architect: Client Communication & Stakeholder Alignment | How do you present an architecture to a client steering committee? | How do you report status with RAG, and how do you deliver bad news? | How do you handle scope creep from the client? | Give me a jargon-to-plain-English table for client conversations. | Share email templates for kickoff, risk escalation and go-live.
 
 ---
-## 17. Architect: How to Explain So Clients & Interviewers Are Happy — MuleSoft Interview Q&A (2026)
+## 18. Architect: How to Explain So Clients & Interviewers Are Happy — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-architect-how-to-explain-so-clients-interviewers-are-happy.html
 Summary: What interviewers vs clients listen for, 5-step explanation framework, weak vs best side-by-side answers, and confidence phrase bank.
 Key Topics Covered: 😊 Architect: How to Explain So Clients & Interviewers Are Happy | What makes a client happy when you explain things? | Is there one formula for explaining anything clearly to either audience? | Show me weak vs best answers side by side for common questions. | Give me a phrase bank that makes interviewers and clients feel confident. | Any delivery tips (in person or on video) that make the explanation land?
 
 ---
-## 18. Architect: Masterclass Interview Q&A (A1 to A19) — MuleSoft Interview Q&A (2026)
+## 19. Architect: Masterclass Interview Q&A (A1 to A19) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-architect-masterclass-interview-q-a-a1-to-a19.html
 Summary: 19 enterprise architect questions: Sync vs Async, Sizing & Scaling, CCoE & Governance, Disaster Recovery, Deprecation, and Security.
 Key Topics Covered: 🏛️ Architect: Masterclass Interview Q&A (A1 to A19) | What framework should I use to answer architect-level questions? | How do you decide whether an integration should be synchronous or asynchronous? | When would you NOT use all three API-led layers? | How do you size a MuleSoft application and its deployment? | How do you design an enterprise security model for APIs?
 
 ---
-## 19. Architect: Requirement Gathering & Discovery Framework — MuleSoft Interview Q&A (2026)
+## 20. Architect: Requirement Gathering & Discovery Framework — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-architect-requirement-gathering-discovery-framework.html
 Summary: 8-part client discovery framework, discovery questionnaire, workshop agenda, delivery delighters, and sign-off checklist.
 Key Topics Covered: 🧭 Architect: Requirement Gathering & Discovery Framework | How do you run discovery for a new integration? What framework do you follow? | What questions do you ask the client, by category? | What red flags do you watch for in discovery, and which assumptions do you confirm in | Walk me through a discovery workshop agenda. | What "delighters" do you add to make the client happy beyond the core integration?
 
 ---
-## 20. AWS Integration Patterns (S3, SQS, DynamoDB) — MuleSoft Interview Q&A (2026)
+## 21. AWS Integration Patterns (S3, SQS, DynamoDB) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html
 Summary: AWS SigV4, S3 createObject, DynamoDB queries, SQS vs Anypoint MQ, and visibility timeout tuning.
 Key Topics Covered: 📦 AWS Integration Patterns (S3, SQS, DynamoDB) | How do you integrate MuleSoft with AWS (S3, SQS, DynamoDB, Secrets Manager)? | How do authentication, IAM roles, SigV4 signing, and dynamic AWS S3 DWL loading work in Mule 4? | What is the difference between Amazon SQS and Anypoint MQ? | How do you handle SQS visibility timeout in MuleSoft processing? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 21. B2B Integration, EDI (X12/EDIFACT) & Partner Manager — MuleSoft Interview Q&A (2026)
+## 22. B2B Integration, EDI (X12/EDIFACT) & Partner Manager — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-b2b-integration-edi-x12-edifact-partner-manager.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for B2B Integration, EDI (X12/EDIFACT) & Partner Manager.
 Key Topics Covered: 🌐 B2B Integration, EDI (X12/EDIFACT) & Partner Manager | What is Anypoint Partner Manager (APM) and how does it modernize B2B EDI supply chain integrations? | How do you parse ANSI X12 850 (Purchase Order) into JSON using the X12 EDI Connector and ESL schemas? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 22. Batch Processing Deep Dive — MuleSoft Interview Q&A (2026)
+## 23. Batch Processing Deep Dive — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-batch-processing-deep-dive.html
 Summary: Input, Process, and On Complete phases, Batch Aggregator sizing, maxFailedRecords, and commit rollbacks.
 Key Topics Covered: 📊 Batch Processing Deep Dive | What is a Batch Job? What are its phases? | What is Batch Aggregator and when do you use it? | What is maxFailedRecords in Batch Job? What is the default? | What happens in the On Complete phase? What data is available? | How do you roll back records in batch processing?
 
 ---
-## 23. Choice Router, First Successful & Async Scopes — MuleSoft Interview Q&A (2026)
+## 24. Choice Router, First Successful & Async Scopes — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-choice-router-first-successful-async-scopes.html
 Summary: Conditional routing, fallback execution, async fire-and-forget, and thread pool handover.
 Key Topics Covered: 🔀 Choice Router, First Successful & Async Scopes | What is Choice Router? How does it work? | What is the difference between Choice Router and First Successful? | What is Async Scope? When do you use it? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 24. Core Connectors & Protocols (HTTP, DB, JMS, Kafka, VM) — MuleSoft Interview Q&A (2026)
+## 25. Core Connectors & Protocols (HTTP, DB, JMS, Kafka, VM) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-core-connectors-protocols-http-db-jms-kafka-vm.html
 Summary: Mule Event structure, repeatable streaming, Database connection pooling, JMS vs Anypoint MQ vs Kafka, and VM Queues.
 Key Topics Covered: 🔌 Core Connectors & Protocols (HTTP, DB, JMS, Kafka, VM) | What is inside a Mule Event? What is the difference between payload, attributes, and vars? | What is the difference between repeatable and non-repeatable streaming? | What are the key best practices for the HTTP Connector? | What are the key best practices for the Database Connector? | What is the JMS Connector? When do you use JMS vs Anypoint MQ?
 
 ---
-## 25. Enterprise Utility & Energy Platform Deep Dive — MuleSoft Interview Q&A (2026)
+## 26. Enterprise Utility & Energy Platform Deep Dive — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-enterprise-utility-energy-platform-deep-dive.html
 Summary: Full enterprise case study: 5M customers, 44 APIs, SAP S/4HANA billing, DynamoDB preferences, 55% latency drop.
 Key Topics Covered: ⚡ Enterprise Utility & Energy Platform Deep Dive | What is horizontal vs vertical scaling? When do you use each in MuleSoft? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 26. Error Handling Deep Dive (Continue vs Propagate) — MuleSoft Interview Q&A (2026)
+## 27. Error Handling Deep Dive (Continue vs Propagate) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-error-handling-deep-dive-continue-vs-propagate.html
 Summary: On Error Continue vs Propagate, Try scope, standard error types, SAPI→PAPI→XAPI error bubbling, and standardized JSON error payloads.
 Key Topics Covered: ⚠️ Error Handling Deep Dive (Continue vs Propagate) | What is the difference between On Error Continue and On Error Propagate? | What is a Try Scope? When do you use it? | What are the standard MuleSoft error types? | How do you propagate an error from SAPI to XAPI through PAPI? | What is the standard error response format you use across all Enterprise APIs?
 
 ---
-## 27. ForEach & Parallel ForEach Scopes — MuleSoft Interview Q&A (2026)
+## 28. ForEach & Parallel ForEach Scopes — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-foreach-parallel-foreach-scopes.html
 Summary: Sequential vs parallel record processing, exception isolation, payload mutability, and memory impact.
 Key Topics Covered: 🔁 ForEach & Parallel ForEach Scopes | What is ForEach? How does it work and what is its output? | If a record fails inside ForEach, what happens? How do you handle it? | What is Parallel ForEach? How is it different from ForEach? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 28. Global Consulting Interview Questions (PWC, Deloitte, Hexaware) — MuleSoft Interview Q&A (2026)
+## 29. Global Consulting Interview Questions (PWC, Deloitte, Hexaware) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html
 Summary: Parallel ForEach sequential trick, governor limit avoidance, IDoc vs RFC, correlation propagation, and dynamic routing.
 Key Topics Covered: 💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware) | How can you make a Parallel ForEach scope behave like a standard ForEach scope, and why would an interviewer ask this? (PWC / Deloitte) | How do you prevent exceeding Salesforce Governor Limits when syncing 50,000 records from MuleSoft? | How do you securely manage Salesforce OAuth credentials, and how does the Mule Salesforce connector handle token renewal? | SAP Connector in MuleSoft: When do you use IDoc vs BAPI / RFC, and how are they configured? | ActiveMQ / RabbitMQ vs Anypoint MQ — what are the protocol, infrastructure, and architectural differences?
 
 ---
-## 29. Interview Day Strategy & STAR Method — MuleSoft Interview Q&A (2026)
+## 30. Interview Day Strategy & STAR Method — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-interview-day-strategy-star-method.html
 Summary: STAR framework execution, 30-minute pre-interview checklist, handling unknown questions, and salary negotiation tactics.
 Key Topics Covered: 🎯 Interview Day Strategy & STAR Method | 📚 Related MuleSoft Interview Topics
 
 ---
-## 30. Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps) — MuleSoft Interview Q&A (2026)
+## 31. Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-late-2026-scenarios-mule-4-13-dw-util-jwt-tls-502-retry-traps.html
 Summary: Fresh Oct–Nov 2026 scenarios: Until Successful non-retriable 4xx traps, STREAM_MAXIMUM_SIZE_EXCEEDED, DataWeave 2.13 native JWT & JDK 17 JPMS fixes, Oct 31 TL
 Key Topics Covered: 🔥 Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps) | Why is wrapping an HTTP Request inside Until Successful without an error filter a production trap, and how do you handle retriable vs non-retriable errors? | Explain the causal chain behind STREAM_MAXIMUM_SIZE_EXCEEDED on an HTTP Request or Transform, and how do you resolve it cleanly? | How do you generate signed JWTs natively in Mule 4.13 / DataWeave 2.13 without external Java or Exchange libraries? | Why did custom Java calls in DataWeave throw IllegalAccessException after upgrading to Mule 4.13 (Java 17), and how do you fix it? | After October 31, 2026, a CloudHub API suddenly started returning 502 Bad Gateway errors. What is the most likely root cause?
 
 ---
-## 31. Live Whiteboard Architecture Guide & Scripts — MuleSoft Interview Q&A (2026)
+## 32. Live Whiteboard Architecture Guide & Scripts — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-live-whiteboard-architecture-guide-scripts.html
 Summary: Step-by-step whiteboard drawing formula, exact verbal walkthrough scripts, and phrases that demonstrate enterprise seniority.
 Key Topics Covered: 📐 Live Whiteboard Architecture Guide & Scripts | What is the Einstein AI Connector? How is it different from the Inference Connector? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 32. MUnit Testing Framework & Mocking — MuleSoft Interview Q&A (2026)
+## 33. MUnit Testing Framework & Mocking — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-munit-testing-framework-mocking.html
 Summary: Unit testing flows, mocking external HTTP/SAP/DB calls, testing 500 error scenarios, scheduler sub-flows, and SonarQube CI/CD gates.
 Key Topics Covered: 🧪 MUnit Testing Framework & Mocking | How do you write MUnit tests? How do you mock external calls? | How do you test failure scenarios in MUnit? | How do you write an MUnit test if a Scheduler triggers the flow? | How do you enforce MUnit coverage and what tools do you use? | What security standards do you follow in every API?
 
 ---
-## 33. OAuth 2.0 & JWT Bearer Token Flow — MuleSoft Interview Q&A (2026)
+## 34. OAuth 2.0 & JWT Bearer Token Flow — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-oauth-2-0-jwt-bearer-token-flow.html
 Summary: Connected App setup, X.509 certificate generation, zero-downtime key rotation, and multi-environment setup.
 Key Topics Covered: 🔑 OAuth 2.0 & JWT Bearer Token Flow | Explain the Salesforce JWT Bearer authentication flow step by step. | How do you rotate the JWT signing key without downtime? | Can the same Connected App be used across multiple environments? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 34. ObjectStore Deep Dive (OSv2, TTL, Watermarking) — MuleSoft Interview Q&A (2026)
+## 35. ObjectStore Deep Dive (OSv2, TTL, Watermarking) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-objectstore-deep-dive-osv2-ttl-watermarking.html
 Summary: Object Store v2 in CloudHub, TTL expiration, watermarking for incremental syncs, and Cache scope comparison.
 Key Topics Covered: 🗄️ ObjectStore Deep Dive (OSv2, TTL, Watermarking) | What is ObjectStore? What are the types? | What is watermarking? How does ObjectStore store watermark values? | What is cache scope? How is it different from ObjectStore? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 35. Platform Events & Change Data Capture (CDC) — MuleSoft Interview Q&A (2026)
+## 36. Platform Events & Change Data Capture (CDC) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-platform-events-change-data-capture-cdc.html
 Summary: Event replay channels, 72-hour retention, duplicate event deduplication, and CDC vs Platform Events.
 Key Topics Covered: ⚡ Platform Events & Change Data Capture (CDC) | What are Platform Events? How do you subscribe in MuleSoft? | What is event retention? What if Mule app is down >72 hours? | How do you handle duplicate Platform Events (at-least-once delivery)? | Difference between Platform Events and CDC? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 36. Platform Operations, Terraform & OpenTelemetry Direct Telemetry — MuleSoft Interview Q&A (2026)
+## 37. Platform Operations, Terraform & OpenTelemetry Direct Telemetry — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform & OpenTelemetry Direct Telemetry.
 Key Topics Covered: ⚙️ Platform Operations, Terraform & OpenTelemetry Direct Telemetry | How do you automate Anypoint Platform provisioning using the official MuleSoft Terraform Provider? | What is OpenTelemetry (OTel) Direct Telemetry in MuleSoft and how does it replace legacy agent collectors? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 37. Production Best Practices & Naming Standards — MuleSoft Interview Q&A (2026)
+## 38. Production Best Practices & Naming Standards — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-production-best-practices-naming-standards.html
 Summary: Parent POM / BOM inheritance, secure property encryption, environmental config, and flow naming conventions.
 Key Topics Covered: 📋 Production Best Practices & Naming Standards | What naming conventions do you follow across API layers and Mule projects? | Describe your Billing Inquiry flow end to end. | What was the most challenging technical problem you solved? | How did you manage the async preference update flow? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 38. Production Scenario Solutions & Architecture Trade-offs — MuleSoft Interview Q&A (2026)
+## 39. Production Scenario Solutions & Architecture Trade-offs — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-production-scenario-solutions-architecture-trade-offs.html
 Summary: Real-world incident mitigation, high-throughput large payload handling, batch restart recovery, and unmanaged API security.
 Key Topics Covered: 🏢 Production Scenario Solutions & Architecture Trade-offs | You are building a high-throughput API that processes large payloads (>5 MB) and calls multiple downstream systems. How do you design it without memory crashes? | In MuleSoft, if your Batch Job is processing 10,000 records but the system restarts mid-way, what happens to the remaining records? | What happens if we deploy a MuleSoft API without API Manager? How can we secure the API without applied policies? | How does Anypoint MQ handle queue retry, Dead Letter Queues (DLQ), and manual message acknowledgment (ACK/NACK)? | Object Store vs Cache Scope in MuleSoft — when should you use which and why?
 
 ---
-## 39. Quick Reference Interview Cheat Sheet — MuleSoft Interview Q&A (2026)
+## 40. Quick Reference Interview Cheat Sheet — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-quick-reference-interview-cheat-sheet.html
 Summary: High-yield rapid review: 30 critical one-liner definitions and standard interview answers.
 Key Topics Covered: 📝 Quick Reference Interview Cheat Sheet | How do you encrypt properties in MuleSoft? How do you bypass applied API policies in Studio? | If 5 people are invoking the same URL, how does MuleSoft ensure the correct response goes to | What are traits, resource types, and fragments in RAML? | What is the difference between Query and QueryAll in Salesforce? | How do you handle SFTP strategies? How do you auto-delete files on SFTP?
 
 ---
-## 40. Real Interview Q&A Collection (Global Companies) — MuleSoft Interview Q&A (2026)
+## 41. Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026) — MuleSoft Interview Q&A (2026)
+URL: https://niranjanpotter.github.io/topics/mulesoft-real-company-interview-questions-deloitte-persistent-genpact-he.html
+Summary: 25+ verified real-company MuleSoft interview questions from Deloitte, Persistent Systems, Genpact, and Hexaware: API-led layer skipping, Saga rollback without
+Key Topics Covered: 🏢 Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026) | Which layer in API-Led Connectivity (Experience, Process, System) can be skipped and when is it justified? | A bank wants to migrate from a legacy mainframe to a modern cloud database without impacting mobile or web consumers. How do you design the MuleSoft APIs? | You insert data into a Database and Salesforce. Database insert succeeds, then Salesforce fails. How do you roll back without using XA transactions? | How do you retry ONLY connectivity errors (like HTTP:CONNECTIVITY) with a delay in MuleSoft while avoiding retries on business/validation errors (4xx)? | Your Process API calls three System APIs (Database, Salesforce, SFTP). If Salesforce fails, the client still needs a partial response. How do you implement this?
+
+---
+## 42. Real Interview Q&A Collection (Global Companies) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-real-interview-q-a-collection-global-companies.html
 Summary: Real interview questions asked by Fortune 500 enterprises, banks, and major SI consultancies.
 Key Topics Covered: 🏢 Real Interview Q&A Collection (Global Companies) | An exception arose at System layer and I want that error message to propagate to Experience | System API is taking too long to respond (timeout). How do you fix it from XAPI's perspective? | How do you implement CI/CD for MuleSoft? What Maven commands do you use? | What is the difference between DataWeave 1.0 and 2.0? | What is the p() function in DataWeave? What is lookup()?
 
 ---
-## 41. Salesforce Connector & Bulk API 2.0 — MuleSoft Interview Q&A (2026)
+## 43. Salesforce Connector & Bulk API 2.0 — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-salesforce-connector-bulk-api-2-0.html
 Summary: SOQL operations, Upsert with External IDs, Bulk API v2, and Salesforce governor limits handling.
 Key Topics Covered: ☁️ Salesforce Connector & Bulk API 2.0 | What Salesforce Connector operations have you used? | What is Salesforce Bulk API? When do you use it? | How do you handle Salesforce governor limits? | JWT Bearer vs Username-Password auth for Salesforce — which do you use? | What is an External ID in Salesforce? How is it used in Upsert?
 
 ---
-## 42. SAP + Salesforce End-to-End Integration — MuleSoft Interview Q&A (2026)
+## 44. SAP + Salesforce End-to-End Integration — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-sap-salesforce-end-to-end-integration.html
 Summary: Bidirectional sync, infinite loop prevention, SAP downtime resiliency, and dead-letter queues.
 Key Topics Covered: 🔄 SAP + Salesforce End-to-End Integration | Describe a full Salesforce + SAP integration end to end. | How do you prevent infinite loops in bidirectional Salesforce↔SAP sync? | How do you handle SAP being down when a Platform Event arrives? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 43. Scatter-Gather Router Deep Dive — MuleSoft Interview Q&A (2026)
+## 45. Scatter-Gather Router Deep Dive — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-scatter-gather-router-deep-dive.html
 Summary: Multithreaded parallel calls, composite routing, output payload structure, and partial route failure handling.
 Key Topics Covered: 🔀 Scatter-Gather Router Deep Dive | What is Scatter-Gather? How does it work? | What is the output type of Scatter-Gather? How do you merge results? | If one route in Scatter-Gather fails, what happens to the others? | Scatter-Gather vs Parallel ForEach — when to use which? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 44. Top 20 Interview Traps & Senior Corrections (T1-T20) — MuleSoft Interview Q&A (2026)
+## 46. Top 20 Interview Traps & Senior Corrections (T1-T20) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-top-20-interview-traps-senior-corrections-t1-t20.html
 Summary: 20 classic trap questions where junior candidates fail and how senior engineers answer with precision.
 Key Topics Covered: 🪤 Top 20 Interview Traps & Senior Corrections (T1-T20) | What is the difference between HTTP 401 and 403, and how do you handle both in MuleSoft? | Design Scenario: A banking client needs an API handling 10,000 transactions/minute with PCI-DSS compliance — how do you architect it? | Trap #1: Architecture Differences Between Mule 3 and Mule 4 | Trap #2: Error Handling Behavior Inside Sub-Flows vs Private Flows | Trap #3: DataWeave 2.0 vs Legacy MEL in Mule 4 Expressions
 
 ---
-## 45. Until Successful Scope & Resiliency — MuleSoft Interview Q&A (2026)
+## 47. Until Successful Scope & Resiliency — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-until-successful-scope-resiliency.html
 Summary: Retry frequency, exponential backoff, exhausted retry handling, and reconnection strategies.
 Key Topics Covered: ⏳ Until Successful Scope & Resiliency | What is Until Successful? When do you use it? | What happens when Until Successful exhausts all retries? | Until Successful vs reconnection strategy — what is the difference? | 📚 Related MuleSoft Interview Topics
 
 ---
-## 46. Senior Java & MuleSoft Technical Interview Mastery — MuleSoft Interview Q&A (2026)
+## 48. Senior Java & MuleSoft Technical Interview Mastery — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/senior-java-mulesoft-technical-interview-mastery.html
 Summary: Production-tested 5–10 years senior engineering & lead level interview preparation covering Java memory & OOP foundations, Mule 4 reactive event internals, ba
 Key Topics Covered: ☕ Senior Java & MuleSoft Technical Interview Mastery | Why are Strings immutable in Java and what is the String Constant Pool (SCP)? | String vs StringBuilder vs StringBuffer — Memory allocation, GC pressure, and lock contention in multi-threaded MuleSoft runtimes | How does immutability work in DataWeave 2.0 compared to Java Strings, and how does DW manage off-heap memory buffers for large payloads (>100MB)? | Constructors in Java: Default, Parameterized, and Copy constructors in building thread-safe, immutable domain models | Constructor chaining with this() vs super() and its role in Mule SDK lifecycle & dependency injection

@@ -2878,5 +2878,230 @@
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer / Lead",
     "snippet": "✓ ANSWER Automated static quality gates (such as MuleGuard in VS Code + Maven) plus MUnit 3.7.5 (80%+ coverage gates) catch AI-generated anti-patterns before PR merge: hardcoded credentials, TLS 1.0/1.1, missing non-retriable fil"
+  },
+  {
+    "id": "mod-tt-q1",
+    "tag": "Q1",
+    "title": "Which layer in API-Led Connectivity (Experience, Process, System) can be skipped and when is it justified?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Architect",
+    "snippet": "✓ ANSWER In strict greenfield enterprises we keep all 3 layers, but in real projects a layer can be skipped when it adds zero business value: skip Experience API when there is only one internal consumer needing no channel-spe"
+  },
+  {
+    "id": "mod-tt-q2",
+    "tag": "Q2",
+    "title": "A bank wants to migrate from a legacy mainframe to a modern cloud database without impacting mobile or web consumers. How do you design the MuleSoft APIs?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Wrap the legacy mainframe behind a canonical System API (e.g., accounts-sapi) exposing clean JSON domain contracts while hiding copybooks/COBOL behind it. During migration, deploy a dual-write or strangler-fig route "
+  },
+  {
+    "id": "mod-tt-q3",
+    "tag": "Q3",
+    "title": "You insert data into a Database and Salesforce. Database insert succeeds, then Salesforce fails. How do you roll back without using XA transactions?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER XA transactions do not work across REST/SaaS connectors like Salesforce or SAP because they do not implement 2-Phase Commit (2PC). In real projects we use the Saga / Compensating Transaction pattern: wrap the Salesfo"
+  },
+  {
+    "id": "mod-tt-q4",
+    "tag": "Q4",
+    "title": "How do you retry ONLY connectivity errors (like HTTP:CONNECTIVITY) with a delay in MuleSoft while avoiding retries on business/validation errors (4xx)?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER Until Successful retries on ANY propagated error by default, which wastes threads retrying HTTP 400/401/422 errors. To retry only transient connectivity failures, wrap the connector inside a Try scope inside Until Su"
+  },
+  {
+    "id": "mod-tt-q5",
+    "tag": "Q5",
+    "title": "Your Process API calls three System APIs (Database, Salesforce, SFTP). If Salesforce fails, the client still needs a partial response. How do you implement this?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER Use Scatter-Gather to call all 3 System APIs in parallel, and wrap each individual route inside its own Try scope with an On Error Continue handler that returns a structured fallback JSON (e.g., {status: 'DEGRADED', "
+  },
+  {
+    "id": "mod-tt-q6",
+    "tag": "Q6",
+    "title": "What is the exact difference between For Each and Parallel For Each when an error occurs mid-loop? (Genpact Favorite)",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER In sequential For Each, processing stops immediately (fail-fast) at the first failing record unless you wrap the inner processors in a Try with On Error Continue — remaining records are never processed. In Parallel F"
+  },
+  {
+    "id": "mod-tt-q7",
+    "tag": "Q7",
+    "title": "How do you test a 500 Internal Server Error or connectivity failure scenario in MUnit?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER Use the MUnit Mock When processor targeting the outbound HTTP Request or connector's doc:id, leave Then Return payload empty, and configure the Error section with the exact error typeId (such as HTTP:INTERNAL_SERVER_"
+  },
+  {
+    "id": "mod-tt-q8",
+    "tag": "Q8",
+    "title": "What is the difference between 1-Way TLS and 2-Way TLS (mTLS), Keystore vs Truststore, and how do you generate a Keystore? (Hexaware Favorite)",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER In 1-Way TLS (standard HTTPS), only the client verifies the server's certificate using the client's Truststore. In 2-Way TLS (mTLS), BOTH sides authenticate each other: the server also verifies the client's certifica"
+  },
+  {
+    "id": "mod-tt-q9",
+    "tag": "Q9",
+    "title": "What is the exact difference between GET, POST, PUT, and PATCH (with Idempotency & Status Codes), and Authentication vs Authorization? (Deloitte Favorite)",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER GET reads (safe & idempotent, 200 OK). POST creates a new resource (non-idempotent, 201 Created). PUT replaces the entire resource (idempotent, 200/204). PATCH applies a partial update (200/204). For security: Authen"
+  },
+  {
+    "id": "mod-tt-q10",
+    "tag": "Q10",
+    "title": "Scenario: How do you fetch and process 5 million records (with some duplicates) into a Database without OOM errors?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER Stream the source file or DB query using Mule 4 Repeatable File Store Streaming (never load all 5M rows into memory), feed it into a Batch Job with tuned blockSize (e.g., 500–1000), and deduplicate using either a Dat"
+  },
+  {
+    "id": "mod-tt-q11",
+    "tag": "Q11",
+    "title": "When should you use Mule Cache Scope vs Object Store v2 vs a Database?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER Use Cache Scope to memoize expensive, repeatable read responses (like product catalog or exchange rates) inside a flow using an automated Caching Strategy key. Use Object Store v2 for lightweight key-value state like"
+  },
+  {
+    "id": "mod-tt-q12",
+    "tag": "Q12",
+    "title": "What are Mule Domain Projects (Shared Resources) and Global Error Handlers — and where do Domain Projects NOT work?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER A Mule Domain Project shares common connector configurations (like an HTTP Listener port, JMS/VM queues, or DB connection pool) across multiple Mule apps deployed on the SAME On-Premises / Hybrid Mule Runtime. Crucia"
+  },
+  {
+    "id": "mod-tt-q13",
+    "tag": "Q13",
+    "title": "How does Processor-Level (Try Scope) vs Flow-Level vs Global Error Handling execute in Mule 4?",
+    "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
+    "category": "Consulting & Enterprise Scenarios",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER Mule 4 resolves errors from the innermost scope outward: first a Try scope around a specific processor, then the enclosing Flow's error handler, and finally the Application's Global Error Handler (referenced via Conf"
+  },
+  {
+    "id": "mod-uu-q1",
+    "tag": "Q1",
+    "title": "What is a Static IP in CloudHub, and in which exact scenarios does a Static IP get changed or released?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER A Static IP assigns a fixed public IPv4 address to a CloudHub 1.0 worker (or Private Space egress in CloudHub 2.0) so external partners can whitelist it in their firewall. Restarting or redeploying an app in the SAME"
+  },
+  {
+    "id": "mod-uu-q2",
+    "tag": "Q2",
+    "title": "How does a MuleSoft Scheduler run in a multi-worker CloudHub environment, and what timezone does it use by default?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER All CloudHub Schedulers run in UTC timezone by default (even if you configure a Cron expression, always specify the timeZone attribute explicitly for local schedules). In a multi-worker CloudHub 1.0 deployment or mul"
+  },
+  {
+    "id": "mod-uu-q3",
+    "tag": "Q3",
+    "title": "What is the default CloudHub log retention limit, and what happens to your logs when you delete a Mule application?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER CloudHub retains up to 100 MB of logs per application/worker OR up to 30 days, whichever limit is reached first (older logs roll off automatically). If you delete the Mule application from Runtime Manager, all CloudH"
+  },
+  {
+    "id": "mod-uu-q4",
+    "tag": "Q4",
+    "title": "How do you prevent a Mule application hosted in CloudHub from being publicly accessible on the internet?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER Deploy the app inside an Anypoint VPC (CloudHub 1.0) or Private Space (CloudHub 2.0), bind the HTTP Listener to the private internal port (8091 HTTP / 8092 HTTPS instead of public 8081/8082), remove any public ingres"
+  },
+  {
+    "id": "mod-uu-q5",
+    "tag": "Q5",
+    "title": "Can one Mule app access another Mule app's Object Store v2? Explain the 10 MB limit and Entry TTL vs Expiration Interval.",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER By default, Object Store v2 is isolated per Mule application and environment, so App A cannot directly read App B's Object Store via the Object Store connector — to share data across apps, either expose a thin System"
+  },
+  {
+    "id": "mod-uu-q6",
+    "tag": "Q6",
+    "title": "Quiz Scenario: A CloudHub app in US-West caches tokens in Object Store. US-West fails over to US-East — is the cached data accessible?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Architect",
+    "snippet": "✓ ANSWER No. Object Store v2 (and legacy OSv1) is scoped to a single CloudHub deployment region and does not replicate across regions automatically. In a cross-region failover (US-West to US-East), the US-East instance starts"
+  },
+  {
+    "id": "mod-uu-q7",
+    "tag": "Q7",
+    "title": "How do you mask sensitive property values in CloudHub Runtime Manager and update a password without touching code?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER Declare the property keys inside secureProperties in mule-artifact.json (e.g., [\"db.password\", \"splunk.hec.token\"]) so Runtime Manager permanently hides their values in the UI and audit logs. To rotate a password wit"
+  },
+  {
+    "id": "mod-uu-q8",
+    "tag": "Q8",
+    "title": "Anypoint Exchange Quizzes: (1) Will a connector published in 'Development' lifecycle state appear in Anypoint Studio? (2) What happens if a developer requests API access when no SLA tiers exist?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER First, assets published in Development lifecycle state are hidden from normal Exchange discovery and will NOT appear in Anypoint Studio's default 'Add Modules' search (only Stable assets appear by default unless spec"
+  },
+  {
+    "id": "mod-uu-q9",
+    "tag": "Q9",
+    "title": "How do you pass unique response examples per endpoint when modularizing a RAML 1.0 specification with Resource Types?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER Define parameterized placeholders using double angle brackets (like <<exampleResponse>>) inside the reusable Resource Type file, and pass each endpoint's specific !include example file when applying the type in the r"
+  },
+  {
+    "id": "mod-uu-q10",
+    "tag": "Q10",
+    "title": "How can you consume a Basic-Auth REST API in MuleSoft WITHOUT configuring username and password inside the HTTP Request connector config?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER Compute the Basic Authentication header dynamically in DataWeave using dw::core::Binaries::toBase64 on 'username:password' and pass it inside the HTTP Request's Headers tab as Authorization: 'Basic ' ++ toBase64(...)"
+  },
+  {
+    "id": "mod-uu-q11",
+    "tag": "Q11",
+    "title": "Live DataWeave 2.0 Coding Round: How do you (1) map Object keys/values to an Array, (2) merge two arrays into pairs, (3) drop sensitive fields, (4) log inline, and (5) trim/split strings with null defaults?",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER Use pluck to convert an Object into an Array; zip to pair two arrays into an array of arrays; the minus operator (payload - 'age' - 'ssn') to exclude sensitive fields; log('DEBUG', payload) + now() to log with timest"
+  },
+  {
+    "id": "mod-uu-q12",
+    "tag": "Q12",
+    "title": "Explain the Mule 4 Event structure, why DataWeave lookup() is discouraged vs Flow Reference, and key default Studio/CloudHub ports.",
+    "modTitle": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)",
+    "category": "CloudHub, RAML & DataWeave Coding",
+    "role": "Developer / Senior Developer",
+    "snippet": "✓ ANSWER A Mule 4 Event contains a Mule Message (Payload + immutable Attributes like HTTP headers/queryParams) plus Variables (vars — replacing Mule 3 flowVars/sessionVars). DataWeave's lookup('flowName', payload) can ONLY in"
   }
 ]

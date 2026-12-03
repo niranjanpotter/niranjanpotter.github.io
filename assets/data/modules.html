@@ -18579,3 +18579,1240 @@ mvn clean test -Dmunit.coverage.fail=true -Dmule.maven.plugin.version=4.10.4</co
     </div>
   </div>
 </section>
+<section class="blog-article" data-category="Consulting &amp; Enterprise Scenarios" data-role="Senior Developer / Architect" id="mod-tt" aria-labelledby="mod-tt-title">
+  <div class="article-header">
+    <div class="article-meta">
+      <span class="badge badge-lead">Module TT</span>
+      <span class="badge badge-lead">[SENIOR DEVELOPER / ARCHITECT]</span>
+      <span class="badge badge-primary">Consulting &amp; Enterprise Scenarios</span>
+      <span>⏱️ 14 min read</span>
+      <span>🎯 13 Interview Topics</span>
+    </div>
+    <h2 class="article-title" id="mod-tt-title">🏢 Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)</h2>
+    <p class="article-excerpt">25+ verified real-company MuleSoft interview questions from Deloitte, Persistent Systems, Genpact, and Hexaware: API-led layer skipping, Saga rollback without XA, connectivity-only retries, partial responses, mTLS keystores, and MUnit 500 error testing.</p>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-tt-q1">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q1</span>
+        <span class="badge badge-senior">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">Which layer in API-Led Connectivity (Experience, Process, System) can be skipped and when is it justified?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;In strict greenfield enterprises we keep all 3 layers, but in real projects a layer can be skipped when it adds zero business value: skip Experience API when there is only one internal consumer needing no channel-specific shaping; skip Process API for simple pass-through CRUD with zero orchestration; skip System API only if Mule is purely transforming/aggregating in-memory data with no backend system.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Practical Decision Rule (Persistent / Deloitte Interview)
+// Skip EAPI -&gt; Single internal consumer, identical contract
+// Skip PAPI -&gt; Pure pass-through lookup (no orchestration, no aggregation)
+// Never skip SAPI -&gt; Whenever unlocking a legacy DB, SAP, Mainframe, or Salesforce</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What happens if you skip System API and later migrate from Oracle to Snowflake? A: Every Process/Experience API breaks because backend coupling leaked upward — that is why System API is the hardest layer to justify skipping.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-tt-q2">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q2</span>
+        <span class="badge badge-senior">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">A bank wants to migrate from a legacy mainframe to a modern cloud database without impacting mobile or web consumers. How do you design the MuleSoft APIs?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Wrap the legacy mainframe behind a canonical System API (e.g., accounts-sapi) exposing clean JSON domain contracts while hiding copybooks/COBOL behind it. During migration, deploy a dual-write or strangler-fig route inside the System API (or swap its implementation to the new cloud DB) — Process and Experience APIs and all mobile/web consumers stay 100% untouched.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>Mobile/Web -&gt; accounts-eapi -&gt; accounts-papi -&gt; accounts-sapi
+// Phase 1: accounts-sapi reads/writes Mainframe
+// Phase 2: accounts-sapi shadow-writes Cloud DB + compares
+// Phase 3: Feature flag flips accounts-sapi to Cloud DB (0 consumer changes)</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: How do you handle field mismatches between mainframe fixed-width records and cloud JSON? A: Isolate all DataWeave schema translations strictly inside the System API so upstream contracts remain canonical.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-tt-q3">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q3</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">You insert data into a Database and Salesforce. Database insert succeeds, then Salesforce fails. How do you roll back without using XA transactions?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;XA transactions do not work across REST/SaaS connectors like Salesforce or SAP because they do not implement 2-Phase Commit (2PC). In real projects we use the Saga / Compensating Transaction pattern: wrap the Salesforce call in a Try scope, and in On Error Propagate execute a compensating DB DELETE or status update (STATUS=&#x27;FAILED_SYNC&#x27;), or publish to an Anypoint MQ Dead Letter Queue for idempotent replay.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>&lt;try doc:name=&quot;Salesforce Sync with Compensation&quot;&gt;
+  &lt;salesforce:upsert doc:name=&quot;Upsert Account&quot; .../&gt;
+  &lt;error-handler&gt;
+    &lt;on-error-propagate type=&quot;ANY&quot;&gt;
+      &lt;db:update doc:name=&quot;Compensate DB Row&quot;&gt;
+        &lt;db:sql&gt;UPDATE orders SET sync_status = &#x27;COMPENSATED&#x27; WHERE id = :id&lt;/db:sql&gt;
+      &lt;/db:update&gt;
+    &lt;/on-error-propagate&gt;
+  &lt;/error-handler&gt;
+&lt;/try&gt;</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Which MuleSoft connectors actually support XA transactions? A: Only XA-capable resources like JDBC Databases (with XA driver), JMS (ActiveMQ/IBM MQ/Solace), and VM — never HTTP, Salesforce, or Workday.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-tt-q4">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q4</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">How do you retry ONLY connectivity errors (like HTTP:CONNECTIVITY) with a delay in MuleSoft while avoiding retries on business/validation errors (4xx)?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Until Successful retries on ANY propagated error by default, which wastes threads retrying HTTP 400/401/422 errors. To retry only transient connectivity failures, wrap the connector inside a Try scope inside Until Successful: catch non-retryable errors (HTTP:BAD_REQUEST, HTTP:UNAUTHORIZED, VALIDATION) with On Error Continue and set a flag variable, while letting HTTP:CONNECTIVITY / HTTP:TIMEOUT propagate so Until Successful retries only those.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>&lt;until-successful maxRetries=&quot;3&quot; millisBetweenRetries=&quot;5000&quot;&gt;
+  &lt;try&gt;
+    &lt;http:request config-ref=&quot;Partner_HTTP&quot; path=&quot;/orders&quot;/&gt;
+    &lt;error-handler&gt;
+      &lt;on-error-continue type=&quot;HTTP:BAD_REQUEST, HTTP:UNAUTHORIZED, HTTP:FORBIDDEN&quot;&gt;
+        &lt;set-variable variableName=&quot;nonRetryableError&quot; value=&quot;#[error.description]&quot;/&gt;
+      &lt;/on-error-continue&gt;
+    &lt;/error-handler&gt;
+  &lt;/try&gt;
+&lt;/until-successful&gt;
+&lt;!-- After Until Successful, inspect vars.nonRetryableError and raise if set --&gt;</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What happens if you forget to check vars.nonRetryableError after Until Successful? A: The flow silently treats the 400 error as a success — always check the flag right after Until Successful and raise a custom error.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-tt-q5">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q5</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">Your Process API calls three System APIs (Database, Salesforce, SFTP). If Salesforce fails, the client still needs a partial response. How do you implement this?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Use Scatter-Gather to call all 3 System APIs in parallel, and wrap each individual route inside its own Try scope with an On Error Continue handler that returns a structured fallback JSON (e.g., {status: &#x27;DEGRADED&#x27;, data: null, error: error.description}). After Scatter-Gather finishes, merge all 3 route payloads in DataWeave and return HTTP 206 Partial Content or 200 OK with a warnings array.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>%dw 2.0
+output application/json
+---
+{
+  db: payload.&quot;0&quot;.payload,
+  salesforce: payload.&quot;1&quot;.payload,
+  sftp: payload.&quot;2&quot;.payload,
+  partial: (payload.&quot;1&quot;.payload.status == &quot;DEGRADED&quot;)
+}</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What happens in Scatter-Gather if you do NOT wrap each route in a Try scope? A: If one route fails, Scatter-Gather throws MULE:COMPOSITE_ROUTING and discards the successful responses unless you inspect error.errorMessage.payload.results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-tt-q6">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q6</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">What is the exact difference between For Each and Parallel For Each when an error occurs mid-loop? (Genpact Favorite)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;In sequential For Each, processing stops immediately (fail-fast) at the first failing record unless you wrap the inner processors in a Try with On Error Continue — remaining records are never processed. In Parallel For Each, all routes execute concurrently; if one or more fail, Mule waits for all routes to finish and then throws a single MULE:COMPOSITE_ROUTING error containing both failed and succeeded route results.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Sequential For Each: stops at record #3 on unhandled error
+// Parallel For Each: runs all records -&gt; throws MULE:COMPOSITE_ROUTING
+// Inspect failed routes inside error handler:
+#[error.errorMessage.payload.failures]</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Does either For Each or Parallel For Each preserve variable mutations made inside the loop? A: Sequential For Each preserves variable updates across iterations; Parallel For Each isolates each route&#x27;s variables so mutations are NOT visible outside.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-tt-q7">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q7</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">How do you test a 500 Internal Server Error or connectivity failure scenario in MUnit?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Use the MUnit Mock When processor targeting the outbound HTTP Request or connector&#x27;s doc:id, leave Then Return payload empty, and configure the Error section with the exact error typeId (such as HTTP:INTERNAL_SERVER_ERROR or HTTP:CONNECTIVITY). Then assert the expected HTTP status code (500/503) and JSON error schema using Assert That in the Validation section.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>&lt;munit-tools:mock-when processor=&quot;http:request&quot;&gt;
+  &lt;munit-tools:with-attributes&gt;
+    &lt;munit-tools:with-attribute whereValue=&quot;Call_External_API&quot; attributeName=&quot;doc:name&quot;/&gt;
+  &lt;/munit-tools:with-attributes&gt;
+  &lt;munit-tools:then-return&gt;
+    &lt;munit-tools:error typeId=&quot;HTTP:INTERNAL_SERVER_ERROR&quot;/&gt;
+  &lt;/munit-tools:then-return&gt;
+&lt;/munit-tools:mock-when&gt;</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What if your flow re-throws the error instead of handling it? A: Set expectedErrorType=&quot;HTTP:INTERNAL_SERVER_ERROR&quot; on the &lt;munit:test&gt; element so MUnit passes only when that exact error is thrown.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-tt-q8">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q8</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">What is the difference between 1-Way TLS and 2-Way TLS (mTLS), Keystore vs Truststore, and how do you generate a Keystore? (Hexaware Favorite)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;In 1-Way TLS (standard HTTPS), only the client verifies the server&#x27;s certificate using the client&#x27;s Truststore. In 2-Way TLS (mTLS), BOTH sides authenticate each other: the server also verifies the client&#x27;s certificate against the server&#x27;s Truststore. Rule of thumb: Keystore holds YOUR private key + public cert (identity); Truststore holds the OTHER party&#x27;s public/CA certs (who you trust).&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code># Generate a PKCS12 Keystore with keytool
+keytool -genkeypair -alias mule-api -keyalg RSA -keysize 2048 \
+  -storetype PKCS12 -keystore keystore.p12 -validity 365
+
+# Import partner public cert into Truststore
+keytool -importcert -alias partner-ca -file partner-ca.cer \
+  -keystore truststore.p12 -storetype PKCS12</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Why does MuleSoft recommend PKCS12 (.p12) over legacy JKS? A: PKCS12 is the industry-standard, Java 17 default keystore format with stronger encryption and better OpenSSL interoperability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-tt-q9">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q9</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">What is the exact difference between GET, POST, PUT, and PATCH (with Idempotency &amp; Status Codes), and Authentication vs Authorization? (Deloitte Favorite)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;GET reads (safe &amp; idempotent, 200 OK). POST creates a new resource (non-idempotent, 201 Created). PUT replaces the entire resource (idempotent, 200/204). PATCH applies a partial update (200/204). For security: Authentication happens first (&#x27;Who are you?&#x27; — OAuth/JWT/mTLS, 401 Unauthorized on failure); Authorization happens second (&#x27;What are you allowed to do?&#x27; — scopes/RBAC, 403 Forbidden on failure).&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>GET    /orders/101 -&gt; Safe + Idempotent     (200 OK)
+POST   /orders     -&gt; Non-idempotent create (201 Created + Location)
+PUT    /orders/101 -&gt; Full replacement      (200 OK / 204 No Content)
+PATCH  /orders/101 -&gt; Partial field update  (200 OK)
+401 Unauthorized = AuthN failed | 403 Forbidden = AuthZ failed</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: How do you make a POST /payments API idempotent in MuleSoft? A: Require an Idempotency-Key header and check/store it in Object Store v2 or a DB unique constraint before executing the payment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-tt-q10">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q10</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">Scenario: How do you fetch and process 5 million records (with some duplicates) into a Database without OOM errors?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Stream the source file or DB query using Mule 4 Repeatable File Store Streaming (never load all 5M rows into memory), feed it into a Batch Job with tuned blockSize (e.g., 500–1000), and deduplicate using either a Database UPSERT/MERGE on a unique business key (fastest and zero memory pressure) or an Idempotent Message Validator backed by a persistent store, committing via Bulk Insert inside a Batch Aggregator.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Best-practice 5M pipeline:
+// 1. Streaming File/SFTP/DB Read (streaming=true)
+// 2. Batch Job (maxFailedRecords=-1, blockSize=500)
+// 3. Batch Aggregator (size=500) -&gt; DB Bulk MERGE / ON CONFLICT DO NOTHING
+// Avoid storing 5M keys in Object Store v2 (TPS/cost bottleneck) — push dedup to DB!</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Why shouldn&#x27;t you use an in-memory Object Store to deduplicate 5 million records? A: 5M keys will exhaust CloudHub worker heap (OOM), and 5M OSv2 API calls will hit rate limits — DB unique index + MERGE handles it natively.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-tt-q11">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q11</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">When should you use Mule Cache Scope vs Object Store v2 vs a Database?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Use Cache Scope to memoize expensive, repeatable read responses (like product catalog or exchange rates) inside a flow using an automated Caching Strategy key. Use Object Store v2 for lightweight key-value state like OAuth tokens, watermarks, or idempotency keys (&lt;10 MB per value). Use a Database whenever you need relational queries, joins, reporting, ACID transactions, or long-term audit persistence.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Cache Scope -&gt; Automatic response caching (in-memory or OSv2-backed)
+// Object Store v2 -&gt; Key-value state (tokens, watermarks, max 10MB/entry, 30-day rolling TTL)
+// Database -&gt; Complex queries, &gt;10MB records, permanent business data</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Does Cache Scope work on non-repeatable streams? A: No — Cache Scope only caches repeatable payloads (Repeatable In-Memory or Repeatable File Store streams).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-tt-q12">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q12</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">What are Mule Domain Projects (Shared Resources) and Global Error Handlers — and where do Domain Projects NOT work?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;A Mule Domain Project shares common connector configurations (like an HTTP Listener port, JMS/VM queues, or DB connection pool) across multiple Mule apps deployed on the SAME On-Premises / Hybrid Mule Runtime. Crucially, Domain Projects are NOT supported on CloudHub 1.0, CloudHub 2.0, or Runtime Fabric because each app runs in its own isolated container/worker — on CloudHub, share reusable Global Error Handlers via a versioned Maven dependency JAR published to Anypoint Exchange.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>&lt;!-- Share Global Error Handler on CloudHub via Maven dependency --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.company.mule&lt;/groupId&gt;
+  &lt;artifactId&gt;common-error-handler&lt;/artifactId&gt;
+  &lt;version&gt;2.1.0&lt;/version&gt;
+  &lt;classifier&gt;mule-plugin&lt;/classifier&gt;
+&lt;/dependency&gt;</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: How do you wire the shared Global Error Handler into your app? A: Import the plugin XML with &lt;import file=&quot;global-error-handler.xml&quot;/&gt; and set &lt;configuration defaultErrorHandler-ref=&quot;global-error-handler&quot;/&gt;.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-tt-q13">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q13</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module TT</span>
+      </div>
+      <h3 class="q-title">How does Processor-Level (Try Scope) vs Flow-Level vs Global Error Handling execute in Mule 4?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Mule 4 resolves errors from the innermost scope outward: first a Try scope around a specific processor, then the enclosing Flow&#x27;s error handler, and finally the Application&#x27;s Global Error Handler (referenced via Configuration -&gt; defaultErrorHandler-ref) or Mule&#x27;s Default Error Handler if none matches. Remember that Sub-flows cannot have their own error handler — errors inside a sub-flow bubble up to the calling flow.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>Execution Order on Error:
+1. Innermost Try Scope Error Handler
+2. Enclosing Flow Error Handler
+3. Global Error Handler (defaultErrorHandler-ref)
+4. Mule Default System Error Handler (logs + propagates)</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What happens if a Try scope has On Error Continue? A: The error is swallowed, the Try scope succeeds with the handler&#x27;s payload, and the next processor in the parent flow continues normally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="blog-article" data-category="CloudHub, RAML &amp; DataWeave Coding" data-role="Developer / Senior Developer" id="mod-uu" aria-labelledby="mod-uu-title">
+  <div class="article-header">
+    <div class="article-meta">
+      <span class="badge badge-lead">Module UU</span>
+      <span class="badge badge-lead">[DEVELOPER / SENIOR DEVELOPER]</span>
+      <span class="badge badge-primary">CloudHub, RAML &amp; DataWeave Coding</span>
+      <span>⏱️ 12 min read</span>
+      <span>🎯 12 Interview Topics</span>
+    </div>
+    <h2 class="article-title" id="mod-uu-title">☁️ CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)</h2>
+    <p class="article-excerpt">High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions (pluck, zip, key removal, log, splitBy, null coalescing).</p>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-uu-q1">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q1</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">What is a Static IP in CloudHub, and in which exact scenarios does a Static IP get changed or released?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;A Static IP assigns a fixed public IPv4 address to a CloudHub 1.0 worker (or Private Space egress in CloudHub 2.0) so external partners can whitelist it in their firewall. Restarting or redeploying an app in the SAME region keeps the Static IP intact. It changes or is released ONLY when you delete the application, redeploy it to a different geographic region, or explicitly disable/release the Static IP option.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Static IP KEPT: App restart, code redeploy, vCore scale in SAME region
+// Static IP LOST/CHANGED:
+//   1. Application deleted
+//   2. Redeployed to a different AWS region
+//   3. Static IP manually disabled/released in Runtime Manager</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: How are Static IPs handled differently in CloudHub 2.0? A: CloudHub 2.0 Private Spaces provide shared outbound static IPs at the Private Space level instead of per-worker static IPs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-uu-q2">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q2</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">How does a MuleSoft Scheduler run in a multi-worker CloudHub environment, and what timezone does it use by default?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;All CloudHub Schedulers run in UTC timezone by default (even if you configure a Cron expression, always specify the timeZone attribute explicitly for local schedules). In a multi-worker CloudHub 1.0 deployment or multi-replica CloudHub 2.0 deployment, Runtime Manager automatically coordinates polling so ONLY the primary worker/replica fires the Scheduler — preventing duplicate job execution unless an app is manually deployed across separate regions.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>&lt;scheduler doc:name=&quot;Midnight EST Sync&quot;&gt;
+  &lt;scheduling-strategy&gt;
+    &lt;cron expression=&quot;0 0 0 * * ?&quot; timeZone=&quot;America/New_York&quot;/&gt;
+  &lt;/scheduling-strategy&gt;
+&lt;/scheduler&gt;</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What happens on an On-Premises Mule Cluster vs independent standalone nodes? A: A Mule Cluster runs the Scheduler only on the primary node; independent unclustered servers will EACH fire the Scheduler simultaneously.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-uu-q3">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q3</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">What is the default CloudHub log retention limit, and what happens to your logs when you delete a Mule application?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;CloudHub retains up to 100 MB of logs per application/worker OR up to 30 days, whichever limit is reached first (older logs roll off automatically). If you delete the Mule application from Runtime Manager, all CloudHub-hosted logs for that application are permanently deleted and cannot be recovered — which is why enterprises forward logs externally to Splunk, ELK, or Datadog.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// CloudHub Built-in Log Limits:
+// Max Size: 100 MB per app/worker | Max Age: 30 days
+// On App Delete -&gt; Logs permanently wiped
+// Production Fix -&gt; Forward via Log4j2 AsyncRoot to Splunk HEC / ELK</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What setting must you enable in Runtime Manager if you configure a custom Log4j2 Splunk appender on CloudHub? A: Check &#x27;Disable CloudHub Logs&#x27; in Runtime Manager -&gt; Settings -&gt; Logging.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-uu-q4">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q4</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">How do you prevent a Mule application hosted in CloudHub from being publicly accessible on the internet?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Deploy the app inside an Anypoint VPC (CloudHub 1.0) or Private Space (CloudHub 2.0), bind the HTTP Listener to the private internal port (8091 HTTP / 8092 HTTPS instead of public 8081/8082), remove any public ingress/DLB mapping for internal Process/System APIs, and restrict inbound firewall rules strictly to VPC CIDR / Anypoint VPN / Transit Gateway ranges.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// CloudHub 1.0 Ports:
+//   8081/8082 -&gt; Publicly reachable via *.cloudhub.io
+//   8091/8092 -&gt; Private VPC-only (internal SAPI/PAPI)
+// CloudHub 2.0 Private Space:
+//   Disable Public Endpoint -&gt; Accessible only via Private Ingress / VPN</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Should System APIs ever have a public DLB/Ingress URL? A: No — only Experience APIs should be exposed on public ingress; Process and System APIs should remain private inside the VPC/Private Space.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-uu-q5">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q5</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">Can one Mule app access another Mule app&#x27;s Object Store v2? Explain the 10 MB limit and Entry TTL vs Expiration Interval.</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;By default, Object Store v2 is isolated per Mule application and environment, so App A cannot directly read App B&#x27;s Object Store via the Object Store connector — to share data across apps, either expose a thin System API or call the Object Store v2 REST API with authorized Connected App credentials. Each value is capped at 10 MB; Entry TTL defines how long a key lives before expiring, while Expiration Interval defines how often the background thread sweeps expired keys.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>&lt;os:object-store name=&quot;Token_Store&quot;
+  persistent=&quot;true&quot;
+  entryTtl=&quot;30&quot; entryTtlUnit=&quot;MINUTES&quot;
+  expirationInterval=&quot;5&quot; expirationIntervalUnit=&quot;MINUTES&quot;/&gt;
+&lt;!-- Max single value size in OSv2 = 10 MB --&gt;</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What is the difference between Transient and Persistent Object Store? A: Transient stores data in JVM memory (lost on restart); Persistent survives restarts and is backed by OSv2 on CloudHub.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-uu-q6">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q6</span>
+        <span class="badge badge-senior">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">Quiz Scenario: A CloudHub app in US-West caches tokens in Object Store. US-West fails over to US-East — is the cached data accessible?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;No. Object Store v2 (and legacy OSv1) is scoped to a single CloudHub deployment region and does not replicate across regions automatically. In a cross-region failover (US-West to US-East), the US-East instance starts with an empty Object Store — so your app must gracefully handle cache misses by re-fetching OAuth tokens, or use a globally replicated external store like Redis Enterprise or DynamoDB Global Tables.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Failover-safe token fetch pattern:
+// 1. OS:Retrieve (defaultValue: null)
+// 2. If null -&gt; Call OAuth Token Endpoint -&gt; OS:Store
+// Result: Zero downtime even after cross-region failover</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Does OSv2 automatically replicate across Availability Zones within the SAME region? A: Yes — OSv2 is multi-AZ within a single region, just not cross-region.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-uu-q7">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q7</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">How do you mask sensitive property values in CloudHub Runtime Manager and update a password without touching code?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Declare the property keys inside secureProperties in mule-artifact.json (e.g., [&quot;db.password&quot;, &quot;splunk.hec.token&quot;]) so Runtime Manager permanently hides their values in the UI and audit logs. To rotate a password without touching or rebuilding code, override the property in Runtime Manager -&gt; Settings -&gt; Properties (or update it via CI/CD/Anypoint CLI) and apply changes to restart the worker with the new value.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// mule-artifact.json
+{
+  &quot;minMuleVersion&quot;: &quot;4.9.0&quot;,
+  &quot;secureProperties&quot;: [
+    &quot;db.password&quot;,
+    &quot;sfdc.securityToken&quot;,
+    &quot;encryption.key&quot;
+  ]
+}</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: If you update a property in Runtime Manager, does it take effect immediately without restart? A: Clicking &#x27;Apply Changes&#x27; triggers a zero-downtime rolling restart of CloudHub workers so the new property is loaded.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-uu-q8">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q8</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">Anypoint Exchange Quizzes: (1) Will a connector published in &#x27;Development&#x27; lifecycle state appear in Anypoint Studio? (2) What happens if a developer requests API access when no SLA tiers exist?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;First, assets published in Development lifecycle state are hidden from normal Exchange discovery and will NOT appear in Anypoint Studio&#x27;s default &#x27;Add Modules&#x27; search (only Stable assets appear by default unless specifically searched/promoted). Second, if an API in Exchange has NO SLA tiers defined, a developer can still request access if an API instance exists — the request is simply auto-approved (or pending manual approval depending on API Manager settings) without an SLA tier selection.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Exchange Asset Lifecycle States:
+//   Development -&gt; Hidden from default Studio search (work-in-progress)
+//   Stable      -&gt; Visible in Studio &amp; Exchange portal for consumers
+//   Deprecated  -&gt; Flagged with migration warning
+// Request Access without SLA tiers -&gt; No tier dropdown; basic Client ID approval</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: When MUST you define at least one SLA tier in API Manager? A: Whenever you apply a Rate Limiting — SLA Based or Spike Control SLA policy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-uu-q9">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q9</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">How do you pass unique response examples per endpoint when modularizing a RAML 1.0 specification with Resource Types?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Define parameterized placeholders using double angle brackets (like &lt;&lt;exampleResponse&gt;&gt;) inside the reusable Resource Type file, and pass each endpoint&#x27;s specific !include example file when applying the type in the root RAML.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code># resourceTypes/collection.raml
+get:
+  responses:
+    200:
+      body:
+        application/json:
+          example: &lt;&lt;exampleResponse&gt;&gt;
+
+# root api.raml
+/orders:
+  type: { collection: { exampleResponse: !include examples/orders-200.json } }
+/customers:
+  type: { collection: { exampleResponse: !include examples/customers-200.json } }</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What is the difference between a RAML Trait and a Resource Type? A: A Trait applies to a single HTTP method (e.g., queryParams, common error headers via `is:`), whereas a Resource Type defines reusable patterns across an entire resource and its methods (via `type:`).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-uu-q10">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q10</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">How can you consume a Basic-Auth REST API in MuleSoft WITHOUT configuring username and password inside the HTTP Request connector config?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Compute the Basic Authentication header dynamically in DataWeave using dw::core::Binaries::toBase64 on &#x27;username:password&#x27; and pass it inside the HTTP Request&#x27;s Headers tab as Authorization: &#x27;Basic &#x27; ++ toBase64(...). This is especially useful when credentials vary per tenant or are fetched dynamically at runtime from a Vault.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>%dw 2.0
+import * from dw::core::Binaries
+output application/java
+---
+{
+  &quot;Authorization&quot;: &quot;Basic &quot; ++ toBase64((vars.user ++ &quot;:&quot; ++ vars.pass) as Binary)
+}</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: Should you log this computed Authorization header in production? A: Never — mask Authorization headers in loggers and use Secure Properties / Secrets Manager for the raw credentials.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-uu-q11">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q11</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">Live DataWeave 2.0 Coding Round: How do you (1) map Object keys/values to an Array, (2) merge two arrays into pairs, (3) drop sensitive fields, (4) log inline, and (5) trim/split strings with null defaults?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;Use pluck to convert an Object into an Array; zip to pair two arrays into an array of arrays; the minus operator (payload - &#x27;age&#x27; - &#x27;ssn&#x27;) to exclude sensitive fields; log(&#x27;DEBUG&#x27;, payload) + now() to log with timestamp; trim() and splitBy(&#x27;,&#x27;) for string cleanup; and the ?? default operator for null safety.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>%dw 2.0
+output application/json
+---
+{
+  objToArray:  { a: 1, b: 2 } pluck ((v, k) -&gt; { key: k, val: v }),
+  zipped:      [&quot;id&quot;, &quot;name&quot;] zip [101, &quot;Niranjan&quot;],
+  sanitized:   ({ name: &quot;Ana&quot;, age: 30, ssn: &quot;123&quot; } - &quot;age&quot; - &quot;ssn&quot;),
+  cleanedTags: (trim(payload.tags ?? &quot;mule,api&quot;) splitBy &quot;,&quot;),
+  loggedTime:  log(&quot;CURRENT_TIME&quot;, now() as String { format: &quot;yyyy-MM-dd&#x27;T&#x27;HH:mm:ss&#x27;Z&#x27;&quot; })
+}</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: What is the return type of mapObject vs pluck? A: mapObject returns an Object; pluck returns an Array.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior developer" id="mod-uu-q12">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q12</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module UU</span>
+      </div>
+      <h3 class="q-title">Explain the Mule 4 Event structure, why DataWeave lookup() is discouraged vs Flow Reference, and key default Studio/CloudHub ports.</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Verbal Pitch — Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">
+              <p>&quot;A Mule 4 Event contains a Mule Message (Payload + immutable Attributes like HTTP headers/queryParams) plus Variables (vars — replacing Mule 3 flowVars/sessionVars). DataWeave&#x27;s lookup(&#x27;flowName&#x27;, payload) can ONLY invoke private/main flows (never sub-flows), drops variables/attributes, and hurts performance — always prefer Flow Reference. Key defaults: APIkit HTTP Listener 0.0.0.0:8081, Mule Debugger port 6666, and src/main/resources holds YAML configs, .dwl scripts, and log4j2.xml.&quot;</p>
+            </div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>Real-Time Project Example &amp; Implementation</strong></div>
+            <div class="callout-body">
+              <pre><code>// Mule 4 Event Anatomy:
+//   Event -&gt; { Message: { payload, attributes }, variables }
+// Default Ports:
+//   APIkit Scaffold Listener : 0.0.0.0:8081 (HTTP) / 8082 (HTTPS)
+//   Anypoint Studio Debugger : 6666
+//   CloudHub Private VPC     : 8091 (HTTP) / 8092 (HTTPS)
+// Tip: Yes, Anypoint Studio can run multiple Mule apps simultaneously (just use unique HTTP ports or a Domain project).</code></pre>
+            </div>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
+            <div class="callout-body">
+              <p>Q: When would you use Parse Template instead of DataWeave? A: Only for rendering static HTML email bodies or plain-text templates with embedded #[payload.name] expressions; for JSON/XML/CSV always use DataWeave.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

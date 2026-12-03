@@ -17,7 +17,7 @@ TOPICS_DIR = ROOT / "topics"
 INDEX_HTML = ROOT / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 BASE_URL = "https://niranjanpotter.github.io"
-TODAY = "2026-11-28"
+TODAY = "2026-12-03"
 
 
 def slugify(text: str, mod_id: str) -> str:
@@ -128,7 +128,7 @@ def main() -> None:
             "datePublished": "2026-11-28T00:00:00+00:00",
             "dateModified": "2026-11-28T00:00:00+00:00",
             "mainEntityOfPage": t["url"],
-            "image": f"{BASE_URL}/assets/img/og-article.png",
+            "image": f"{BASE_URL}/assets/img/og-article.png?v=20261203",
         }
 
         nav_links = []
@@ -162,11 +162,11 @@ def main() -> None:
   <meta property="og:description" content="{html.escape(t['excerpt'][:158])}">
   <meta property="og:url" content="{t['url']}">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="{BASE_URL}/assets/img/og-article.png">
+  <meta property="og:image" content="{BASE_URL}/assets/img/og-article.png?v=20261203">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{BASE_URL}/assets/img/og-article.png">
+  <meta name="twitter:image" content="{BASE_URL}/assets/img/og-article.png?v=20261203">
   <link rel="stylesheet" href="../assets/css/article.css">
   <link rel="stylesheet" href="../assets/css/diagrams.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">

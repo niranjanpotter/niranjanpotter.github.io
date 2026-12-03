@@ -55,6 +55,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://niranjanpotter.github.io/topics/dataweave-2-0-reference-core-operators.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -230,6 +236,12 @@
   </url>
   <url>
     <loc>https://niranjanpotter.github.io/topics/mulesoft-quick-reference-interview-cheat-sheet.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://niranjanpotter.github.io/topics/mulesoft-real-company-interview-questions-deloitte-persistent-genpact-he.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
