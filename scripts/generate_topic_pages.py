@@ -17,7 +17,68 @@ TOPICS_DIR = ROOT / "topics"
 INDEX_HTML = ROOT / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 BASE_URL = "https://niranjanpotter.github.io"
-TODAY = "2026-12-03"
+TODAY = "2026-12-04"
+
+FUNNEL_GUIDES = [
+    (("splunk", "log", "telemetry", "opentelemetry", "observ", "monitor"), "Connect MuleSoft with Splunk (All 8 Ways & HEC)", "https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration.html"),
+    (("bitbucket", "git", "cicd", "ci/cd", "maven", "devops", "deployment"), "Push MuleSoft Code to Bitbucket (2026 API Tokens)", "https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket.html"),
+    (("dataweave", "dw", "map", "pluck", "transform", "dwl"), "DataWeave CLI (dw v2.12.3) Setup & CI/CD Tests", "https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide.html"),
+    (("idp", "document", "ocr", "pdf", "invoice", "extract"), "MuleSoft IDP Setup Guide (Actions & REST API)", "https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-idp-intelligent-document-processing-setup.html"),
+    (("oauth", "jwt", "tls", "mtls", "security", "keystore", "4.13", "jpms", "java"), "Mule 4.13 & DataWeave 2.13: Native JWT & JPMS", "https://mulesoft.niranjanpotter.dpdns.org/blog/mule-4-13-dataweave-2-13-jwt-jpms-upgrade-guide.html"),
+    (("cloudhub", "dlb", "vpc", "502", "static ip", "balancer"), "Fix CloudHub DLB 502 TLS Errors & Maven Builds", "https://mulesoft.niranjanpotter.dpdns.org/blog/cloudhub-dlb-tls-502-maven-4-10-4-cicd-fixes.html"),
+    (("agentforce", "ai", "mcp", "vibes", "a2a", "rag", "einstein"), "MuleSoft MCP Connector: Server & Client Setup", "https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-mcp-connector-server-client-setup.html"),
+    (("rtf", "runtime fabric", "kubernetes", "eks", "aks"), "Anypoint Runtime Fabric (RTF 3.x) on Kubernetes", "https://mulesoft.niranjanpotter.dpdns.org/blog/anypoint-runtime-fabric-rtf-3-kubernetes-eks-setup.html"),
+    (("raml", "openapi", "oas", "apikit", "api-led", "exchange"), "RAML to OpenAPI (OAS 3.1) Modular Migration", "https://mulesoft.niranjanpotter.dpdns.org/blog/raml-to-openapi-oas-3-1-modular-migration-mulesoft.html"),
+    (("competitor", "azure", "apim", "workato", "architect", "discovery"), "MuleSoft vs Azure APIM: 15 POC Questions & Matrix", "https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-vs-azure-api-management-poc.html"),
+    (("batch", "foreach", "scatter", "error", "mq", "objectstore", "cache", "retry"), "Scatter-Gather vs Parallel ForEach & Dynamic Secrets", "https://mulesoft.niranjanpotter.dpdns.org/blog/scatter-gather-vs-parallel-foreach-dynamic-db-secrets.html"),
+]
+
+FUNNEL_TOOLS = [
+    (("oauth", "jwt", "tls", "security", "auth"), "Offline JWT Decoder & Security Auditor", "https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor.html"),
+    (("dataweave", "dw", "transform", "map", "coding", "json", "xml"), "Offline JSON-to-DataWeave 2.0 Mapper", "https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper.html"),
+    (("log", "splunk", "pii", "error", "production", "monitoring"), "Offline PII Log Scrubber (DW Masking)", "https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking.html"),
+    (("scheduler", "cron", "batch", "quartz", "polling"), "Mule 4 Quartz Cron Expression Builder", "https://niranjanpotter.dpdns.org/mule4-quartz-cron-expression-builder.html"),
+    (("raml", "openapi", "mcp", "ai", "agent", "api"), "REST-to-MCP Tool & RAML Schema Generator", "https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator.html"),
+    (("competitor", "architect", "best", "java", "vibes", "quality"), "MuleGuard Static Quality & Security Rules", "https://niranjanpotter.dpdns.org/muleguard.html"),
+]
+
+
+def build_funnel_links(t: dict) -> list[tuple[str, str]]:
+    hay = f"{t['title']} {t['cat']} {t['excerpt']}".lower()
+    picked: list[tuple[str, str]] = []
+    for kws, label, url in FUNNEL_GUIDES:
+        if any(k in hay for k in kws):
+            picked.append((f"📘 {label}", url))
+        if len(picked) >= 3:
+            break
+    # Always include Splunk or Bitbucket fallback so newest guides receive strong internal links
+    fallbacks = [
+        ("📘 Connect MuleSoft with Splunk (All 8 Ways)", "https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration.html"),
+        ("📘 Push MuleSoft Code to Bitbucket (2026 API Tokens)", "https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket.html"),
+        ("📘 DataWeave CLI (dw v2.12.3) Setup & CI/CD", "https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide.html"),
+    ]
+    for lbl, u in fallbacks:
+        if len(picked) >= 3:
+            break
+        if all(x[1] != u for x in picked):
+            picked.append((lbl, u))
+
+    tools_picked: list[tuple[str, str]] = []
+    for kws, label, url in FUNNEL_TOOLS:
+        if any(k in hay for k in kws):
+            tools_picked.append((f"🛠️ {label}", url))
+        if len(tools_picked) >= 2:
+            break
+    if len(tools_picked) < 2:
+        for lbl, u in [
+            ("🛠️ Offline JSON-to-DataWeave 2.0 Mapper", "https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper.html"),
+            ("🛠️ 2026 Platform Radar (MuleSoft vs Workato vs SAP)", "https://niranjanpotter.dpdns.org/mulesoft-vs-workato-vs-salesforce-vs-sap-2026.html"),
+        ]:
+            if len(tools_picked) >= 2:
+                break
+            if all(x[1] != u for x in tools_picked):
+                tools_picked.append((lbl, u))
+    return picked + tools_picked
 
 
 def slugify(text: str, mod_id: str) -> str:
@@ -128,8 +189,19 @@ def main() -> None:
             "datePublished": "2026-11-28T00:00:00+00:00",
             "dateModified": "2026-11-28T00:00:00+00:00",
             "mainEntityOfPage": t["url"],
-            "image": f"{BASE_URL}/assets/img/og-article.png?v=20261203",
+            "image": f"{BASE_URL}/assets/img/og-article.png?v=20261203c",
         }
+
+        funnel_items = "".join(
+            f'<li><a href="{u}" target="_blank" rel="noopener">{html.escape(lbl)} ↗</a></li>'
+            for lbl, u in build_funnel_links(t)
+        )
+        funnel_html = f"""<section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
+      <h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+        {funnel_items}
+      </ul>
+    </section>"""
 
         nav_links = []
         if prev_t:
@@ -162,11 +234,11 @@ def main() -> None:
   <meta property="og:description" content="{html.escape(t['excerpt'][:158])}">
   <meta property="og:url" content="{t['url']}">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="{BASE_URL}/assets/img/og-article.png?v=20261203">
+  <meta property="og:image" content="{BASE_URL}/assets/img/og-article.png?v=20261203c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{BASE_URL}/assets/img/og-article.png?v=20261203">
+  <meta name="twitter:image" content="{BASE_URL}/assets/img/og-article.png?v=20261203c">
   <link rel="stylesheet" href="../assets/css/article.css">
   <link rel="stylesheet" href="../assets/css/diagrams.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,7 +281,9 @@ def main() -> None:
       {prev_next_html}
     </main>
 
-    <section class="related-topics-section" style="margin-top: 44px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
+    {funnel_html}
+
+    <section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
       <h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
       <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
         {rel_items}
@@ -252,6 +326,14 @@ def main() -> None:
   <p style="margin:0 0 14px 0;opacity:0.8;font-size:0.9rem;">Each MuleSoft interview module has its own dedicated page with scenario Q&amp;As, architecture diagrams, and DataWeave examples.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;">
 {links_html}
+  </div>
+  <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+    <strong style="font-size:0.85rem;color:#38bdf8;">Latest Setup Playbooks &amp; Tools:</strong>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration.html" target="_blank" rel="noopener" style="font-size:0.82rem;color:#e2e8f0;text-decoration:underline;">Splunk HEC Logging (All 8 Ways) ↗</a>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket.html" target="_blank" rel="noopener" style="font-size:0.82rem;color:#e2e8f0;text-decoration:underline;">Bitbucket 2026 API Tokens ↗</a>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-idp-intelligent-document-processing-setup.html" target="_blank" rel="noopener" style="font-size:0.82rem;color:#e2e8f0;text-decoration:underline;">MuleSoft IDP Setup ↗</a>
+    <a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide.html" target="_blank" rel="noopener" style="font-size:0.82rem;color:#e2e8f0;text-decoration:underline;">DataWeave CLI (dw v2.12.3) ↗</a>
+    <a href="https://niranjanpotter.dpdns.org/" target="_blank" rel="noopener" style="font-size:0.82rem;color:#34d399;text-decoration:underline;">17 Offline Architect Tools ↗</a>
   </div>
 </section>
 {dir_end}"""

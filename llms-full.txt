@@ -79,7 +79,7 @@ Key Topics Covered: 🚨 20 Production Scenario Questions & Cross-Questions (S1-
 ## 13. 2026 AI Agentforce, MCP & Autonomous Agent Networks — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-2026-ai-agentforce-mcp-autonomous-agent-networks.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for 2026 AI Agentforce, MCP & Autonomous Agent Networks.
-Key Topics Covered: 🤖 2026 AI Agentforce, MCP & Autonomous Agent Networks | What is Anypoint Topic Center and how do you expose MuleSoft APIs as Salesforce Agentforce Actions? | What is the Model Context Protocol (MCP) Connector in MuleSoft and how does it connect AI Agents to enterprise APIs? | How does MuleSoft Model Proxy optimize LLM costs using Semantic Caching and fallback routing? | How do you define and orchestrate autonomous multi-agent networks in MuleSoft using agent-network.yaml? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🤖 2026 AI Agentforce, MCP & Autonomous Agent Networks | What is Anypoint Topic Center and how do you expose MuleSoft APIs as Salesforce Agentforce Actions? | What is the Model Context Protocol (MCP) Connector in MuleSoft and how does it connect AI Agents to enterprise APIs? | How does MuleSoft Model Proxy optimize LLM costs using Semantic Caching and fallback routing? | How do you define and orchestrate autonomous multi-agent networks in MuleSoft using agent-network.yaml? | 🚀 Step-by-Step Production Setup Guides & Free Tools
 
 ---
 ## 14. 2026 Modern Tech: Agentforce AI, MCP & Snowflake — MuleSoft Interview Q&A (2026)
@@ -91,13 +91,13 @@ Key Topics Covered: ❄️ 2026 Modern Tech: Agentforce AI, MCP & Snowflake | Wh
 ## 15. Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-advanced-enterprise-connectors-snowflake-servicenow-workday-cos.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC).
-Key Topics Covered: 🔌 Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC) | How do you integrate MuleSoft with Snowflake for high-volume data warehouse ingestion? | How do you implement gRPC services in MuleSoft with Protocol Buffers and HTTP/2 multiplexing? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🔌 Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB & gRPC) | How do you integrate MuleSoft with Snowflake for high-volume data warehouse ingestion? | How do you implement gRPC services in MuleSoft with Protocol Buffers and HTTP/2 multiplexing? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 16. API-led Connectivity Deep Dive (RAML, Policies) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-api-led-connectivity-deep-dive-raml-policies.html
 Summary: RAML 1.0 vs OAS 3.0, API Autodiscovery, API Manager policies (Client ID, Rate Limiting, JWT Validation), and Exchange assets.
-Key Topics Covered: 🏗️ API-led Connectivity Deep Dive (RAML, Policies) | What is RAML? Why do you design API specs before coding? | What is API AutoDiscovery? Why is it important? | What policies have you used in API Manager? | What is Anypoint Exchange? How do you use it? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🏗️ API-led Connectivity Deep Dive (RAML, Policies) | What is RAML? Why do you design API specs before coding? | What is API AutoDiscovery? Why is it important? | What policies have you used in API Manager? | What is Anypoint Exchange? How do you use it? | 🚀 Step-by-Step Production Setup Guides & Free Tools
 
 ---
 ## 17. Architect: Client Communication & Stakeholder Alignment — MuleSoft Interview Q&A (2026)
@@ -127,13 +127,13 @@ Key Topics Covered: 🧭 Architect: Requirement Gathering & Discovery Framework 
 ## 21. AWS Integration Patterns (S3, SQS, DynamoDB) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html
 Summary: AWS SigV4, S3 createObject, DynamoDB queries, SQS vs Anypoint MQ, and visibility timeout tuning.
-Key Topics Covered: 📦 AWS Integration Patterns (S3, SQS, DynamoDB) | How do you integrate MuleSoft with AWS (S3, SQS, DynamoDB, Secrets Manager)? | How do authentication, IAM roles, SigV4 signing, and dynamic AWS S3 DWL loading work in Mule 4? | What is the difference between Amazon SQS and Anypoint MQ? | How do you handle SQS visibility timeout in MuleSoft processing? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 📦 AWS Integration Patterns (S3, SQS, DynamoDB) | How do you integrate MuleSoft with AWS (S3, SQS, DynamoDB, Secrets Manager)? | How do authentication, IAM roles, SigV4 signing, and dynamic AWS S3 DWL loading work in Mule 4? | What is the difference between Amazon SQS and Anypoint MQ? | How do you handle SQS visibility timeout in MuleSoft processing? | 🚀 Step-by-Step Production Setup Guides & Free Tools
 
 ---
 ## 22. B2B Integration, EDI (X12/EDIFACT) & Partner Manager — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-b2b-integration-edi-x12-edifact-partner-manager.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for B2B Integration, EDI (X12/EDIFACT) & Partner Manager.
-Key Topics Covered: 🌐 B2B Integration, EDI (X12/EDIFACT) & Partner Manager | What is Anypoint Partner Manager (APM) and how does it modernize B2B EDI supply chain integrations? | How do you parse ANSI X12 850 (Purchase Order) into JSON using the X12 EDI Connector and ESL schemas? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🌐 B2B Integration, EDI (X12/EDIFACT) & Partner Manager | What is Anypoint Partner Manager (APM) and how does it modernize B2B EDI supply chain integrations? | How do you parse ANSI X12 850 (Purchase Order) into JSON using the X12 EDI Connector and ESL schemas? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 23. Batch Processing Deep Dive — MuleSoft Interview Q&A (2026)
@@ -145,7 +145,7 @@ Key Topics Covered: 📊 Batch Processing Deep Dive | What is a Batch Job? What 
 ## 24. Choice Router, First Successful & Async Scopes — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-choice-router-first-successful-async-scopes.html
 Summary: Conditional routing, fallback execution, async fire-and-forget, and thread pool handover.
-Key Topics Covered: 🔀 Choice Router, First Successful & Async Scopes | What is Choice Router? How does it work? | What is the difference between Choice Router and First Successful? | What is Async Scope? When do you use it? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🔀 Choice Router, First Successful & Async Scopes | What is Choice Router? How does it work? | What is the difference between Choice Router and First Successful? | What is Async Scope? When do you use it? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 25. Core Connectors & Protocols (HTTP, DB, JMS, Kafka, VM) — MuleSoft Interview Q&A (2026)
@@ -157,7 +157,7 @@ Key Topics Covered: 🔌 Core Connectors & Protocols (HTTP, DB, JMS, Kafka, VM) 
 ## 26. Enterprise Utility & Energy Platform Deep Dive — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-enterprise-utility-energy-platform-deep-dive.html
 Summary: Full enterprise case study: 5M customers, 44 APIs, SAP S/4HANA billing, DynamoDB preferences, 55% latency drop.
-Key Topics Covered: ⚡ Enterprise Utility & Energy Platform Deep Dive | What is horizontal vs vertical scaling? When do you use each in MuleSoft? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: ⚡ Enterprise Utility & Energy Platform Deep Dive | What is horizontal vs vertical scaling? When do you use each in MuleSoft? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 27. Error Handling Deep Dive (Continue vs Propagate) — MuleSoft Interview Q&A (2026)
@@ -169,7 +169,7 @@ Key Topics Covered: ⚠️ Error Handling Deep Dive (Continue vs Propagate) | Wh
 ## 28. ForEach & Parallel ForEach Scopes — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-foreach-parallel-foreach-scopes.html
 Summary: Sequential vs parallel record processing, exception isolation, payload mutability, and memory impact.
-Key Topics Covered: 🔁 ForEach & Parallel ForEach Scopes | What is ForEach? How does it work and what is its output? | If a record fails inside ForEach, what happens? How do you handle it? | What is Parallel ForEach? How is it different from ForEach? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🔁 ForEach & Parallel ForEach Scopes | What is ForEach? How does it work and what is its output? | If a record fails inside ForEach, what happens? How do you handle it? | What is Parallel ForEach? How is it different from ForEach? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 29. Global Consulting Interview Questions (PWC, Deloitte, Hexaware) — MuleSoft Interview Q&A (2026)
@@ -181,7 +181,7 @@ Key Topics Covered: 💼 Global Consulting Interview Questions (PWC, Deloitte, H
 ## 30. Interview Day Strategy & STAR Method — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-interview-day-strategy-star-method.html
 Summary: STAR framework execution, 30-minute pre-interview checklist, handling unknown questions, and salary negotiation tactics.
-Key Topics Covered: 🎯 Interview Day Strategy & STAR Method | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🎯 Interview Day Strategy & STAR Method | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 31. Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps) — MuleSoft Interview Q&A (2026)
@@ -193,7 +193,7 @@ Key Topics Covered: 🔥 Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 
 ## 32. Live Whiteboard Architecture Guide & Scripts — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-live-whiteboard-architecture-guide-scripts.html
 Summary: Step-by-step whiteboard drawing formula, exact verbal walkthrough scripts, and phrases that demonstrate enterprise seniority.
-Key Topics Covered: 📐 Live Whiteboard Architecture Guide & Scripts | What is the Einstein AI Connector? How is it different from the Inference Connector? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 📐 Live Whiteboard Architecture Guide & Scripts | What is the Einstein AI Connector? How is it different from the Inference Connector? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 33. MUnit Testing Framework & Mocking — MuleSoft Interview Q&A (2026)
@@ -205,31 +205,31 @@ Key Topics Covered: 🧪 MUnit Testing Framework & Mocking | How do you write MU
 ## 34. OAuth 2.0 & JWT Bearer Token Flow — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-oauth-2-0-jwt-bearer-token-flow.html
 Summary: Connected App setup, X.509 certificate generation, zero-downtime key rotation, and multi-environment setup.
-Key Topics Covered: 🔑 OAuth 2.0 & JWT Bearer Token Flow | Explain the Salesforce JWT Bearer authentication flow step by step. | How do you rotate the JWT signing key without downtime? | Can the same Connected App be used across multiple environments? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🔑 OAuth 2.0 & JWT Bearer Token Flow | Explain the Salesforce JWT Bearer authentication flow step by step. | How do you rotate the JWT signing key without downtime? | Can the same Connected App be used across multiple environments? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 35. ObjectStore Deep Dive (OSv2, TTL, Watermarking) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-objectstore-deep-dive-osv2-ttl-watermarking.html
 Summary: Object Store v2 in CloudHub, TTL expiration, watermarking for incremental syncs, and Cache scope comparison.
-Key Topics Covered: 🗄️ ObjectStore Deep Dive (OSv2, TTL, Watermarking) | What is ObjectStore? What are the types? | What is watermarking? How does ObjectStore store watermark values? | What is cache scope? How is it different from ObjectStore? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🗄️ ObjectStore Deep Dive (OSv2, TTL, Watermarking) | What is ObjectStore? What are the types? | What is watermarking? How does ObjectStore store watermark values? | What is cache scope? How is it different from ObjectStore? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 36. Platform Events & Change Data Capture (CDC) — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-platform-events-change-data-capture-cdc.html
 Summary: Event replay channels, 72-hour retention, duplicate event deduplication, and CDC vs Platform Events.
-Key Topics Covered: ⚡ Platform Events & Change Data Capture (CDC) | What are Platform Events? How do you subscribe in MuleSoft? | What is event retention? What if Mule app is down >72 hours? | How do you handle duplicate Platform Events (at-least-once delivery)? | Difference between Platform Events and CDC? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: ⚡ Platform Events & Change Data Capture (CDC) | What are Platform Events? How do you subscribe in MuleSoft? | What is event retention? What if Mule app is down >72 hours? | How do you handle duplicate Platform Events (at-least-once delivery)? | Difference between Platform Events and CDC? | 🚀 Step-by-Step Production Setup Guides & Free Tools
 
 ---
 ## 37. Platform Operations, Terraform & OpenTelemetry Direct Telemetry — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html
 Summary: Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform & OpenTelemetry Direct Telemetry.
-Key Topics Covered: ⚙️ Platform Operations, Terraform & OpenTelemetry Direct Telemetry | How do you automate Anypoint Platform provisioning using the official MuleSoft Terraform Provider? | What is OpenTelemetry (OTel) Direct Telemetry in MuleSoft and how does it replace legacy agent collectors? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: ⚙️ Platform Operations, Terraform & OpenTelemetry Direct Telemetry | How do you automate Anypoint Platform provisioning using the official MuleSoft Terraform Provider? | What is OpenTelemetry (OTel) Direct Telemetry in MuleSoft and how does it replace legacy agent collectors? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 38. Production Best Practices & Naming Standards — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-production-best-practices-naming-standards.html
 Summary: Parent POM / BOM inheritance, secure property encryption, environmental config, and flow naming conventions.
-Key Topics Covered: 📋 Production Best Practices & Naming Standards | What naming conventions do you follow across API layers and Mule projects? | Describe your Billing Inquiry flow end to end. | What was the most challenging technical problem you solved? | How did you manage the async preference update flow? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 📋 Production Best Practices & Naming Standards | What naming conventions do you follow across API layers and Mule projects? | Describe your Billing Inquiry flow end to end. | What was the most challenging technical problem you solved? | How did you manage the async preference update flow? | 🚀 Step-by-Step Production Setup Guides & Free Tools
 
 ---
 ## 39. Production Scenario Solutions & Architecture Trade-offs — MuleSoft Interview Q&A (2026)
@@ -265,13 +265,13 @@ Key Topics Covered: ☁️ Salesforce Connector & Bulk API 2.0 | What Salesforce
 ## 44. SAP + Salesforce End-to-End Integration — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-sap-salesforce-end-to-end-integration.html
 Summary: Bidirectional sync, infinite loop prevention, SAP downtime resiliency, and dead-letter queues.
-Key Topics Covered: 🔄 SAP + Salesforce End-to-End Integration | Describe a full Salesforce + SAP integration end to end. | How do you prevent infinite loops in bidirectional Salesforce↔SAP sync? | How do you handle SAP being down when a Platform Event arrives? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🔄 SAP + Salesforce End-to-End Integration | Describe a full Salesforce + SAP integration end to end. | How do you prevent infinite loops in bidirectional Salesforce↔SAP sync? | How do you handle SAP being down when a Platform Event arrives? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 45. Scatter-Gather Router Deep Dive — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-scatter-gather-router-deep-dive.html
 Summary: Multithreaded parallel calls, composite routing, output payload structure, and partial route failure handling.
-Key Topics Covered: 🔀 Scatter-Gather Router Deep Dive | What is Scatter-Gather? How does it work? | What is the output type of Scatter-Gather? How do you merge results? | If one route in Scatter-Gather fails, what happens to the others? | Scatter-Gather vs Parallel ForEach — when to use which? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: 🔀 Scatter-Gather Router Deep Dive | What is Scatter-Gather? How does it work? | What is the output type of Scatter-Gather? How do you merge results? | If one route in Scatter-Gather fails, what happens to the others? | Scatter-Gather vs Parallel ForEach — when to use which? | 🚀 Step-by-Step Production Setup Guides & Free Tools
 
 ---
 ## 46. Top 20 Interview Traps & Senior Corrections (T1-T20) — MuleSoft Interview Q&A (2026)
@@ -283,7 +283,7 @@ Key Topics Covered: 🪤 Top 20 Interview Traps & Senior Corrections (T1-T20) | 
 ## 47. Until Successful Scope & Resiliency — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-until-successful-scope-resiliency.html
 Summary: Retry frequency, exponential backoff, exhausted retry handling, and reconnection strategies.
-Key Topics Covered: ⏳ Until Successful Scope & Resiliency | What is Until Successful? When do you use it? | What happens when Until Successful exhausts all retries? | Until Successful vs reconnection strategy — what is the difference? | 📚 Related MuleSoft Interview Topics
+Key Topics Covered: ⏳ Until Successful Scope & Resiliency | What is Until Successful? When do you use it? | What happens when Until Successful exhausts all retries? | Until Successful vs reconnection strategy — what is the difference? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
 ## 48. Senior Java & MuleSoft Technical Interview Mastery — MuleSoft Interview Q&A (2026)
