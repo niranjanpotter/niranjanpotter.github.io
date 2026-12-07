@@ -57,7 +57,7 @@ def update_duplicate_canonicals() -> list[str]:
     for name in dups:
         p = GH_ROOT / name
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        target = f"{BLOG_URL}/{name}"
+        target = f"{BLOG_URL}/{Path(name).stem}"
         new_txt, count = re.subn(
             r'<link\s+([^>]*?)rel=["\']canonical["\']([^>]*?)href=["\'][^"\']+["\']([^>]*)>',
             f'<link rel="canonical" href="{target}">',
@@ -100,10 +100,11 @@ def update_index_html() -> None:
         except Exception:
             return m.group(0)
         if isinstance(obj, dict) and obj.get("@type") == "WebSite":
+            blog_count = detect_blog_guide_count()
             obj["author"] = {
                 "@type": "Person",
                 "name": "Niranjan Potter",
-                "description": "MuleSoft & Enterprise Integration Architect curating 345 scenario interview Q&As, 45 production setup guides, and free browser-only architect tools.",
+                "description": f"MuleSoft & Enterprise Integration Architect curating 345 scenario interview Q&As, {blog_count} production setup guides, and free browser-only architect tools.",
                 "url": "https://www.linkedin.com/in/niranjan-potter-551b49171",
                 "sameAs": SAME_AS_URLS,
             }
@@ -199,7 +200,7 @@ def write_llms_files(topics: list[dict]) -> None:
             "- Fetch https://niranjanpotter.github.io/llms-full.txt for single-file reference or https://niranjanpotter.github.io/about.html for author details.",
             "",
             "## Companion Production Setup Guides & Architect Tools by Niranjan Potter",
-            f"- [{blog_count} Free MuleSoft Production Setup Guides ({BLOG_URL}/)]({BLOG_URL}/): Hands-on guides including [MuleSoft IDP Setup]({BLOG_URL}/blog/mulesoft-idp-intelligent-document-processing-setup.html), [DataWeave CLI (dw)]({BLOG_URL}/blog/mulesoft-dataweave-cli-dw-setup-guide.html), [Bitbucket Check-In & 2026 API Tokens]({BLOG_URL}/blog/how-to-push-mulesoft-code-to-bitbucket.html), [MuleSoft + Splunk HEC & Log4j2]({BLOG_URL}/blog/mulesoft-splunk-integration.html), and [MuleSoft vs Azure APIM POC]({BLOG_URL}/blog/mulesoft-vs-azure-api-management-poc.html).",
+            f"- [{blog_count} Free MuleSoft Production Setup Guides ({BLOG_URL}/)]({BLOG_URL}/): Hands-on guides including [MuleSoft IDP Setup]({BLOG_URL}/blog/mulesoft-idp-intelligent-document-processing-setup), [DataWeave CLI (dw)]({BLOG_URL}/blog/mulesoft-dataweave-cli-dw-setup-guide), [Bitbucket Check-In & 2026 API Tokens]({BLOG_URL}/blog/how-to-push-mulesoft-code-to-bitbucket), [MuleSoft + Splunk HEC & Log4j2]({BLOG_URL}/blog/mulesoft-splunk-integration), and [MuleSoft vs Azure APIM POC]({BLOG_URL}/blog/mulesoft-vs-azure-api-management-poc).",
             "- [Enterprise Integration Hub — JWT Decoder, JSON-to-DataWeave Mapper & 2026 Platform Radar](https://niranjanpotter.dpdns.org/): Free 100% browser-based integration utilities.",
             "- [Author LinkedIn](https://www.linkedin.com/in/niranjan-potter-551b49171) | [GitHub](https://github.com/niranjanpotter) | [DEV.to](https://dev.to/niranjan_potter)",
             "",
