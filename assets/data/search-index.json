@@ -3103,5 +3103,140 @@
     "category": "CloudHub, RAML & DataWeave Coding",
     "role": "Developer / Senior Developer",
     "snippet": "✓ ANSWER A Mule 4 Event contains a Mule Message (Payload + immutable Attributes like HTTP headers/queryParams) plus Variables (vars — replacing Mule 3 flowVars/sessionVars). DataWeave's lookup('flowName', payload) can ONLY in"
+  },
+  {
+    "id": "mod-vv-q1",
+    "tag": "Q1",
+    "title": "Salesforce is retiring Connected Apps and the OAuth Username-Password flow on 20 Feb 2027 — how do you migrate production MuleSoft Salesforce Connector apps to External Client Apps?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER Verified Cutoffs: Salesforce disabled new Connected App creation in Spring '26, enforced 30-day idle refresh token expiry on 4 Nov 2026, retires the OAuth 2.0 Username-Password flow on 20 Feb 2027 , and ends Connected App support in Summer "
+  },
+  {
+    "id": "mod-vv-q2",
+    "tag": "Q2",
+    "title": "When migrating MuleSoft to a Salesforce External Client App, do you choose OAuth Client Credentials or JWT Bearer, and how do you prevent 30-day idle refresh token failures?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER Decision Matrix (Server-to-Server MuleSoft → Salesforce): OAuth 2.0 Client Credentials Flow: Best for 80% of headless system-to-system APIs. Uses clientId + clientSecret bound to a dedicated Run-As Integration User in the External Client Ap"
+  },
+  {
+    "id": "mod-vv-q3",
+    "tag": "Q3",
+    "title": "Mule 4.6 LTS Extended Support ends 6 Feb 2027 — what breaks when upgrading Mule 4.6 (Java 8) to Mule 4.9 LTS (Java 17), and how do you plan a zero-downtime upgrade?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER Why This Is Urgent: Mule 4.6 LTS Extended Support ends 6 Feb 2027 , CloudHub / CloudHub 2.0 enforces automatic self-upgrades for runtimes older than 3 months, and modern AI/MCP connectors require Mule 4.9 LTS + Java 17 . Top 4 Breaking Chan"
+  },
+  {
+    "id": "mod-vv-q4",
+    "tag": "Q4",
+    "title": "How does MuleSoft govern non-Mule APIs on AWS API Gateway, Apigee, or Azure APIM using Omni Gateway 1.15.0 and Open Policies?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Universal API Management (U-APIM) in Late 2026: Enterprises rarely have 100% MuleSoft APIs—many microservices sit behind AWS API Gateway , Apigee, Azure APIM, or Kong. Omni Gateway 1.15.0 (Envoy 1.40.0 + Fluent Bit 5.1.3): Adds full OpenAPI"
+  },
+  {
+    "id": "mod-vv-q5",
+    "tag": "Q5",
+    "title": "How do you expose existing Mule 4 APIs as governed MCP tools via MCP Bridge (OAS 3.2) and discover M365 Copilot, ServiceNow, and Informatica CDGC agents in Anypoint Exchange?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Agent Network 2.0 + MCP Governance Architecture: Zero-Rewrite API-to-Tool Conversion (MCP Bridge): Point MuleSoft MCP Bridge at an existing OpenAPI 3.1/3.2 spec (now supporting HTTP QUERY operations, structured content toggles, and explicit"
+  },
+  {
+    "id": "mod-vv-q6",
+    "tag": "Q6",
+    "title": "How do you integrate MuleSoft IDP into Mule 4 flows to extract unstructured data from PDFs and messy Excel (.xlsx) spreadsheets with human-in-the-loop review?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER MuleSoft IDP (Including Native .xlsx Excel Extraction): 1. Configure Document Action in IDP: Define fields, tables, and natural-language prompts for invoices, POs, or multi-sheet Excel ( .xlsx ) workbooks—no brittle Apache POI Java code req"
+  },
+  {
+    "id": "mod-vv-q7",
+    "tag": "Q7",
+    "title": "How do you build a production GenAI + Hybrid RAG pipeline in Mule 4 while preventing PII leaks, hallucinations, and runaway LLM token costs?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Production MuleSoft GenAI + RAG Blueprint: 1. Hybrid Retrieval (Vector DB + Structured DB): Embed user queries, search Pinecone/pgvector for semantic context, AND fetch live transactional facts (stock, pricing, order status) from PostgreSQL"
+  },
+  {
+    "id": "mod-vv-q8",
+    "tag": "Q8",
+    "title": "Why is Salesforce Pub/Sub API (gRPC + Avro) replacing legacy CometD/Bayeux for Platform Events & CDC in MuleSoft, and how do you guarantee zero lost events?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Senior Developer / Architect",
+    "snippet": "✓ ANSWER Why Pub/Sub API (gRPC) Wins Over Legacy CometD: Binary HTTP/2 gRPC + Apache Avro: Eliminates HTTP long-polling JSON overhead—delivers higher throughput, lower latency, and strict schema validation via Avro schema IDs. Flow Control (Backpres"
+  },
+  {
+    "id": "mod-vv-q9",
+    "tag": "Q9",
+    "title": "When should you use Salesforce Composite Graph API vs Bulk API 2.0 vs standard REST in a Mule 4 integration?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Exact Architect Decision Matrix: Standard REST / Upsert: Real-time single-record CRUD ( 1–20 records, sub-second UX). Composite Graph API (up to 500 subrequests, 15 levels deep): Best when you must create/update a complex parent-child hiera"
+  },
+  {
+    "id": "mod-vv-q10",
+    "tag": "Q10",
+    "title": "How do you architect CloudHub 2.0 Multi-Region Outage Resilience & Active-Active Failover so a regional disruption doesn't cause downtime?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Lessons From Regional CloudHub 2.0 Disruptions (e.g., Dec 12, 2026 Image-Delivery Incident): 1. Dual Private Spaces Across Regions: Provision isolated CloudHub 2.0 Private Spaces in two geographically separated regions (e.g., us-east-1 + us"
+  },
+  {
+    "id": "mod-vv-q11",
+    "tag": "Q11",
+    "title": "How do you design Anypoint Platform Business Groups, RBAC Teams, and CloudHub 2.0 vCore sizing formulas for a multi-BU enterprise?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Platform Governance & Sizing Blueprint: Business Groups (BGs): Create BGs only when you need hard isolation of vCore entitlements, Private Spaces, Exchange visibility, or regulatory boundaries (e.g., Retail vs Banking vs EMEA). Avoid over-f"
+  },
+  {
+    "id": "mod-vv-q12",
+    "tag": "Q12",
+    "title": "How do you process a 2 GB PGP-encrypted SFTP/FTPS v3.0.0 bank file on a 0.5 vCore CloudHub 2.0 worker with zero OutOfMemoryError and no duplicate polling?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER Zero-OOM Large File Streaming Pattern: 1. Cluster-Safe Polling: Enable CloudHub 2.0 Clustering + set primaryNodeOnly=\"true\" on the SFTP/FTPS v3.0.0 Listener so 2+ replicas never grab the same file. Set timeBetweenSizeCheck=\"10\" so Mule wait"
+  },
+  {
+    "id": "mod-vv-q13",
+    "tag": "Q13",
+    "title": "How do you modernize a legacy SOAP/WSDL service (with XML namespaces and MTOM binary attachments) into a REST Experience API in Mule 4?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER SOAP Modernization Blueprint (Strangler Fig Pattern): 1. System API Wrapper (Web Service Consumer): Use the Web Service Consumer (WSC) connector pointing to a local classpath WSDL/XSD (never fetch remote WSDLs at runtime!). Configure WS-Sec"
+  },
+  {
+    "id": "mod-vv-q14",
+    "tag": "Q14",
+    "title": "When does Object Store v2 hit its hard production limits, and when must an architect switch to Redis or DynamoDB?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Senior Developer / Lead",
+    "snippet": "✓ ANSWER Object Store v2 Hard Limits Every Senior Dev Must Know: Rate Limit: Standard OSv2 free tier is capped at 10 TPS per app (returns HTTP 429 if exceeded; paid tier supports up to 100 TPS). High-traffic API response caching will throttle immedi"
+  },
+  {
+    "id": "mod-vv-q15",
+    "tag": "Q15",
+    "title": "How do you achieve 85%+ meaningful MUnit 3.x coverage in CI/CD using Mock When, Spy, Verify Call, and Parameterized suites without hitting live systems?",
+    "modTitle": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As",
+    "category": "Modern Architecture & AI",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER MUnit 3.x Enterprise Testing Standard: 1. Strict External Isolation ( mock-when ): Mock every outbound connector (HTTP, Salesforce, DB, Anypoint MQ, SFTP) in <munit:behavior> matching on doc:id or processor attributes, returning realistic J"
   }
 ]

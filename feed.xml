@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>MuleSoft 345 Interview Q&amp;As &amp; Topic Study Guides</title>
+    <title>MuleSoft 360 Interview Q&amp;As &amp; Topic Study Guides</title>
     <link>https://niranjanpotter.github.io/</link>
     <atom:link href="https://niranjanpotter.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>345 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 47 deep-dive topic modules.</description>
+    <description>360 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 47 deep-dive topic modules.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 10:00:00 +0000</lastBuildDate>
     <item>
-      <title>MuleSoft 345 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
+      <title>MuleSoft 360 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
       <link>https://niranjanpotter.github.io/</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Interactive MuleSoft interview preparation hub with 345 real-world scenarios across 48 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
+      <description>Interactive MuleSoft interview preparation hub with 360 real-world scenarios across 49 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
     </item>
     <item>
       <title>Advanced DataWeave 2.0 Functions &amp; Real-World Transformations — MuleSoft Interview Q&amp;A (2026)</title>
@@ -104,6 +104,13 @@
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-2026-modern-tech-agentforce-ai-mcp-snowflake.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
       <description>MuleSoft AI capabilities, Model Context Protocol (MCP) tool hosting, Terraform for API Manager policies, and Snowflake Batch loaders.</description>
+    </item>
+    <item>
+      <title>2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 360 Q&amp;A Hub</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>15 brand-new senior developer and architect interview Q&amp;As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 +...</description>
     </item>
     <item>
       <title>Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB &amp; gRPC) — MuleSoft Interview Q&amp;A (2026)</title>

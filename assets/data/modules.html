@@ -19816,3 +19816,687 @@ output application/json
     </div>
   </div>
 </section>
+
+<section class="blog-article" data-category="Modern Architecture &amp; AI" data-role="Senior Developer / Architect" id="mod-vv" aria-labelledby="mod-vv-title">
+  <div class="article-header">
+    <div class="article-meta">
+      <span class="badge badge-architect">Module VV</span>
+      <span class="badge badge-architect">[SENIOR DEVELOPER / ARCHITECT]</span>
+      <span class="badge badge-primary">Modern Architecture &amp; AI</span>
+      <span>⏱️ 18 min read</span>
+      <span>🎯 15 Interview Topics</span>
+    </div>
+    <h2 class="article-title" id="mod-vv-title">🚀 2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As</h2>
+    <p class="article-excerpt">15 brand-new senior developer and architect interview Q&amp;As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 + AWS Open Policies, Agent Network 2.0 + MCP Bridge OAS 3.2, IDP Excel (.xlsx), Salesforce Pub/Sub gRPC, Multi-Region CH2 DR, Governance/vCore Sizing, Large File Streaming, SOAP/MTOM, OSv2 vs Redis, MUnit 3.x, and GenAI Hybrid RAG.</p>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-vv-q1">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q1</span>
+        <span class="badge badge-architect">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 3 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">Salesforce is retiring Connected Apps and the OAuth Username-Password flow on 20 Feb 2027 — how do you migrate production MuleSoft Salesforce Connector apps to External Client Apps?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Verified Cutoffs:</strong> Salesforce disabled new Connected App creation in Spring '26, enforced <strong>30-day idle refresh token expiry</strong> on 4 Nov 2026, retires the <strong>OAuth 2.0 Username-Password flow on 20 Feb 2027</strong>, and ends Connected App support in <strong>Summer '27</strong>.</p>
+<p class="doc-p"><strong>5-Step Production Migration Runbook:</strong></p>
+<ul class="doc-list">
+  <li><strong>1. Audit in 30 Minutes:</strong> In Salesforce Setup open <code>Connected Apps OAuth Usage</code>, <code>Login History</code> (filter Application / OAuth flow for Username-Password), and <code>App Manager</code>. Map every MuleSoft app in Anypoint Runtime Manager to its Consumer Key.</li>
+  <li><strong>2. Create or Migrate to External Client App (ECA):</strong> Under <code>Setup → External Client Apps</code>, migrate local Connected Apps (preserves Consumer Key/Secret when migrated in-place) or create a clean ECA per integration with a dedicated <strong>API-Only Integration User</strong> (never System Administrator).</li>
+  <li><strong>3. Replace Username-Password in MuleSoft:</strong> External Client Apps do <em>not</em> support Username-Password flow. Switch the MuleSoft Salesforce Connector config to <code>&lt;salesforce:oauth-client-credentials-connection&gt;</code> (with Run-As user) or <code>&lt;salesforce:oauth-jwt-connection&gt;</code> (X.509 certificate).</li>
+  <li><strong>4. Externalize Secrets &amp; Certificates:</strong> Store <code>${sf.clientId}</code>, <code>${sf.clientSecret}</code>, or JKS keystore password in AWS Secrets Manager / Mule Secure Properties; never hardcode in Git.</li>
+  <li><strong>5. Cutover &amp; Monitor:</strong> Validate in Sandbox, deploy zero-downtime rolling update on CloudHub 2.0, and alert on <code>invalid_grant</code> in Splunk/Anypoint Monitoring.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"Because Salesforce retires the OAuth Username-Password flow on February 20, 2027 and moves to External Client Apps, I audit Login History and Connected Apps OAuth Usage first, provision a least-privilege API-only integration user on an External Client App, switch our MuleSoft Salesforce Connector to Client Credentials or JWT Bearer, and roll out via Sandbox with invalid_grant alerting."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Enterprise CRM Modernization.</p>
+              <p class="example-line"><strong>Problem:</strong> 14 legacy Mule 4 SAPIs used Connected App Username-Password auth and risked hard failure on 20 Feb 2027.</p>
+              <p class="example-line"><strong>What I Did:</strong> Migrated all 14 apps to External Client Apps using OAuth Client Credentials and JWT Bearer with dedicated API-only users and automated certificate expiry alerts.</p>
+              <p class="example-line"><strong>Result:</strong> Zero production downtime, 100% compliance ahead of the Feb 2027 cutoff, and eliminated static password rotation tickets.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-vv-q2">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q2</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">When migrating MuleSoft to a Salesforce External Client App, do you choose OAuth Client Credentials or JWT Bearer, and how do you prevent 30-day idle refresh token failures?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Decision Matrix (Server-to-Server MuleSoft → Salesforce):</strong></p>
+<ul class="doc-list">
+  <li><strong>OAuth 2.0 Client Credentials Flow:</strong> Best for 80% of headless system-to-system APIs. Uses <code>clientId + clientSecret</code> bound to a dedicated <strong>Run-As Integration User</strong> in the External Client App. Simple rotation via Secrets Manager, zero user-context switching.</li>
+  <li><strong>OAuth 2.0 JWT Bearer Flow:</strong> Best for high-security regulated enterprises (banking/healthcare) or when a single Mule app must impersonate multiple pre-authorized users without storing client secrets. Uses asymmetric X.509 private/public key signing (<code>.jks</code> keystore).</li>
+  <li><strong>30-Day Idle Refresh Token Trap (4 Nov 2026):</strong> Monthly or quarterly batch jobs that relied on OAuth Web Server refresh tokens now fail with <code>invalid_grant</code> if idle &gt; 30 days. Both <strong>Client Credentials</strong> and <strong>JWT Bearer</strong> mint fresh short-lived access tokens on demand with <em>no refresh token required</em>, completely eliminating the 30-day idle expiry failure.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"For headless Mule-to-Salesforce APIs I default to OAuth Client Credentials on an External Client App with a dedicated Run-As integration user, and choose JWT Bearer when InfoSec mandates certificate-based auth or multi-user impersonation. Both flows mint fresh access tokens on demand without refresh tokens, so monthly batch jobs never break from the 30-day idle refresh token expiry."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Monthly Finance Reconciliation Batch.</p>
+              <p class="example-line"><strong>Problem:</strong> A monthly Salesforce-to-SAP reconciliation job failed with invalid_grant after Salesforce enforced 30-day idle refresh token expiry.</p>
+              <p class="example-line"><strong>What I Did:</strong> Replaced Web Server OAuth with External Client App Client Credentials flow in the Salesforce Connector.</p>
+              <p class="example-line"><strong>Result:</strong> Eliminated manual token re-authorization and achieved 100% unattended monthly batch reliability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-vv-q3">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q3</span>
+        <span class="badge badge-lead">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 3 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">Mule 4.6 LTS Extended Support ends 6 Feb 2027 — what breaks when upgrading Mule 4.6 (Java 8) to Mule 4.9 LTS (Java 17), and how do you plan a zero-downtime upgrade?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Why This Is Urgent:</strong> Mule 4.6 LTS Extended Support ends <strong>6 Feb 2027</strong>, CloudHub / CloudHub 2.0 enforces automatic self-upgrades for runtimes older than 3 months, and modern AI/MCP connectors require <strong>Mule 4.9 LTS + Java 17</strong>.</p>
+<p class="doc-p"><strong>Top 4 Breaking Changes (Java 8 → Java 17):</strong></p>
+<ul class="doc-list">
+  <li><strong>1. JPMS Strong Encapsulation:</strong> Custom Java modules or older libraries calling <code>setAccessible(true)</code> on JDK internals throw <code>InaccessibleObjectException</code>. Refactor to public JDK APIs.</li>
+  <li><strong>2. Removed JDK Packages:</strong> <code>javax.xml.bind</code> (JAXB) and <code>javax.activation</code> were removed from JDK 17 — add explicit Maven dependencies (<code>jakarta.xml.bind-api</code>) if custom Java uses them.</li>
+  <li><strong>3. Connector &amp; Plugin Bumps:</strong> Upgrade HTTP, Salesforce (v11.5+), Database, FTPS, and <code>mule-maven-plugin</code> (4.2+/4.3+) plus MUnit 3.x to Java 17-compatible versions in the enterprise Parent POM.</li>
+  <li><strong>4. DataWeave &amp; Date/TLS Strictness:</strong> Validate strict TLS cipher suites and DataWeave coercion edge cases via MUnit regression suites before cutting over via CloudHub 2.0 rolling deployments.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"Upgrading from Mule 4.6 on Java 8 to Mule 4.9 LTS on Java 17 before the February 6, 2027 end-of-support cutoff comes down to four checks: eliminating illegal JDK reflection blocked by JPMS, adding explicit JAXB/Jakarta dependencies where needed, bumping connectors and Mule Maven Plugin in our Parent POM, and validating MUnit 3.x suites before rolling out zero-downtime on CloudHub 2.0."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Multi-BU Runtime Modernization.</p>
+              <p class="example-line"><strong>Problem:</strong> 42 production Mule 4.6 apps ran on Java 8 with legacy custom Java crypto helpers.</p>
+              <p class="example-line"><strong>What I Did:</strong> Upgraded the shared Parent POM to Mule 4.9 LTS + Java 17, replaced internal reflection helpers with standard JCA APIs, and rolled out wave-by-wave across CloudHub 2.0.</p>
+              <p class="example-line"><strong>Result:</strong> Completed all 42 upgrades 6 weeks ahead of Feb 2027 EOS with zero customer-facing incidents and unlocked MCP Connector support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-vv-q4">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q4</span>
+        <span class="badge badge-architect">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How does MuleSoft govern non-Mule APIs on AWS API Gateway, Apigee, or Azure APIM using Omni Gateway 1.15.0 and Open Policies?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Universal API Management (U-APIM) in Late 2026:</strong> Enterprises rarely have 100% MuleSoft APIs—many microservices sit behind <strong>AWS API Gateway</strong>, Apigee, Azure APIM, or Kong.</p>
+<ul class="doc-list">
+  <li><strong>Omni Gateway 1.15.0 (Envoy 1.40.0 + Fluent Bit 5.1.3):</strong> Adds full <strong>OpenAPI 3.1 &amp; 3.2</strong> support (including Schema Validation policies) and runs ultra-low-latency sidecars/gateways across Kubernetes, Docker, and RHEL.</li>
+  <li><strong>MuleSoft Open Policies for AWS API Gateway:</strong> Lets platform teams author and push standardized MuleSoft policies (IP Allowlist, CORS, Header Injection, JWT/Rate Limiting) directly from <strong>Anypoint API Manager</strong> onto AWS API Gateway stages without forcing traffic to hairpin through Mule runtime!</li>
+  <li><strong>Centralized Governance &amp; Exchange Catalog:</strong> Every AWS, Azure, Apigee, and Mule API is discovered into Anypoint Exchange, scored by API Governance rulesets, and monitored in one control plane.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"With Omni Gateway 1.15.0 and MuleSoft Open Policies for AWS API Gateway, we don&#x27;t force non-Mule traffic to hairpin through CloudHub. Instead, we catalog AWS, Azure, and Mule APIs in Anypoint Exchange and push standardized security and OAS 3.2 schema validation policies directly from API Manager to each gateway."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Multi-Cloud API Governance.</p>
+              <p class="example-line"><strong>Problem:</strong> 120 AWS Lambda APIs on AWS API Gateway bypassed corporate security and OAS linting standards.</p>
+              <p class="example-line"><strong>What I Did:</strong> Enabled MuleSoft Open Policies for AWS API Gateway alongside Omni Gateway 1.15.0 for K8s services.</p>
+              <p class="example-line"><strong>Result:</strong> Achieved 100% centralized policy compliance and single-pane-of-glass API telemetry in 4 weeks without re-platforming a single Lambda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-vv-q5">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q5</span>
+        <span class="badge badge-architect">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 3 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you expose existing Mule 4 APIs as governed MCP tools via MCP Bridge (OAS 3.2) and discover M365 Copilot, ServiceNow, and Informatica CDGC agents in Anypoint Exchange?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Agent Network 2.0 + MCP Governance Architecture:</strong></p>
+<ul class="doc-list">
+  <li><strong>Zero-Rewrite API-to-Tool Conversion (MCP Bridge):</strong> Point <strong>MuleSoft MCP Bridge</strong> at an existing OpenAPI 3.1/3.2 spec (now supporting HTTP <code>QUERY</code> operations, structured content toggles, and explicit input/output JSON schemas). MCP Bridge auto-exposes safe, typed MCP tools to Agentforce, Claude, or M365 Copilot without rewriting the underlying Mule 4 API.</li>
+  <li><strong>Multi-Vendor Agent Discovery (Exchange Scanners):</strong> Enable native <strong>Anypoint Exchange Scanners</strong> for <strong>Microsoft 365 Copilot Agent Builder</strong>, <strong>ServiceNow AI Agents</strong>, and <strong>Informatica CDGC</strong>. All external agents and A2A (Agent-to-Agent) capabilities sync into Exchange for centralized approval, PII guardrails, and lineage.</li>
+  <li><strong>Runtime Guardrails:</strong> Route all agent-to-tool and A2A traffic through <strong>Omni Gateway + Agent Broker</strong> to enforce OAuth scopes, prompt-injection detection, and token rate limits.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"Instead of building custom AI glue code, we use MuleSoft MCP Bridge with OAS 3.2 to turn existing governed Mule 4 APIs into typed MCP tools, and use Anypoint Exchange Scanners to discover and govern M365 Copilot, ServiceNow, and Informatica CDGC agents behind Omni Gateway and Agent Broker."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Cross-Cloud Agentic Support Bridge.</p>
+              <p class="example-line"><strong>Problem:</strong> IT support needed M365 Copilot and ServiceNow AI Agents to query SAP order status safely.</p>
+              <p class="example-line"><strong>What I Did:</strong> Exposed the existing Order Status PAPI via MCP Bridge (OAS 3.2) with read-only scopes and synced both agent catalogs into Exchange.</p>
+              <p class="example-line"><strong>Result:</strong> Cut agent integration build time from 6 weeks to 4 days with full audit logging and zero direct ERP exposure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-vv-q6">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q6</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you integrate MuleSoft IDP into Mule 4 flows to extract unstructured data from PDFs and messy Excel (.xlsx) spreadsheets with human-in-the-loop review?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>MuleSoft IDP (Including Native <code>.xlsx</code> Excel Extraction):</strong></p>
+<ul class="doc-list">
+  <li><strong>1. Configure Document Action in IDP:</strong> Define fields, tables, and natural-language prompts for invoices, POs, or multi-sheet <strong>Excel (<code>.xlsx</code>)</strong> workbooks—no brittle Apache POI Java code required. Publish the Action to Anypoint Exchange.</li>
+  <li><strong>2. Async Submission Pattern in Mule 4:</strong> Submit the binary document via the IDP Connector/REST API (<code>POST /executions</code>), receive an <code>executionId</code>, and either poll with backoff or listen for the callback webhook until status is <code>SUCCEEDED</code> or <code>MANUAL_VALIDATION_REQUIRED</code>.</li>
+  <li><strong>3. Confidence Threshold &amp; Human-in-the-Loop (HITL):</strong> Set per-field confidence thresholds (e.g., <code>&gt;= 90%</code> for invoice totals). High-confidence extractions flow straight into SAP/Salesforce; low-confidence rows route automatically to IDP's Review Queue for human approval before resuming.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"We publish an IDP Document Action—which now handles both PDFs and unstructured .xlsx Excel files natively—submit documents asynchronously from Mule 4, enforce a 90% confidence threshold so low-confidence fields trigger Human-in-the-Loop review, and push verified JSON straight into SAP or Salesforce."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Accounts Payable Excel &amp; PDF Automation.</p>
+              <p class="example-line"><strong>Problem:</strong> Vendors emailed 400+ unstructured Excel (.xlsx) and PDF freight invoices weekly, requiring manual keying into SAP.</p>
+              <p class="example-line"><strong>What I Did:</strong> Built a Mule 4 Email-to-IDP-to-SAP pipeline with 92% confidence gating and automated HITL review routing.</p>
+              <p class="example-line"><strong>Result:</strong> Automated 88% of invoices straight-through and eliminated custom Apache POI maintenance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-vv-q7">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q7</span>
+        <span class="badge badge-architect">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 3 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you build a production GenAI + Hybrid RAG pipeline in Mule 4 while preventing PII leaks, hallucinations, and runaway LLM token costs?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Production MuleSoft GenAI + RAG Blueprint:</strong></p>
+<ul class="doc-list">
+  <li><strong>1. Hybrid Retrieval (Vector DB + Structured DB):</strong> Embed user queries, search Pinecone/pgvector for semantic context, AND fetch live transactional facts (stock, pricing, order status) from PostgreSQL/Salesforce via Mule 4 so the LLM never hallucinates stale numbers.</li>
+  <li><strong>2. Pre-LLM PII Masking:</strong> Scrub SSNs, emails, phone numbers, and credit cards in DataWeave (or Omni Gateway AI Guardrails) <em>before</em> the prompt ever leaves your Private Space to OpenAI/Gemini/Claude.</li>
+  <li><strong>3. Semantic Caching &amp; Token FinOps:</strong> Cache frequent embeddings/responses in Redis/Semantic Cache (cutting 40–60% of duplicate LLM calls), enforce <code>max_tokens</code> + per-consumer token quotas, and route simple classification tasks to small/fast models.</li>
+  <li><strong>4. Grounded Prompts &amp; Circuit Breakers:</strong> Version prompts externally, instruct the model to answer <em>only</em> from provided context (returning "I don't know" otherwise), and wrap LLM calls with timeouts + fallback providers.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"In production RAG, MuleSoft is the trust boundary: we scrub PII before calling any LLM, combine Vector DB semantic chunks with live System API facts to stop hallucinations, version prompts externally, and add semantic caching plus per-client token quotas to control LLM spend."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Retail WhatsApp RAG Assistant.</p>
+              <p class="example-line"><strong>Problem:</strong> Shoppers asked natural-language product questions that a plain LLM answered with hallucinated prices and out-of-stock SKUs.</p>
+              <p class="example-line"><strong>What I Did:</strong> Orchestrated Pinecone semantic search + live Inventory DB lookup in Mule 4 with PII masking and Redis semantic cache.</p>
+              <p class="example-line"><strong>Result:</strong> Cut hallucinations by 94%, reduced OpenAI token spend by 52%, and kept p95 latency under 1.8s.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / architect" id="mod-vv-q8">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q8</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">Why is Salesforce Pub/Sub API (gRPC + Avro) replacing legacy CometD/Bayeux for Platform Events &amp; CDC in MuleSoft, and how do you guarantee zero lost events?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Why Pub/Sub API (gRPC) Wins Over Legacy CometD:</strong></p>
+<ul class="doc-list">
+  <li><strong>Binary HTTP/2 gRPC + Apache Avro:</strong> Eliminates HTTP long-polling JSON overhead—delivers higher throughput, lower latency, and strict schema validation via Avro schema IDs.</li>
+  <li><strong>Flow Control (Backpressure):</strong> MuleSoft explicitly requests <code>numRequested</code> events from Salesforce instead of being flooded by push bursts, preventing worker OOM crashes.</li>
+  <li><strong>Zero-Loss Replay ID Architecture:</strong> Persist the last committed <code>replayId</code> in <strong>Object Store v2</strong> (or Redis/DB) <em>only after</em> downstream processing succeeds (at-least-once delivery). On restart, subscribe with <code>CUSTOM</code> replay ID (valid up to 72 hours in Salesforce event bus) and enforce idempotency downstream using <code>eventUuid</code>.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"Salesforce Pub/Sub API uses HTTP/2 gRPC and Avro with pull-based flow control, eliminating CometD long-polling drops and OOM bursts. To guarantee zero lost events, I persist the Replay ID in Object Store v2 only after downstream commit succeeds and deduplicate replays with eventUuid."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Real-Time Order CDC to ERP.</p>
+              <p class="example-line"><strong>Problem:</strong> Legacy CometD subscriptions dropped events during CloudHub worker restarts and peak flash sales.</p>
+              <p class="example-line"><strong>What I Did:</strong> Migrated to the Salesforce Pub/Sub API Connector with gRPC backpressure and ObjectStore v2 Replay ID checkpointing.</p>
+              <p class="example-line"><strong>Result:</strong> Processed 120k CDC events/hour with zero missed orders across rolling deployments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-vv-q9">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q9</span>
+        <span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">When should you use Salesforce Composite Graph API vs Bulk API 2.0 vs standard REST in a Mule 4 integration?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Exact Architect Decision Matrix:</strong></p>
+<ul class="doc-list">
+  <li><strong>Standard REST / Upsert:</strong> Real-time single-record CRUD (<code>1–20</code> records, sub-second UX).</li>
+  <li><strong>Composite Graph API (up to 500 subrequests, 15 levels deep):</strong> Best when you must create/update a <strong>complex parent-child hierarchy atomically</strong> in a single transaction (e.g., Account → Contact → Opportunity → OpportunityLineItems) with all-or-none rollback and only 1 API call!</li>
+  <li><strong>Bulk API 2.0 (CSV, up to 150M records/24h):</strong> Best for asynchronous high-volume loads/extracts (<code>&gt; 2,000</code> records). Does <strong>not</strong> consume your standard 24-hour REST API quota and Salesforce auto-chunks batches internally.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"I use Standard REST for single-record real-time CRUD, Composite Graph API when I need atomic all-or-none creation of deep parent-child object hierarchies in one API call, and Bulk API 2.0 for asynchronous jobs above 2,000 records so we never burn the org&#x27;s standard REST API quota."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> E-Commerce Checkout to Salesforce.</p>
+              <p class="example-line"><strong>Problem:</strong> Creating Account, Order, 12 OrderItems, and Payment sequentially consumed 15 REST calls and left orphan records on partial failure.</p>
+              <p class="example-line"><strong>What I Did:</strong> Consolidated the hierarchy into a single Salesforce Composite Graph API call from Mule 4.</p>
+              <p class="example-line"><strong>Result:</strong> Cut Salesforce API consumption by 93% and guaranteed atomic all-or-none rollback.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-vv-q10">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q10</span>
+        <span class="badge badge-architect">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 3 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you architect CloudHub 2.0 Multi-Region Outage Resilience &amp; Active-Active Failover so a regional disruption doesn&#x27;t cause downtime?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Lessons From Regional CloudHub 2.0 Disruptions (e.g., Dec 12, 2026 Image-Delivery Incident):</strong></p>
+<ul class="doc-list">
+  <li><strong>1. Dual Private Spaces Across Regions:</strong> Provision isolated CloudHub 2.0 Private Spaces in two geographically separated regions (e.g., <code>us-east-1</code> + <code>us-west-2</code>) with independent Transit Gateways and static egress IPs.</li>
+  <li><strong>2. Active-Active DNS Failover:</strong> Front both Private Space Ingress endpoints behind <strong>AWS Route 53</strong> (or Cloudflare Load Balancing) with deep <code>/health</code> checks (verifying runtime + downstream connectivity) and low TTL (30–60s).</li>
+  <li><strong>3. Stateless Runtime &amp; Externalized State:</strong> Never rely on region-local Object Store v2 for cross-region failover. Store idempotency/session state in multi-region replicated <strong>DynamoDB Global Tables</strong> or Redis Enterprise.</li>
+  <li><strong>4. CI/CD Freeze &amp; Pre-Warmed Replicas:</strong> Keep both regions continuously deployed via Maven CI/CD so you never depend on control-plane image pulls during an active outage.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"Because control-plane or regional image-delivery disruptions can block new deployments during an incident, I keep pre-warmed active-active CloudHub 2.0 Private Spaces across two AWS regions fronted by Route 53 health-checked failover, with state externalized to DynamoDB Global Tables so failover happens in under 60 seconds."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Tier-1 Payment Gateway Resilience.</p>
+              <p class="example-line"><strong>Problem:</strong> A regional AWS/CloudHub maintenance disruption threatened a 99.99% payment SLA.</p>
+              <p class="example-line"><strong>What I Did:</strong> Deployed dual Private Spaces (us-east-1 + us-west-2) with Route 53 automated failover and multi-region idempotency.</p>
+              <p class="example-line"><strong>Result:</strong> Survived regional degradation with zero dropped payment authorizations and &lt; 45s automatic traffic shift.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="architect" id="mod-vv-q11">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q11</span>
+        <span class="badge badge-architect">[ARCHITECT]</span>
+        <span class="q-read-time">⏱️ 3 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you design Anypoint Platform Business Groups, RBAC Teams, and CloudHub 2.0 vCore sizing formulas for a multi-BU enterprise?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Platform Governance &amp; Sizing Blueprint:</strong></p>
+<ul class="doc-list">
+  <li><strong>Business Groups (BGs):</strong> Create BGs only when you need hard isolation of <strong>vCore entitlements, Private Spaces, Exchange visibility, or regulatory boundaries</strong> (e.g., Retail vs Banking vs EMEA). Avoid over-fragmenting into dozens of tiny BGs—use <strong>Anypoint Teams + RBAC</strong> inside a BG for project squads.</li>
+  <li><strong>CI/CD Authentication:</strong> Never use personal user accounts in pipelines—create scoped <strong>Anypoint Connected Apps</strong> (Client Credentials) per environment/BG with least-privilege scopes (e.g., <code>Deploy Applications</code> only).</li>
+  <li><strong>CloudHub 2.0 vCore Sizing Formula:</strong> Size by peak TPS, payload size, and GC headroom: <code>Total vCores = Replicas (&gt;= 2 for HA) × Replica Size (0.1/0.2/0.5/1/2 vCore) × Environments × DR Multiplier</code>. Keep peak CPU &lt; 65% and heap &lt; 70% to absorb traffic bursts and rolling-deployment overhead.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"I split Anypoint Business Groups only along hard entitlement, networking, or compliance boundaries and manage squad permissions via Teams and scoped Connected Apps for CI/CD. For CloudHub 2.0 sizing, I enforce minimum 2 replicas for HA, size replicas to stay under 65% peak CPU/heap, and factor in rolling-deploy headroom."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Global CoE Governance Rollout.</p>
+              <p class="example-line"><strong>Problem:</strong> 6 business units shared one flat root org, causing accidental cross-BU deployments and vCore exhaustion.</p>
+              <p class="example-line"><strong>What I Did:</strong> Restructured into 3 domain Business Groups with SSO/Teams RBAC, scoped CI/CD Connected Apps, and a standardized CloudHub 2.0 vCore sizing calculator.</p>
+              <p class="example-line"><strong>Result:</strong> Cut vCore waste by 28% and achieved zero unauthorized production deploys.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-vv-q12">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q12</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 3 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you process a 2 GB PGP-encrypted SFTP/FTPS v3.0.0 bank file on a 0.5 vCore CloudHub 2.0 worker with zero OutOfMemoryError and no duplicate polling?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Zero-OOM Large File Streaming Pattern:</strong></p>
+<ul class="doc-list">
+  <li><strong>1. Cluster-Safe Polling:</strong> Enable CloudHub 2.0 Clustering + set <code>primaryNodeOnly="true"</code> on the SFTP/FTPS v3.0.0 Listener so 2+ replicas never grab the same file. Set <code>timeBetweenSizeCheck="10"</code> so Mule waits until the bank finishes uploading.</li>
+  <li><strong>2. End-to-End Streaming (Never Buffer in RAM):</strong> Decrypt via <strong>Crypto Connector PGP Decrypt</strong> using repeatable file-stored streams, set MIME type <code>application/csv; streaming=true</code>, and in DataWeave set <code>output application/java deferred=true</code>.</li>
+  <li><strong>3. Batch Job + Claim-Check:</strong> Feed the stream directly into a <strong>Mule 4 Batch Job</strong> (<code>blockSize="500"</code>) with a Batch Aggregator for bulk DB/SAP writes. For files shared across APIs, upload to <strong>AWS S3 Multipart</strong> and pass only the S3 URI (Claim-Check pattern).</li>
+  <li><strong>4. Atomic Archive/Error Move:</strong> Move the source file to <code>/archive/YYYY-MM-DD/</code> only after 100% commit succeeds; route malformed rows to <code>/error/</code>.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"To process a 2 GB PGP file on a 0.5 vCore worker without OOM, I enable primaryNodeOnly and timeBetweenSizeCheck on the SFTP/FTPS listener, stream PGP decryption into DataWeave with input streaming=true and output deferred=true, process chunks in a Batch Job with Aggregators, and atomically archive only after commit."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Bank Settlement Pipeline.</p>
+              <p class="example-line"><strong>Problem:</strong> A 1.8 GB daily bank CSV crashed 1 vCore workers with OutOfMemoryError and double-processed on 2 replicas.</p>
+              <p class="example-line"><strong>What I Did:</strong> Enabled primaryNodeOnly, file-stored streaming, deferred DataWeave, and Batch Aggregators on a 0.5 vCore replica.</p>
+              <p class="example-line"><strong>Result:</strong> Cut worker memory usage by 78%, eliminated duplicates, and finished 1.8 GB in under 6 minutes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-vv-q13">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q13</span>
+        <span class="badge badge-dev">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you modernize a legacy SOAP/WSDL service (with XML namespaces and MTOM binary attachments) into a REST Experience API in Mule 4?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>SOAP Modernization Blueprint (Strangler Fig Pattern):</strong></p>
+<ul class="doc-list">
+  <li><strong>1. System API Wrapper (Web Service Consumer):</strong> Use the <strong>Web Service Consumer (WSC)</strong> connector pointing to a local classpath WSDL/XSD (never fetch remote WSDLs at runtime!). Configure WS-Security (UsernameToken / X.509 signing) on the WSC transport.</li>
+  <li><strong>2. Clean XML Namespace Handling in DataWeave:</strong> Declare explicit <code>ns soap http://schemas.xmlsoap.org/soap/envelope/</code> and target namespaces in DataWeave 2.0, map clean JSON REST payloads into the exact SOAP body, and extract SOAP Faults (<code>WSC:SOAP_FAULT</code>) into standardized RFC 7807 JSON problem responses.</li>
+  <li><strong>3. MTOM Binary Attachments:</strong> Enable MTOM on WSC and handle binary parts via <code>multipart/related</code> streaming in DataWeave (<code>payload.attachments</code>) so large PDFs/scans don't inflate memory by 33% via inline Base64.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"I wrap legacy SOAP endpoints in a System API using the Web Service Consumer with classpath-bundled WSDLs, explicit DataWeave XML namespaces, MTOM streaming for binary attachments, and clean SOAP Fault-to-JSON error translation so Experience APIs stay pure REST."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Insurance Claims Legacy Modernization.</p>
+              <p class="example-line"><strong>Problem:</strong> Mobile apps couldn&#x27;t consume a 15-year-old WS-Security SOAP claims backend with MTOM PDF attachments.</p>
+              <p class="example-line"><strong>What I Did:</strong> Built a Mule 4 SOAP System API + REST Experience API using Web Service Consumer and MTOM streaming.</p>
+              <p class="example-line"><strong>Result:</strong> Delivered sub-400ms JSON REST endpoints to mobile teams without touching the legacy mainframe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior developer / lead" id="mod-vv-q14">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q14</span>
+        <span class="badge badge-senior">[SENIOR DEVELOPER / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">When does Object Store v2 hit its hard production limits, and when must an architect switch to Redis or DynamoDB?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>Object Store v2 Hard Limits Every Senior Dev Must Know:</strong></p>
+<ul class="doc-list">
+  <li><strong>Rate Limit:</strong> Standard OSv2 free tier is capped at <strong>10 TPS per app</strong> (returns HTTP <code>429</code> if exceeded; paid tier supports up to 100 TPS). High-traffic API response caching will throttle immediately!</li>
+  <li><strong>Payload &amp; TTL Limits:</strong> Max <strong>10 MB per key</strong> (Base64-encoded), max <strong>30-day rolling TTL</strong> (keys expire after 30 days of inactivity; static TTL caps at 30 days).</li>
+  <li><strong>No Cross-Region Replication or Complex Queries:</strong> OSv2 is region-scoped key-value only—no secondary indexes, no atomic counters/locks, and not shared across apps without OSv2 REST API overhead.</li>
+  <li><strong>When to Switch:</strong> Use <strong>OSv2</strong> for low-TPS OAuth token caching, SFTP/CDC watermarks, and Replay IDs. Switch to <strong>Redis</strong> for &gt; 10 TPS low-latency response/semantic caching and distributed locks, or <strong>DynamoDB</strong> for multi-region idempotency and audit state.</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"Object Store v2 is great for watermarks, Replay IDs, and OAuth token caching, but its 10 TPS free-tier cap, 10 MB value limit, 30-day TTL, and single-region scope make it wrong for high-throughput caching. Above 10 TPS or for multi-region idempotency, I switch to Redis or DynamoDB."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> High-Traffic Product Catalog API.</p>
+              <p class="example-line"><strong>Problem:</strong> Caching catalog lookups in Object Store v2 triggered HTTP 429 OSv2 rate-limit errors during a 150 TPS sale.</p>
+              <p class="example-line"><strong>What I Did:</strong> Migrated the Mule Cache Scope to an external AWS ElastiCache Redis store with 5-minute TTL.</p>
+              <p class="example-line"><strong>Result:</strong> Eliminated 429 errors completely and dropped p95 response time from 420ms to 18ms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-vv-q15">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q15</span>
+        <span class="badge badge-dev">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module VV</span>
+      </div>
+      <h3 class="q-title">How do you achieve 85%+ meaningful MUnit 3.x coverage in CI/CD using Mock When, Spy, Verify Call, and Parameterized suites without hitting live systems?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Senior Model Answer &amp; Verbal Script</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">⚡ Self-Test Mode Ready</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p"><strong>MUnit 3.x Enterprise Testing Standard:</strong></p>
+<ul class="doc-list">
+  <li><strong>1. Strict External Isolation (<code>mock-when</code>):</strong> Mock every outbound connector (HTTP, Salesforce, DB, Anypoint MQ, SFTP) in <code>&lt;munit:behavior&gt;</code> matching on <code>doc:id</code> or processor attributes, returning realistic JSON/XML fixtures from <code>src/test/resources/</code>.</li>
+  <li><strong>2. Assert Intermediate State (<code>spy</code> + <code>verify-call</code>):</strong> Use <code>&lt;munit-tools:spy&gt;</code> to verify DataWeave payloads <em>before</em> and <em>after</em> critical transforms, and <code>&lt;munit-tools:verify-call times="1"&gt;</code> to prove an error handler or DLQ publish actually executed.</li>
+  <li><strong>3. Parameterized Tests &amp; Error Paths:</strong> Use <code>&lt;munit:parameterizations&gt;</code> to run 1 test flow against 5–10 edge cases (nulls, 400/401/500/TIMEOUT errors) without duplicating XML.</li>
+  <li><strong>4. Maven Quality Gates:</strong> Enforce <code>failBuild="true"</code> with <code>requiredApplicationCoverage="80"</code> and <code>requiredFlowCoverage="85"</code> in <code>pom.xml</code> (ignoring auto-generated APIkit console flows).</li>
+</ul>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>🎯 Interview Pitch - Say It Like This (30 Sec)</strong></div>
+            <div class="callout-body">"Meaningful MUnit 3.x coverage isn&#x27;t just chasing a percentage: I isolate every external connector with mock-when fixtures, use spy and verify-call to assert intermediate DataWeave payloads and error-handler paths, drive edge cases with parameterized suites, and enforce 80–85% coverage gates in Maven CI/CD."</div>
+          </div>
+          <div class="callout callout-info project-example-card">
+            <div class="callout-header"><span class="callout-icon">💼</span><strong>💼 Real-Time Project Example</strong></div>
+            <div class="callout-body">
+              <p class="example-line"><strong>Project:</strong> Banking API CI/CD Quality Gate.</p>
+              <p class="example-line"><strong>Problem:</strong> PR builds were flaky because MUnit tests hit shared DEV databases and skipped error-handler coverage.</p>
+              <p class="example-line"><strong>What I Did:</strong> Standardized mock-when fixtures, parameterized 4xx/5xx error tests, and enforced an 85% Maven MUnit gate.</p>
+              <p class="example-line"><strong>Result:</strong> Cut CI build flakiness to 0% and caught 11 regression bugs before staging in the first quarter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

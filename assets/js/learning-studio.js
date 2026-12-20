@@ -47,7 +47,8 @@
         { id: 'mod-cc', label: 'CC. Top 20 Traps' },
         { id: 'mod-qq', label: 'QQ. Adv DW Functions' },
         { id: 'mod-ss', label: 'SS. Late-2026 (4.13/TLS)' },
-        { id: 'mod-uu', label: 'UU. CH2/RAML/DW Live' }
+        { id: 'mod-uu', label: 'UU. CH2/RAML/DW Live' },
+        { id: 'mod-vv', label: 'VV. 2027 Cutoffs & Arch' }
       ]
     },
     architect: {
@@ -64,7 +65,8 @@
         { id: 'mod-s', label: 'S. Utility Platform Case' },
         { id: 'mod-rr', label: 'RR. Consulting Q&As' },
         { id: 'mod-tt', label: 'TT. Deloitte/Genpact' },
-        { id: 'mod-ss', label: 'SS. Late-2026 Scenarios' }
+        { id: 'mod-ss', label: 'SS. Late-2026 Scenarios' },
+        { id: 'mod-vv', label: 'VV. 2027 Cutoffs & Agent 2.0' }
       ]
     },
     crash: {
@@ -77,7 +79,8 @@
         { id: 'mod-cc', label: 'CC. Top 20 Traps' },
         { id: 'mod-z', label: 'Z. 20 Prod Scenarios' },
         { id: 'mod-u', label: 'U. Global Company Q&As' },
-        { id: 'mod-ss', label: 'SS. Late-2026 Cutoffs' }
+        { id: 'mod-ss', label: 'SS. Late-2026 Cutoffs' },
+        { id: 'mod-vv', label: 'VV. 2027 Deadlines (15)' }
       ]
     }
   };
@@ -505,7 +508,7 @@
 
   function loadFlashcards() {
     var cardEl = document.getElementById('ls-fc-card');
-    if (cardEl) cardEl.innerHTML = '<div style="opacity:0.75;font-size:0.86rem;">Loading 345 Q&amp;A flashcards...</div>';
+    if (cardEl) cardEl.innerHTML = '<div style="opacity:0.75;font-size:0.86rem;">Loading 360 Q&amp;A flashcards...</div>';
     var loader = (typeof window.ensureSearchIndexLoaded === 'function')
       ? window.ensureSearchIndexLoaded()
       : fetch('assets/data/search-index.json').then(function (r) { return r.json(); });
@@ -543,7 +546,7 @@
       '</div>' +
       '<h3 class="ls-fc-q">' + escHtml(q.title) + '</h3>' +
       (fcFlipped
-        ? '<div class="ls-fc-a"><strong>Key Answer Summary:</strong><br>' + escHtml((q.snippet || '').replace(/^✓\s*ANSWER\s*/i, '')) + '…</div>'
+        ? '<div class="ls-fc-a"><strong>Key Answer Summary: </strong><br>' + escHtml((q.snippet || '').replace(/^✓\s*ANSWER\s*/i, '')) + '…</div>'
         : '<div style="font-size:0.82rem;opacity:0.72;">💡 Think of your 30-second verbal answer, then click this card (or press <strong>Space</strong>) to flip.</div>');
   }
 
@@ -725,7 +728,7 @@
             '<span style="font-size:1.35rem;" aria-hidden="true">🎓</span>' +
             '<div>' +
               '<h2 class="ls-brand-title">Interactive MuleSoft Learning Studio</h2>' +
-              '<div class="ls-brand-sub">Role Roadmaps · 345 Active-Recall Flashcards · 6 Visual Flow Labs · 15 Spot-the-Bug Traps</div>' +
+              '<div class="ls-brand-sub">Role Roadmaps · 360 Active-Recall Flashcards · 6 Visual Flow Labs · 15 Spot-the-Bug Traps</div>' +
             '</div>' +
           '</div>' +
           '<div class="ls-daily-pill">' +
@@ -765,7 +768,7 @@
         '<div class="ls-panel" id="ls-panel-flashcards">' +
           '<div class="ls-fc-controls">' +
             '<div class="ls-fc-filters" id="ls-fc-filters">' +
-              '<button type="button" class="ls-pill-btn active" data-fc="all">All 345</button>' +
+              '<button type="button" class="ls-pill-btn active" data-fc="all">All 360</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="weak">⭐ Weak Spots &amp; Saved</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="unmastered">Unmastered</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="developer">Developer</button>' +
