@@ -1,0 +1,478 @@
+/* Interactive Learning Studio — Role Tracks, Flashcards, Visual Labs, Spot-the-Bug & Daily 5 Sprint */
+.ls-studio {
+  margin: 18px 0 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: var(--surface, #0f172a);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+[data-theme="light"] .ls-studio {
+  background: #ffffff;
+  border-color: rgba(14, 165, 233, 0.28);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.ls-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.08));
+}
+.ls-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ls-brand-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text, #f8fafc);
+  margin: 0;
+}
+.ls-brand-sub {
+  font-size: 0.78rem;
+  color: var(--text-dim, #94a3b8);
+}
+.ls-daily-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ls-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text, #e2e8f0);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.ls-chip-streak {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+[data-theme="light"] .ls-chip-streak {
+  color: #b45309;
+}
+.ls-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text, #f8fafc);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.ls-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+.ls-btn:active {
+  transform: scale(0.98);
+}
+.ls-btn-pri {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: transparent;
+  color: #ffffff;
+}
+.ls-btn-pri:hover {
+  filter: brightness(1.08);
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+}
+.ls-btn-ok {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+[data-theme="light"] .ls-btn-ok { color: #047857; }
+.ls-btn-warn {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+[data-theme="light"] .ls-btn-warn { color: #b45309; }
+.ls-btn-bad {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #f87171;
+}
+[data-theme="light"] .ls-btn-bad { color: #b91c1c; }
+
+.ls-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.28);
+}
+[data-theme="light"] .ls-tabs {
+  background: #f8fafc;
+}
+.ls-tab {
+  cursor: pointer;
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim, #94a3b8);
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: all 0.15s ease;
+}
+.ls-tab:hover {
+  color: var(--text, #f8fafc);
+  background: rgba(148, 163, 184, 0.1);
+}
+.ls-tab.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7, #3b82f6);
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+}
+
+.ls-panel {
+  display: none;
+  padding: 16px 18px 18px;
+}
+.ls-panel.active {
+  display: block;
+}
+
+/* 1. Role Roadmaps */
+.ls-role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ls-role-card {
+  cursor: pointer;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text, #f8fafc);
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+.ls-role-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-1px);
+}
+.ls-role-card.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.13);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+.ls-role-title {
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 3px;
+}
+.ls-role-desc {
+  font-size: 0.76rem;
+  color: var(--text-dim, #94a3b8);
+  line-height: 1.4;
+}
+.ls-track-box {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.32);
+}
+[data-theme="light"] .ls-track-box {
+  background: #f8fafc;
+}
+.ls-track-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ls-prog-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.ls-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  transition: width 0.25s ease;
+}
+.ls-mod-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ls-mod-chip {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--text, #e2e8f0);
+  text-decoration: none;
+}
+.ls-mod-chip:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+.ls-mod-chip.done {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* 2. Flashcards */
+.ls-fc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ls-fc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ls-pill-btn {
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: transparent;
+  color: var(--text-dim, #94a3b8);
+}
+.ls-pill-btn.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+[data-theme="light"] .ls-pill-btn.active { color: #0369a1; }
+
+.ls-fc-card {
+  position: relative;
+  min-height: 210px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: radial-gradient(500px 220px at 90% 0%, rgba(56, 189, 248, 0.09), transparent 65%), rgba(15, 23, 42, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+}
+[data-theme="light"] .ls-fc-card {
+  background: #f8fafc;
+}
+.ls-fc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-dim, #94a3b8);
+}
+.ls-fc-q {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text, #f8fafc);
+  margin: 0;
+}
+.ls-fc-a {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 3px solid #10b981;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--text, #e2e8f0);
+}
+.ls-fc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* 3. Visual Concept Labs */
+.ls-lab-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ls-lab-stage {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.45);
+}
+[data-theme="light"] .ls-lab-stage {
+  background: #f8fafc;
+}
+.ls-lab-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.ls-node {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ls-node.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+}
+.ls-node.done {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+.ls-node.err {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+}
+.ls-node-step {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+}
+.ls-node-name {
+  font-weight: 800;
+  font-size: 0.86rem;
+  margin: 3px 0;
+  color: var(--text, #f8fafc);
+}
+.ls-node-sub {
+  font-size: 0.74rem;
+  color: var(--text-dim, #94a3b8);
+}
+.ls-lab-console {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #0b1120;
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  white-space: pre-wrap;
+}
+
+/* 4. Spot the Bug */
+.ls-bug-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: #0b1120;
+  color: #e2e8f0;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  overflow-x: auto;
+  margin: 10px 0 12px;
+  white-space: pre;
+}
+.ls-bug-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.ls-bug-opt {
+  cursor: pointer;
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text, #f8fafc);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.ls-bug-opt:hover {
+  border-color: #38bdf8;
+}
+.ls-bug-opt.correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.16);
+}
+.ls-bug-opt.wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+.ls-bug-explain {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* Bookmark button injected into .faq-card */
+.ls-bm-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: transparent;
+  color: var(--text-dim, #94a3b8);
+  margin-left: 8px;
+}
+.ls-bm-btn.saved {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+[data-theme="light"] .ls-bm-btn.saved { color: #b45309; }
+
+@media (max-width: 720px) {
+  .ls-topbar, .ls-tabs, .ls-panel { padding-left: 12px; padding-right: 12px; }
+  .ls-fc-card { padding: 14px; }
+}
