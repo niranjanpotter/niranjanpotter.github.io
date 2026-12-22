@@ -3238,5 +3238,266 @@
     "category": "Modern Architecture & AI",
     "role": "Developer / Senior",
     "snippet": "✓ ANSWER MUnit 3.x Enterprise Testing Standard: 1. Strict External Isolation ( mock-when ): Mock every outbound connector (HTTP, Salesforce, DB, Anypoint MQ, SFTP) in <munit:behavior> matching on doc:id or processor attributes, returning realistic J"
+  },
+  {
+    "id": "mod-ww-q1",
+    "tag": "Q1",
+    "title": "DataWeave Practice: Split an array of integers into Odd and Even buckets",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (filter, mod) — You can also use groupBy ((n) -> if ((n mod 2) == 0) 'even' else 'odd') to scan the array in a single pass."
+  },
+  {
+    "id": "mod-ww-q2",
+    "tag": "Q2",
+    "title": "DataWeave Practice: Swap keys and values in an array of single-key objects",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, mapObject, dynamic key) — Wrap the value variable in parentheses {(v): k} to evaluate it as a dynamic object key; cast k as String to avoid Key type surprises."
+  },
+  {
+    "id": "mod-ww-q3",
+    "tag": "Q3",
+    "title": "DataWeave Practice: Reverse the word order of a sentence",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, range slice, joinBy) — Negative-to-zero range slicing [-1 to 0] reverses any array cleanly in DataWeave 2.0 without writing loops."
+  },
+  {
+    "id": "mod-ww-q4",
+    "tag": "Q4",
+    "title": "DataWeave Practice: Filter an array of objects by a field value (e.g., Year > 2023)",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (filter, as Number) — Always cast numeric string fields with 'as Number' before comparing — string comparisons evaluate lexicographically ('9' > '2025')."
+  },
+  {
+    "id": "mod-ww-q5",
+    "tag": "Q5",
+    "title": "DataWeave Practice: Keep only even numbers using the built-in isEven helper",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (filter, isEven) — isEven($) is built right into dw::Core — cleaner and more readable than writing ($ mod 2) == 0."
+  },
+  {
+    "id": "mod-ww-q6",
+    "tag": "Q6",
+    "title": "DataWeave Practice: Extract the last N characters from each code string",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, dw::core::Strings::last) — dw::core::Strings::last handles strings shorter than N safely without throwing an IndexOutOfBounds exception."
+  },
+  {
+    "id": "mod-ww-q7",
+    "tag": "Q7",
+    "title": "DataWeave Practice: Count alphabetic characters inside an alphanumeric string",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (countCharactersBy, isAlpha) — countCharactersBy avoids allocating an intermediate character array and works with isNumeric, isAlpha, or custom lambdas."
+  },
+  {
+    "id": "mod-ww-q8",
+    "tag": "Q8",
+    "title": "DataWeave Practice: Calculate Hamming Distance between two equal-length strings",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (hammingDistance) — hammingDistance counts differing character positions — ideal for fuzzy SKU checks and checksum validation."
+  },
+  {
+    "id": "mod-ww-q9",
+    "tag": "Q9",
+    "title": "DataWeave Practice: Count total objects or key-value pairs using sizeOf",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (sizeOf) — sizeOf works on arrays, objects, and strings — know that sizeOf(null) throws an error unless guarded with (payload default [])."
+  },
+  {
+    "id": "mod-ww-q10",
+    "tag": "Q10",
+    "title": "DataWeave Practice: Generate an array of N random integers",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (range, map, randomInt) — randomInt(max) returns an integer from 0 (inclusive) to max (exclusive) — useful for generating mock test IDs or jitter delays."
+  },
+  {
+    "id": "mod-ww-q11",
+    "tag": "Q11",
+    "title": "DataWeave Practice: Extract initials from a full name",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, first, joinBy) — Guard against extra spaces in real payloads with (payload.fullName splitBy /\\s+/) filter (!isEmpty($))."
+  },
+  {
+    "id": "mod-ww-q12",
+    "tag": "Q12",
+    "title": "DataWeave Practice: Compute approximate birth year from each person's age",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, now().year) — now() returns the current DateTime in the runtime timezone; use (now() >> 'UTC').year for consistent cross-region results."
+  },
+  {
+    "id": "mod-ww-q13",
+    "tag": "Q13",
+    "title": "DataWeave Practice: Convert an array of numbers into strings",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, as String) — Type coercion with 'as String' works cleanly on numbers, booleans, and dates; guard nulls with default ''."
+  },
+  {
+    "id": "mod-ww-q14",
+    "tag": "Q14",
+    "title": "DataWeave Practice: Reformat a date string from yyyy-MM-dd to dd-MMM-yyyy",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (as Date, format) — Remember: uppercase MM is month and lowercase mm is minutes — mixing them up is a classic interview bug!"
+  },
+  {
+    "id": "mod-ww-q15",
+    "tag": "Q15",
+    "title": "DataWeave Practice: Sort an array of strings descending (reverse alphabetical)",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (orderBy, [-1 to 0]) — orderBy sorts ascending by default; reverse slicing [-1 to 0] flips the sorted result to descending cleanly."
+  },
+  {
+    "id": "mod-ww-q16",
+    "tag": "Q16",
+    "title": "DataWeave Practice: Deeply flatten an arbitrarily nested array (recursion)",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (fun, flatMap, typeOf) — Built-in flatten() only flattens ONE nesting level — interviewers love asking how to handle arbitrary depth via recursion."
+  },
+  {
+    "id": "mod-ww-q17",
+    "tag": "Q17",
+    "title": "DataWeave Practice: Join two arrays of objects by matching id (SQL-style inner join)",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (map, filter, ++) — Pre-indexing the second array with groupBy makes this O(N) instead of O(N^2) nested filter — huge win for large payloads!"
+  },
+  {
+    "id": "mod-ww-q18",
+    "tag": "Q18",
+    "title": "DataWeave Practice: Remove duplicate values while preserving first-seen order",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (distinctBy) — distinctBy preserves original ordering and works on objects too (e.g., payload distinctBy $.email)."
+  },
+  {
+    "id": "mod-ww-q19",
+    "tag": "Q19",
+    "title": "DataWeave Practice: Calculate the difference between two dates in days",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (as Date, Period, .days) — Subtracting two Date values returns a Period object (P21D); accessing .days gives the exact integer difference."
+  },
+  {
+    "id": "mod-ww-q20",
+    "tag": "Q20",
+    "title": "DataWeave Practice: Merge an array of JSON objects dynamically into one object",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (reduce, ++) — Always supply the initial accumulator (acc = {}) so an empty array [] returns {} cleanly instead of null."
+  },
+  {
+    "id": "mod-ww-q21",
+    "tag": "Q21",
+    "title": "DataWeave Practice: Group transactions by month (MM) and sum amounts",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (groupBy, mapObject, sum) — Slice [5 to 6] grabs MM from ISO yyyy-MM-dd fast; for full month-year keys use (tx.date as Date) as String {format: 'yyyy-MM'}."
+  },
+  {
+    "id": "mod-ww-q22",
+    "tag": "Q22",
+    "title": "DataWeave Practice: Convert 12-hour AM/PM time strings to 24-hour format",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (as LocalTime, format) — Lowercase hh = 12-hour clock (with 'a' marker); uppercase HH = 24-hour clock."
+  },
+  {
+    "id": "mod-ww-q23",
+    "tag": "Q23",
+    "title": "DataWeave Practice: Sum video clip durations formatted as MM:SS into total minutes",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (fun, splitBy, sum) — Encapsulating parsing inside a local fun + do block keeps the main transformation readable and testable."
+  },
+  {
+    "id": "mod-ww-q24",
+    "tag": "Q24",
+    "title": "DataWeave Practice: Extract unique words from a sentence while stripping punctuation",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, replace, distinctBy) — Using distinctBy lower($) deduplicates words regardless of capitalization ('Retry' vs 'retry')."
+  },
+  {
+    "id": "mod-ww-q25",
+    "tag": "Q25",
+    "title": "DataWeave Practice: Group bookstore authors under each unique book genre",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (groupBy, pluck) — groupBy creates an Object; pluck converts that Object straight into an Array with (value, key) access."
+  },
+  {
+    "id": "mod-ww-q26",
+    "tag": "Q26",
+    "title": "DataWeave Practice: Calculate discounted prices using a category discount lookup map",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, bracket lookup, default) — Always add 'default 0' on dictionary lookups so an unknown category never crashes arithmetic with a null coercion error."
+  },
+  {
+    "id": "mod-ww-q27",
+    "tag": "Q27",
+    "title": "DataWeave Practice: Convert a list of temperatures from Celsius to Fahrenheit",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (fun, map, arithmetic) — Defining a reusable helper function (cToF) inside the DW header keeps formula logic clean and self-documenting."
+  },
+  {
+    "id": "mod-ww-q28",
+    "tag": "Q28",
+    "title": "DataWeave Practice: Enrich products with an ID-based discount lookup (number key -> string key)",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, as String, default) — JSON object keys are always Strings — coerce numeric IDs with 'as String' before bracket lookup or it silently returns null!"
+  },
+  {
+    "id": "mod-ww-q29",
+    "tag": "Q29",
+    "title": "DataWeave Practice: Calculate total order amount using sum()",
+    "modTitle": "DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (sum) — Guard sum() with 'default []' so an empty/missing array returns 0 cleanly in production."
   }
 ]

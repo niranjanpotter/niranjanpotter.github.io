@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 389 Q&amp;A Hub</title>
+  <meta name="description" content="29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html">
+  <meta property="og:title" content="DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 389 Q&amp;A Hub">
+  <meta property="og:description" content="29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...">
+  <meta property="og:url" content="https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="stylesheet" href="../assets/css/diagrams.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you split an array of integers into Odd and Even buckets in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "You can also use groupBy ((n) -> if ((n mod 2) == 0) 'even' else 'odd') to scan the array in a single pass."}}, {"@type": "Question", "name": "How do you swap keys and values in an array of single-key objects in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Wrap the value variable in parentheses {(v): k} to evaluate it as a dynamic object key; cast k as String to avoid Key type surprises."}}, {"@type": "Question", "name": "How do you reverse the word order of a sentence in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Negative-to-zero range slicing [-1 to 0] reverses any array cleanly in DataWeave 2.0 without writing loops."}}, {"@type": "Question", "name": "How do you filter an array of objects by a field value (e.g., Year > 2023) in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Always cast numeric string fields with 'as Number' before comparing — string comparisons evaluate lexicographically ('9' > '2025')."}}, {"@type": "Question", "name": "How do you keep only even numbers using the built-in isEven helper in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "isEven($) is built right into dw::Core — cleaner and more readable than writing ($ mod 2) == 0."}}, {"@type": "Question", "name": "How do you extract the last N characters from each code string in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "dw::core::Strings::last handles strings shorter than N safely without throwing an IndexOutOfBounds exception."}}, {"@type": "Question", "name": "How do you count alphabetic characters inside an alphanumeric string in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "countCharactersBy avoids allocating an intermediate character array and works with isNumeric, isAlpha, or custom lambdas."}}, {"@type": "Question", "name": "How do you calculate Hamming Distance between two equal-length strings in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "hammingDistance counts differing character positions — ideal for fuzzy SKU checks and checksum validation."}}, {"@type": "Question", "name": "How do you count total objects or key-value pairs using sizeOf in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "sizeOf works on arrays, objects, and strings — know that sizeOf(null) throws an error unless guarded with (payload default [])."}}, {"@type": "Question", "name": "How do you generate an array of N random integers in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "randomInt(max) returns an integer from 0 (inclusive) to max (exclusive) — useful for generating mock test IDs or jitter delays."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Advanced DataWeave 2.0 Functions & Real-World Transformations", "item": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Questions & Scenarios (2026)", "description": "lookup() constraints, mapObject vs pluck, dynamic property resolution, FlatFile FFD schemas, and streaming performance.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c"}</script>
+</head>
+<body class="dark-theme">
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="brand">
+        <span class="brand-logo">⚡</span>
+        <span class="brand-text">MuleSoft Hub</span>
+        <span class="badge-edition">2026 EDITION</span>
+      </a>
+      <div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../index.html" class="btn btn-outline">← All 48 Modules</a>
+        <a href="https://mulesoft.niranjanpotter.dpdns.org/" class="btn btn-outline" target="_blank" rel="noopener">📝 67 Setup Guides ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
+    <nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
+      <a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
+      <span>DataWeave 2.0 Masterclass</span> &gt;
+      <span style="color: var(--text-main);">Advanced DataWeave 2.0 Functions &amp; Real-World Transformations</span>
+    </nav>
+
+    <header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+      <span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">DataWeave 2.0 Masterclass · Senior Developer / Technical Lead</span>
+      <h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)</h1>
+      <p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">lookup() constraints, mapObject vs pluck, dynamic property resolution, FlatFile FFD schemas, and streaming performance.</p>
+    </header>
+
+    <main>
+      <section class="blog-article" data-category="DataWeave 2.0 Masterclass" data-role="Developer / Senior" id="mod-ww" aria-labelledby="mod-ww-title">
+  <div class="article-header">
+    <div class="article-meta">
+      <span class="badge badge-primary">Module WW</span>
+      <span class="badge badge-dev">[DEVELOPER / SENIOR]</span>
+      <span class="badge badge-primary">DataWeave 2.0 Masterclass</span>
+      <span>⏱️ 30 min practice</span>
+      <span>🎯 29 Coding Exercises</span>
+    </div>
+    <h2 class="article-title" id="mod-ww-title">💻 DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises)</h2>
+    <p class="article-excerpt">29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (filter, map, mapObject, pluck, reduce, groupBy, flatMap, distinctBy, orderBy, dw::core::Strings, dates, times, and lookups).</p>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q1">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q1</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ filter, mod</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Split an array of integers into Odd and Even buckets</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+{
+  even: payload filter (($ mod 2) == 0),
+  odd:  payload filter (($ mod 2) != 0)
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{
+  &quot;even&quot;: [0, 2, 4, 6, 8],
+  &quot;odd&quot;:  [1, 3, 5, 7, 9]
+}</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">You can also use groupBy ((n) -&gt; if ((n mod 2) == 0) &#x27;even&#x27; else &#x27;odd&#x27;) to scan the array in a single pass.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q2">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q2</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ map, mapObject, dynamic key</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Swap keys and values in an array of single-key objects</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;msg1&quot;: &quot;Hello Mule&quot; },
+  { &quot;msg2&quot;: &quot;Hello DataWeave&quot; }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload map ((item) -&gt;
+  item mapObject ((v, k) -&gt; { (v): k as String })
+)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[
+  { &quot;Hello Mule&quot;: &quot;msg1&quot; },
+  { &quot;Hello DataWeave&quot;: &quot;msg2&quot; }
+]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Wrap the value variable in parentheses {(v): k} to evaluate it as a dynamic object key; cast k as String to avoid Key type surprises.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q3">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q3</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ splitBy, range slice, joinBy</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Reverse the word order of a sentence</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{ &quot;sentence&quot;: &quot;DataWeave 2.0 makes integrations clean&quot; }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(payload.sentence splitBy &quot; &quot;)[-1 to 0] joinBy &quot; &quot;</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>&quot;clean integrations makes 2.0 DataWeave&quot;</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Negative-to-zero range slicing [-1 to 0] reverses any array cleanly in DataWeave 2.0 without writing loops.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q4">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q4</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ filter, as Number</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Filter an array of objects by a field value (e.g., Year &gt; 2023)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;product&quot;: &quot;Gateway&quot;, &quot;year&quot;: &quot;2026&quot; },
+  { &quot;product&quot;: &quot;Legacy&quot;,  &quot;year&quot;: &quot;2022&quot; },
+  { &quot;product&quot;: &quot;MCP&quot;,     &quot;year&quot;: &quot;2025&quot; }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload filter ((p) -&gt; (p.year as Number) &gt; 2023)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[
+  { &quot;product&quot;: &quot;Gateway&quot;, &quot;year&quot;: &quot;2026&quot; },
+  { &quot;product&quot;: &quot;MCP&quot;,     &quot;year&quot;: &quot;2025&quot; }
+]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Always cast numeric string fields with &#x27;as Number&#x27; before comparing — string comparisons evaluate lexicographically (&#x27;9&#x27; &gt; &#x27;2025&#x27;).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q5">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q5</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ filter, isEven</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Keep only even numbers using the built-in isEven helper</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[10, 11, 14, 17, 20, 23]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload filter isEven($)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[10, 14, 20]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">isEven($) is built right into dw::Core — cleaner and more readable than writing ($ mod 2) == 0.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q6">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q6</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ map, dw::core::Strings::last</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Extract the last N characters from each code string</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;code&quot;: &quot;000842&quot; },
+  { &quot;code&quot;: &quot;100519&quot; }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+import last from dw::core::Strings
+output application/json
+---
+payload map ((item) -&gt; { code: item.code last 3 })</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[
+  { &quot;code&quot;: &quot;842&quot; },
+  { &quot;code&quot;: &quot;519&quot; }
+]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">dw::core::Strings::last handles strings shorter than N safely without throwing an IndexOutOfBounds exception.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q7">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q7</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ countCharactersBy, isAlpha</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Count alphabetic characters inside an alphanumeric string</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{ &quot;raw&quot;: &quot;99mule4DW2026&quot; }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+import countCharactersBy, isAlpha from dw::core::Strings
+output application/json
+---
+payload.raw countCharactersBy isAlpha($)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>6</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">countCharactersBy avoids allocating an intermediate character array and works with isNumeric, isAlpha, or custom lambdas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior" id="mod-ww-q8">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q8</span>
+        <span class="badge badge-senior">[SENIOR]</span>
+        <span class="q-read-time">⚡ hammingDistance</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Calculate Hamming Distance between two equal-length strings</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;calm&quot;: &quot;balm&quot; },
+  { &quot;node&quot;: &quot;code&quot; },
+  { &quot;flow&quot;: &quot;play&quot; }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+import hammingDistance from dw::core::Strings
+output application/json
+---
+payload map ((obj) -&gt;
+  obj mapObject ((v, k) -&gt; {
+    pair: (k as String) ++ &quot; vs &quot; ++ v,
+    distance: hammingDistance(k as String, v)
+  })
+)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[
+  { &quot;pair&quot;: &quot;calm vs balm&quot;, &quot;distance&quot;: 1 },
+  { &quot;pair&quot;: &quot;node vs code&quot;, &quot;distance&quot;: 1 },
+  { &quot;pair&quot;: &quot;flow vs play&quot;, &quot;distance&quot;: 2 }
+]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">hammingDistance counts differing character positions — ideal for fuzzy SKU checks and checksum validation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q9">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q9</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ sizeOf</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Count total objects or key-value pairs using sizeOf</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;k1&quot;: &quot;alpha&quot; },
+  { &quot;k2&quot;: &quot;beta&quot; },
+  { &quot;k3&quot;: &quot;gamma&quot; }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+{
+  objectCount: sizeOf(payload),
+  totalPairs:  sizeOf(payload reduce ($ ++ $$))
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{
+  &quot;objectCount&quot;: 3,
+  &quot;totalPairs&quot;: 3
+}</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">sizeOf works on arrays, objects, and strings — know that sizeOf(null) throws an error unless guarded with (payload default []).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q10">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q10</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ range, map, randomInt</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Generate an array of N random integers</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[5]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(1 to payload[0]) map randomInt(100)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[42, 7, 88, 19, 63]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">randomInt(max) returns an integer from 0 (inclusive) to max (exclusive) — useful for generating mock test IDs or jitter delays.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q11">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q11</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ splitBy, first, joinBy</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Extract initials from a full name</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{ &quot;fullName&quot;: &quot;Aarav Mehta Rao&quot; }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+import first from dw::core::Strings
+output application/json
+---
+{
+  initials: (payload.fullName splitBy &quot; &quot;)
+              map ((w) -&gt; upper(w first 1))
+              joinBy &quot;&quot;
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{ &quot;initials&quot;: &quot;AMR&quot; }</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Guard against extra spaces in real payloads with (payload.fullName splitBy /\s+/) filter (!isEmpty($)).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q12">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q12</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ map, now().year</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Compute approximate birth year from each person&#x27;s age</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;name&quot;: &quot;Priya&quot;, &quot;age&quot;: 29 },
+  { &quot;name&quot;: &quot;Rohan&quot;, &quot;age&quot;: 34 }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload map ((p) -&gt; {
+  fullName:  p.name,
+  birthYear: now().year - p.age
+})</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[
+  { &quot;fullName&quot;: &quot;Priya&quot;, &quot;birthYear&quot;: 1997 },
+  { &quot;fullName&quot;: &quot;Rohan&quot;, &quot;birthYear&quot;: 1992 }
+]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">now() returns the current DateTime in the runtime timezone; use (now() &gt;&gt; &#x27;UTC&#x27;).year for consistent cross-region results.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q13">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q13</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ map, as String</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Convert an array of numbers into strings</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[1, 2, 3, 4, 5]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload map ($ as String)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Type coercion with &#x27;as String&#x27; works cleanly on numbers, booleans, and dates; guard nulls with default &#x27;&#x27;.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q14">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q14</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ as Date, format</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Reformat a date string from yyyy-MM-dd to dd-MMM-yyyy</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>&quot;2026-12-22&quot;</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(payload as Date { format: &quot;yyyy-MM-dd&quot; })
+  as String { format: &quot;dd-MMM-yyyy&quot; }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>&quot;22-Dec-2026&quot;</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Remember: uppercase MM is month and lowercase mm is minutes — mixing them up is a classic interview bug!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q15">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q15</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ orderBy, [-1 to 0]</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Sort an array of strings descending (reverse alphabetical)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[&quot;delta&quot;, &quot;alpha&quot;, &quot;omega&quot;, &quot;beta&quot;]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(payload orderBy $)[-1 to 0]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[&quot;omega&quot;, &quot;delta&quot;, &quot;beta&quot;, &quot;alpha&quot;]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">orderBy sorts ascending by default; reverse slicing [-1 to 0] flips the sorted result to descending cleanly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior" id="mod-ww-q16">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q16</span>
+        <span class="badge badge-senior">[SENIOR]</span>
+        <span class="q-read-time">⚡ fun, flatMap, typeOf</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Deeply flatten an arbitrarily nested array (recursion)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[1, [2, [3, [4]], 5], 6]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+fun deepFlatten(arr) =
+  arr flatMap ((item) -&gt;
+    if (item is Array) deepFlatten(item) else [item]
+  )
+---
+deepFlatten(payload)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[1, 2, 3, 4, 5, 6]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Built-in flatten() only flattens ONE nesting level — interviewers love asking how to handle arbitrary depth via recursion.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior" id="mod-ww-q17">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q17</span>
+        <span class="badge badge-senior">[SENIOR]</span>
+        <span class="q-read-time">⚡ map, filter, ++</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Join two arrays of objects by matching id (SQL-style inner join)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{
+  &quot;users&quot;:  [ { &quot;id&quot;: 1, &quot;name&quot;: &quot;Neha&quot; }, { &quot;id&quot;: 2, &quot;name&quot;: &quot;Kiran&quot; } ],
+  &quot;scores&quot;: [ { &quot;id&quot;: 2, &quot;score&quot;: 95 },    { &quot;id&quot;: 1, &quot;score&quot;: 88 } ]
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+var scoreMap = payload.scores groupBy ((s) -&gt; s.id as String)
+---
+payload.users map ((u) -&gt; {
+  id:    u.id,
+  name:  u.name,
+  score: scoreMap[u.id as String][0].score default null
+})</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[
+  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Neha&quot;,  &quot;score&quot;: 88 },
+  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Kiran&quot;, &quot;score&quot;: 95 }
+]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Pre-indexing the second array with groupBy makes this O(N) instead of O(N^2) nested filter — huge win for large payloads!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q18">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q18</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ distinctBy</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Remove duplicate values while preserving first-seen order</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[&quot;2026&quot;, &quot;2024&quot;, &quot;2027&quot;, &quot;2026&quot;, &quot;2025&quot;, &quot;2024&quot;]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload distinctBy $</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[&quot;2026&quot;, &quot;2024&quot;, &quot;2027&quot;, &quot;2025&quot;]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">distinctBy preserves original ordering and works on objects too (e.g., payload distinctBy $.email).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q19">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q19</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ as Date, Period, .days</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Calculate the difference between two dates in days</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{ &quot;startDate&quot;: &quot;2026-12-01&quot;, &quot;endDate&quot;: &quot;2026-12-22&quot; }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(payload.endDate as Date { format: &quot;yyyy-MM-dd&quot; }
+  - payload.startDate as Date { format: &quot;yyyy-MM-dd&quot; }).days</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>21</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Subtracting two Date values returns a Period object (P21D); accessing .days gives the exact integer difference.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q20">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q20</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ reduce, ++</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Merge an array of JSON objects dynamically into one object</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;name&quot;: &quot;Ananya&quot; },
+  { &quot;role&quot;: &quot;Architect&quot; },
+  { &quot;city&quot;: &quot;Pune&quot; }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload reduce ((item, acc = {}) -&gt; acc ++ item)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{
+  &quot;name&quot;: &quot;Ananya&quot;,
+  &quot;role&quot;: &quot;Architect&quot;,
+  &quot;city&quot;: &quot;Pune&quot;
+}</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Always supply the initial accumulator (acc = {}) so an empty array [] returns {} cleanly instead of null.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior" id="mod-ww-q21">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q21</span>
+        <span class="badge badge-senior">[SENIOR]</span>
+        <span class="q-read-time">⚡ groupBy, mapObject, sum</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Group transactions by month (MM) and sum amounts</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;date&quot;: &quot;2026-01-05&quot;, &quot;amount&quot;: 120 },
+  { &quot;date&quot;: &quot;2026-01-19&quot;, &quot;amount&quot;: 130 },
+  { &quot;date&quot;: &quot;2026-02-04&quot;, &quot;amount&quot;: 320 }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(payload groupBy ((tx) -&gt; tx.date[5 to 6]))
+  mapObject ((items, month) -&gt; {
+    (month): { total: sum(items.amount) }
+  })</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{
+  &quot;01&quot;: { &quot;total&quot;: 250 },
+  &quot;02&quot;: { &quot;total&quot;: 320 }
+}</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Slice [5 to 6] grabs MM from ISO yyyy-MM-dd fast; for full month-year keys use (tx.date as Date) as String {format: &#x27;yyyy-MM&#x27;}.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q22">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q22</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ as LocalTime, format</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Convert 12-hour AM/PM time strings to 24-hour format</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[&quot;02:30 PM&quot;, &quot;08:45 AM&quot;, &quot;11:15 PM&quot;]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+payload map ((t) -&gt;
+  (t as LocalTime { format: &quot;hh:mm a&quot; })
+    as String { format: &quot;HH:mm&quot; }
+)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[&quot;14:30&quot;, &quot;08:45&quot;, &quot;23:15&quot;]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Lowercase hh = 12-hour clock (with &#x27;a&#x27; marker); uppercase HH = 24-hour clock.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior" id="mod-ww-q23">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q23</span>
+        <span class="badge badge-senior">[SENIOR]</span>
+        <span class="q-read-time">⚡ fun, splitBy, sum</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Sum video clip durations formatted as MM:SS into total minutes</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>[
+  { &quot;title&quot;: &quot;Intro&quot;, &quot;duration&quot;: &quot;01:30&quot; },
+  { &quot;title&quot;: &quot;Demo&quot;,  &quot;duration&quot;: &quot;02:45&quot; }
+]</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+fun toMinutes(d) = do {
+  var parts = d splitBy &quot;:&quot;
+  ---
+  (parts[0] as Number) + ((parts[1] as Number) / 60)
+}
+---
+{ totalMinutes: sum(payload map toMinutes($.duration)) }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{ &quot;totalMinutes&quot;: 4.25 }</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Encapsulating parsing inside a local fun + do block keeps the main transformation readable and testable.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q24">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q24</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ splitBy, replace, distinctBy</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Extract unique words from a sentence while stripping punctuation</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>&quot;Even if they retry, I will retry safely and handle every event.&quot;</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(payload splitBy /\s+/)
+  map ((w) -&gt; w replace /[.,!?;:]/ with &quot;&quot;)
+  distinctBy lower($)</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>[&quot;Even&quot;, &quot;if&quot;, &quot;they&quot;, &quot;retry&quot;, &quot;I&quot;, &quot;will&quot;, &quot;safely&quot;, &quot;and&quot;, &quot;handle&quot;, &quot;every&quot;, &quot;event&quot;]</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Using distinctBy lower($) deduplicates words regardless of capitalization (&#x27;Retry&#x27; vs &#x27;retry&#x27;).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior" id="mod-ww-q25">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q25</span>
+        <span class="badge badge-senior">[SENIOR]</span>
+        <span class="q-read-time">⚡ groupBy, pluck</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Group bookstore authors under each unique book genre</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{
+  &quot;books&quot;: [
+    { &quot;title&quot;: &quot;API Design&quot;, &quot;genre&quot;: &quot;Tech&quot;, &quot;author&quot;: { &quot;name&quot;: &quot;Ravi&quot;, &quot;birthYear&quot;: 1988 } },
+    { &quot;title&quot;: &quot;DW Mastery&quot;, &quot;genre&quot;: &quot;Tech&quot;, &quot;author&quot;: { &quot;name&quot;: &quot;Maya&quot;, &quot;birthYear&quot;: 1991 } },
+    { &quot;title&quot;: &quot;Cloud Tales&quot;, &quot;genre&quot;: &quot;Fiction&quot;, &quot;author&quot;: { &quot;name&quot;: &quot;Dev&quot;, &quot;birthYear&quot;: 1985 } }
+  ]
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+{
+  genres: (payload.books groupBy $.genre) pluck ((items, g) -&gt; {
+    name:    g as String,
+    authors: items.author
+  })
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{
+  &quot;genres&quot;: [
+    { &quot;name&quot;: &quot;Tech&quot;, &quot;authors&quot;: [ { &quot;name&quot;: &quot;Ravi&quot;, &quot;birthYear&quot;: 1988 }, { &quot;name&quot;: &quot;Maya&quot;, &quot;birthYear&quot;: 1991 } ] },
+    { &quot;name&quot;: &quot;Fiction&quot;, &quot;authors&quot;: [ { &quot;name&quot;: &quot;Dev&quot;, &quot;birthYear&quot;: 1985 } ] }
+  ]
+}</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">groupBy creates an Object; pluck converts that Object straight into an Array with (value, key) access.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q26">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q26</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ map, bracket lookup, default</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Calculate discounted prices using a category discount lookup map</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{
+  &quot;products&quot;: [
+    { &quot;id&quot;: 1, &quot;name&quot;: &quot;Router&quot;, &quot;category&quot;: &quot;Hardware&quot;, &quot;price&quot;: 100 },
+    { &quot;id&quot;: 2, &quot;name&quot;: &quot;Tee&quot;,    &quot;category&quot;: &quot;Apparel&quot;,  &quot;price&quot;: 40 }
+  ],
+  &quot;discounts&quot;: { &quot;Hardware&quot;: 0.1, &quot;Apparel&quot;: 0.05 }
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+{
+  discountedProducts: payload.products map ((p) -&gt; {
+    id: p.id,
+    name: p.name,
+    category: p.category,
+    discountedPrice: p.price * (1 - (payload.discounts[p.category] default 0))
+  })
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{
+  &quot;discountedProducts&quot;: [
+    { &quot;id&quot;: 1, &quot;name&quot;: &quot;Router&quot;, &quot;category&quot;: &quot;Hardware&quot;, &quot;discountedPrice&quot;: 90 },
+    { &quot;id&quot;: 2, &quot;name&quot;: &quot;Tee&quot;,    &quot;category&quot;: &quot;Apparel&quot;,  &quot;discountedPrice&quot;: 38 }
+  ]
+}</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Always add &#x27;default 0&#x27; on dictionary lookups so an unknown category never crashes arithmetic with a null coercion error.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q27">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q27</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ fun, map, arithmetic</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Convert a list of temperatures from Celsius to Fahrenheit</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{ &quot;temperaturesInCelsius&quot;: [0, 10, 25, 30, -5] }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+fun cToF(c) = (c * 9 / 5) + 32
+---
+{
+  temperaturesInFahrenheit: payload.temperaturesInCelsius map cToF($)
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{ &quot;temperaturesInFahrenheit&quot;: [32, 50, 77, 86, 23] }</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Defining a reusable helper function (cToF) inside the DW header keeps formula logic clean and self-documenting.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q28">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q28</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ map, as String, default</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Enrich products with an ID-based discount lookup (number key -&gt; string key)</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{
+  &quot;products&quot;: [
+    { &quot;id&quot;: 1, &quot;name&quot;: &quot;Scanner&quot;, &quot;price&quot;: 200 },
+    { &quot;id&quot;: 3, &quot;name&quot;: &quot;Cable&quot;,   &quot;price&quot;: 20 }
+  ],
+  &quot;discountLookup&quot;: { &quot;1&quot;: 0.15, &quot;2&quot;: 0.05 }
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+{
+  discountedProducts: payload.products map ((p) -&gt;
+    p ++ {
+      discounted: p.price * (1 - (payload.discountLookup[p.id as String] default 0))
+    }
+  )
+}</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{
+  &quot;discountedProducts&quot;: [
+    { &quot;id&quot;: 1, &quot;name&quot;: &quot;Scanner&quot;, &quot;price&quot;: 200, &quot;discounted&quot;: 170 },
+    { &quot;id&quot;: 3, &quot;name&quot;: &quot;Cable&quot;,   &quot;price&quot;: 20,  &quot;discounted&quot;: 20 }
+  ]
+}</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">JSON object keys are always Strings — coerce numeric IDs with &#x27;as String&#x27; before bracket lookup or it silently returns null!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer" id="mod-ww-q29">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q29</span>
+        <span class="badge badge-dev">[DEVELOPER]</span>
+        <span class="q-read-time">⚡ sum</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module WW</span>
+      </div>
+      <h3 class="q-title">Calculate total order amount using sum()</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal DataWeave 2.0 Solution &amp; Output</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">💻 Practice Exercise</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ INPUT PAYLOAD</span></div>
+          <pre class="code-block"><code>{ &quot;orderAmounts&quot;: [120, 50, 75, 200, 100] }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-primary">⚡ DATAWEAVE 2.0 SOLUTION</span></div>
+          <pre class="code-block"><code>%dw 2.0
+output application/json
+---
+{ totalOrderAmount: sum(payload.orderAmounts default []) }</code></pre>
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ EXPECTED OUTPUT</span></div>
+          <pre class="code-block"><code>{ &quot;totalOrderAmount&quot;: 545 }</code></pre>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">💡</span><strong>Interview Tip</strong></div>
+            <div class="callout-body">Guard sum() with &#x27;default []&#x27; so an empty/missing array returns 0 cleanly in production.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="cloudhub-infrastructure-topology-deep-dive.html">← CloudHub &amp; Infrastructure Topology Deep Di</a><a class="btn btn-outline" href="mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html">Global Consulting Interview Questions (PWC →</a></div>
+    </main>
+
+    <section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
+      <h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+        <li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" target="_blank" rel="noopener">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-mcp-connector-server-client-setup" target="_blank" rel="noopener">📘 MuleSoft MCP Connector: Server &amp; Client Setup ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration" target="_blank" rel="noopener">📘 Connect MuleSoft with Splunk (All 8 Ways) ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" target="_blank" rel="noopener">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/rest-to-mcp-tool-schema-generator" target="_blank" rel="noopener">🛠️ REST-to-MCP Tool &amp; RAML Schema Generator ↗</a></li>
+      </ul>
+    </section>
+
+    <section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
+      <h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
+      <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+        <li><a href="dataweave-2-0-reference-core-operators.html">DataWeave 2.0 Reference &amp; Core Operators</a></li><li><a href="advanced-dataweave-transformations-scripts.html">Advanced DataWeave Transformations &amp; Scripts</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+      <p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener">MuleSoft Engineering Blog</a></p>
+    </footer>
+  </div>
+</body>
+</html>
