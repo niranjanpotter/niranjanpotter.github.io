@@ -4251,7 +4251,7 @@ if (typeof window !== 'undefined') {
         void errEl.offsetWidth;
         errEl.classList.add('eh-node-flash-red');
       }
-    }, 389));
+    }, 464));
 
     ehTimers.push(setTimeout(function() {
       var targetMap = { try: 'eh-node-try', private: 'eh-node-private', main: 'eh-node-main', listener: 'eh-node-listener' };
@@ -4386,7 +4386,7 @@ if (typeof window !== 'undefined') {
 
   function getTotalQas() {
     var cards = document.querySelectorAll('.faq-card').length;
-    return Math.max(cards, 389);
+    return Math.max(cards, 464);
   }
 
   function loadDoneSet() {
@@ -4654,7 +4654,7 @@ if (typeof window !== 'undefined') {
 })();
 
 window.copyLinkedInShareText = function(btn) {
-  var shareText = 'Preparing for a MuleSoft interview? Check out this 100% free, no-login MuleSoft Hub (389 real scenarios across 50 modules + live DataWeave 2.0 playground + Error Simulator + vCore calculator + timed mock interviews): https://niranjanpotter.github.io/ — Drop your feedback or favorite topic in the comments! #MuleSoft #Anypoint #DataWeave #Integration';
+  var shareText = 'Preparing for a MuleSoft interview? Check out this 100% free, no-login MuleSoft Hub (464 real scenarios across 51 modules + live DataWeave 2.0 playground + Error Simulator + vCore calculator + timed mock interviews): https://niranjanpotter.github.io/ — Drop your feedback or favorite topic in the comments! #MuleSoft #Anypoint #DataWeave #Integration';
   var applyCopied = function() {
     if (!btn) return;
     if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;

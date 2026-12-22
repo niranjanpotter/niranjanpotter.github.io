@@ -21,6 +21,7 @@
         { id: 'mod-r', label: 'R. DataWeave 2.0 Core (4)' },
         { id: 'mod-qq', label: 'QQ. Adv DW Functions (8)' },
         { id: 'mod-ww', label: 'WW. DW Practice Lab (29)' },
+        { id: 'mod-xx', label: 'XX. DW Lab Part 2 (75)' },
         { id: 'mod-l', label: 'L. Error Handling' },
         { id: 'mod-g', label: 'G. Scatter-Gather' },
         { id: 'mod-h', label: 'H. ForEach & Parallel' },
@@ -515,7 +516,7 @@
 
   function loadFlashcards() {
     var cardEl = document.getElementById('ls-fc-card');
-    if (cardEl) cardEl.innerHTML = '<div style="opacity:0.75;font-size:0.86rem;">Loading 389 Q&amp;A flashcards...</div>';
+    if (cardEl) cardEl.innerHTML = '<div style="opacity:0.75;font-size:0.86rem;">Loading 464 Q&amp;A flashcards...</div>';
     var loader = (typeof window.ensureSearchIndexLoaded === 'function')
       ? window.ensureSearchIndexLoaded()
       : fetch('assets/data/search-index.json').then(function (r) { return r.json(); });
@@ -735,7 +736,7 @@
             '<span style="font-size:1.35rem;" aria-hidden="true">🎓</span>' +
             '<div>' +
               '<h2 class="ls-brand-title">Interactive MuleSoft Learning Studio</h2>' +
-              '<div class="ls-brand-sub">Role Roadmaps · 389 Active-Recall Flashcards · 6 Visual Flow Labs · 15 Spot-the-Bug Traps</div>' +
+              '<div class="ls-brand-sub">Role Roadmaps · 464 Active-Recall Flashcards · 6 Visual Flow Labs · 15 Spot-the-Bug Traps</div>' +
             '</div>' +
           '</div>' +
           '<div class="ls-daily-pill">' +
@@ -775,7 +776,7 @@
         '<div class="ls-panel" id="ls-panel-flashcards">' +
           '<div class="ls-fc-controls">' +
             '<div class="ls-fc-filters" id="ls-fc-filters">' +
-              '<button type="button" class="ls-pill-btn active" data-fc="all">All 389</button>' +
+              '<button type="button" class="ls-pill-btn active" data-fc="all">All 464</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="weak">⭐ Weak Spots &amp; Saved</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="unmastered">Unmastered</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="dataweave">💻 DataWeave Only</button>' +

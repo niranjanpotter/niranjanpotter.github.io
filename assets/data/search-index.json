@@ -3499,5 +3499,680 @@
     "category": "DataWeave 2.0 Masterclass",
     "role": "Developer",
     "snippet": "DW 2.0 (sum) — Guard sum() with 'default []' so an empty/missing array returns 0 cleanly in production."
+  },
+  {
+    "id": "mod-xx-q1",
+    "tag": "Q1",
+    "title": "DW Challenge: Convert an array of 'k:v' strings into an array of objects",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, splitBy) — Parentheses around (p[0]) evaluate a dynamic key; use p[1] default '' if a colon might be missing."
+  },
+  {
+    "id": "mod-xx-q2",
+    "tag": "Q2",
+    "title": "DW Challenge: Self-lookup manager name inside the same employee array",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (map, filter) — Pre-indexing with groupBy avoids O(N^2) nested filter scans on large employee lists."
+  },
+  {
+    "id": "mod-xx-q3",
+    "tag": "Q3",
+    "title": "DW Challenge: Group SKU codes by the 4-digit year embedded inside each string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (groupBy, substringAfter) — Combine substringAfter with fixed slicing [0 to 3] (or regex match) to extract embedded identifiers cleanly."
+  },
+  {
+    "id": "mod-xx-q4",
+    "tag": "Q4",
+    "title": "DW Challenge: Build 4-character incremental prefix chunks from a string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (sizeOf, map, range) — Works cleanly for any string length divisible by chunk size; wrap with floor() when trailing chars vary."
+  },
+  {
+    "id": "mod-xx-q5",
+    "tag": "Q5",
+    "title": "DW Challenge: Filter objects by city and join matching names into a CSV string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (filter, joinBy) — Multi-value selector .name after filter extracts just the name strings in one line before joinBy."
+  },
+  {
+    "id": "mod-xx-q6",
+    "tag": "Q6",
+    "title": "DW Challenge: Round down a numeric string to the nearest whole integer",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (floor, as Number) — DataWeave also ships ceil() (round up) and round() (nearest integer)."
+  },
+  {
+    "id": "mod-xx-q7",
+    "tag": "Q7",
+    "title": "DW Challenge: Convert a character to ASCII code and code back to character",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (charCode, fromCharCode) — fromCharCode expects a Number, so always cast string inputs with 'as Number'."
+  },
+  {
+    "id": "mod-xx-q8",
+    "tag": "Q8",
+    "title": "DW Challenge: Split an object into separate Keys and Values arrays",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (keysOf, valuesOf) — keysOf returns Key[] (cast with as String if comparing strictly with Strings); valuesOf returns Any[]."
+  },
+  {
+    "id": "mod-xx-q9",
+    "tag": "Q9",
+    "title": "DW Challenge: Filter filenames by allowed extensions (.csv or .xlsx)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (filter, endsWith) — Normalize with lower($) first so uppercase '.CSV' filenames are never missed."
+  },
+  {
+    "id": "mod-xx-q10",
+    "tag": "Q10",
+    "title": "DW Challenge: Find common values present in two arrays (intersection)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (filter, contains) — Add distinctBy $ at the end if the first array may contain duplicates."
+  },
+  {
+    "id": "mod-xx-q11",
+    "tag": "Q11",
+    "title": "DW Challenge: Remove multiple sensitive fields from a JSON object",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (key removal (-)) — Chain minus (-) operators to strip keys cleanly without touching any other fields (immutable output)."
+  },
+  {
+    "id": "mod-xx-q12",
+    "tag": "Q12",
+    "title": "DW Challenge: Assign incremental keys (user1, user2, ...) across an array",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, mapObject) — DataWeave map index idx is 0-based, so use (idx + 1) for human-friendly 1-based numbering."
+  },
+  {
+    "id": "mod-xx-q13",
+    "tag": "Q13",
+    "title": "DW Challenge: Strip empty strings, empty arrays, and empty objects from an object",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (filterObject, isEmpty) — isEmpty() returns true for null, '', [], and {} — note that numeric 0 is NOT empty (safe for amounts)."
+  },
+  {
+    "id": "mod-xx-q14",
+    "tag": "Q14",
+    "title": "DW Challenge: Convert current UTC DateTime to IST (+05:30) timezone",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (now(), >>) — Always use IANA zone IDs like 'Asia/Kolkata' or 'America/New_York' with >> so DST shifts work automatically."
+  },
+  {
+    "id": "mod-xx-q15",
+    "tag": "Q15",
+    "title": "DW Challenge: Extract all digits from an alphanumeric string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, filter, isNumeric) — Join with joinBy '' if you need '4213' as one string instead of an array of digits."
+  },
+  {
+    "id": "mod-xx-q16",
+    "tag": "Q16",
+    "title": "DW Challenge: Merge two arrays and remove duplicate values",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (++, distinctBy) — Concatenate with ++ and pass straight into distinctBy $ to preserve first-seen order."
+  },
+  {
+    "id": "mod-xx-q17",
+    "tag": "Q17",
+    "title": "DW Challenge: Compare strict equality (==) vs coerced equality (~=)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (==, ~=) — Use == when types must match strictly; use ~= only when comparing XML/text values against numbers or booleans."
+  },
+  {
+    "id": "mod-xx-q18",
+    "tag": "Q18",
+    "title": "DW Challenge: Find the object with the highest numeric score (maxBy)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (maxBy) — Always cast string metrics with 'as Number' inside maxBy — otherwise '9' beats '100' lexicographically!"
+  },
+  {
+    "id": "mod-xx-q19",
+    "tag": "Q19",
+    "title": "DW Challenge: Understand 'not' vs '!' boolean negation in DataWeave",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (not, !) — In DW 2.0 both 'not' and '!' negate booleans; use parentheses around compound expressions for clarity."
+  },
+  {
+    "id": "mod-xx-q20",
+    "tag": "Q20",
+    "title": "DW Challenge: Reformat an XML DateTime string into MM/dd/yyyy",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, as Date) — Splitting off the date portion before parsing avoids fractional-second format mismatches from JDBC/XML."
+  },
+  {
+    "id": "mod-xx-q21",
+    "tag": "Q21",
+    "title": "DW Challenge: Sort a mixed integer/decimal array in ascending order",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (orderBy) — orderBy is stable and preserves relative order of equal keys."
+  },
+  {
+    "id": "mod-xx-q22",
+    "tag": "Q22",
+    "title": "DW Challenge: Extract a clean Number from a quote-escaped string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (replace, as Number) — Regex /\\D/ removes any non-digit characters (quotes, spaces, commas) before casting."
+  },
+  {
+    "id": "mod-xx-q23",
+    "tag": "Q23",
+    "title": "DW Challenge: Mask creditCard or secret fields using dw::util::Values",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (dw::util::Values::mask) — mask field() works recursively across nested JSON/XML trees — ideal for Splunk log scrubbing!"
+  },
+  {
+    "id": "mod-xx-q24",
+    "tag": "Q24",
+    "title": "DW Challenge: Extract the trailing ID path parameter from a REST URL",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, [-1]) — Strip query strings first with (url splitBy '?')[0] if URLs can carry ?foo=bar."
+  },
+  {
+    "id": "mod-xx-q25",
+    "tag": "Q25",
+    "title": "DW Challenge: Chunk a flat object into sub-objects of 2 key-value pairs",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (dw::core::Objects::divideBy) — divideBy is awesome for turning flat legacy key-value bags into structured JSON records."
+  },
+  {
+    "id": "mod-xx-q26",
+    "tag": "Q26",
+    "title": "DW Challenge: Normalize spaces, dashes, and camelCase to snake_case",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (underscore) — dw::core::Strings also provides camelize(), dasherize(), and capitalize() for naming conversions."
+  },
+  {
+    "id": "mod-xx-q27",
+    "tag": "Q27",
+    "title": "DW Challenge: Build a dynamic key-value dictionary from source/destination pairs",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (reduce, ++) — Dynamic field-mapping dictionaries let Mule apps load rules from S3 or DB without redeploying."
+  },
+  {
+    "id": "mod-xx-q28",
+    "tag": "Q28",
+    "title": "DW Challenge: Count employees per unique department",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (groupBy, pluck, sizeOf) — Using groupBy + pluck runs in O(N) single pass — much faster than distinctBy + nested countBy."
+  },
+  {
+    "id": "mod-xx-q29",
+    "tag": "Q29",
+    "title": "DW Challenge: Run-length / frequency encode array items (['a','b','a'] -> ['a2','b1'])",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (groupBy, pluck, sizeOf) — Simple 1-liner for interview whiteboards showing mastery of groupBy + pluck."
+  },
+  {
+    "id": "mod-xx-q30",
+    "tag": "Q30",
+    "title": "DW Challenge: Conditionally include an object field without an 'else' branch",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (conditional key () if) — Conditional key-value syntax (key: val) if (cond) omits the key completely when false — cleaner than skipNullOn!"
+  },
+  {
+    "id": "mod-xx-q31",
+    "tag": "Q31",
+    "title": "DW Challenge: Recursively trim all string leaf values in nested JSON",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (fun, match, trim) — Pattern matching with 'match' handles String, Object, Array, and primitives cleanly in 5 lines."
+  },
+  {
+    "id": "mod-xx-q32",
+    "tag": "Q32",
+    "title": "DW Challenge: Split a comma-separated string into indexed student objects",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, map) — Use trim(n) if the comma list might contain spaces after commas."
+  },
+  {
+    "id": "mod-xx-q33",
+    "tag": "Q33",
+    "title": "DW Challenge: Remove empty strings from any depth using dw::util::Tree::filterTree",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (filterTree) — filterTree removes matching nodes at ANY nesting depth without writing manual recursion!"
+  },
+  {
+    "id": "mod-xx-q34",
+    "tag": "Q34",
+    "title": "DW Challenge: Uppercase all leaf string values using mapLeafValues",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (mapLeafValues) — mapLeafValues skips containers (Array/Object) automatically and transforms only leaf values."
+  },
+  {
+    "id": "mod-xx-q35",
+    "tag": "Q35",
+    "title": "DW Challenge: Find the last calendar day of the month for any date (handles leap years)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (as Date, |P1M|, |P1D|) — Adding |P1M| and subtracting |P1D| handles 28, 29 (leap year), 30, and 31-day months flawlessly."
+  },
+  {
+    "id": "mod-xx-q36",
+    "tag": "Q36",
+    "title": "DW Challenge: Sum an array of numbers using tail recursion (no sum())",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun) — Note: tail recursion with an accumulator prevents stack overflow on larger arrays; always guard empty arrays."
+  },
+  {
+    "id": "mod-xx-q37",
+    "tag": "Q37",
+    "title": "DW Challenge: Flatten a deeply nested JSON object into a single-level object",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun, mapObject) — Watch for key collisions — prefix parent keys (parent_child) if sibling branches share names."
+  },
+  {
+    "id": "mod-xx-q38",
+    "tag": "Q38",
+    "title": "DW Challenge: Remove a specific key ('count') from objects inside every array key",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (mapObject, map, -) — Combining mapObject + map lets you clean uniform array buckets in one expression."
+  },
+  {
+    "id": "mod-xx-q39",
+    "tag": "Q39",
+    "title": "DW Challenge: Replace trailing UTC 'Z' with '-04:00' offset across DateTime fields",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (mapObject, substringBeforeLast) — Note: string swap keeps clock digits; to actually shift timezone hours use (v as DateTime) >> '-04:00'."
+  },
+  {
+    "id": "mod-xx-q40",
+    "tag": "Q40",
+    "title": "DW Challenge: Calculate per-order and grand total cost from XML <Orders>",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (.*Order, sum) — In XML, .*Order always returns an Array even when only 1 <Order> element is present."
+  },
+  {
+    "id": "mod-xx-q41",
+    "tag": "Q41",
+    "title": "DW Challenge: Globally deduplicate nested bookId values across grouped records",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (flatMap, distinctBy, groupBy) — Flatten -> distinctBy globally -> re-group! That 3-step pattern solves almost every cross-group dedup question."
+  },
+  {
+    "id": "mod-xx-q42",
+    "tag": "Q42",
+    "title": "DW Challenge: Extract all unique keys recursively from nested objects and arrays",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun, keysOf, flatten) — Great schema-discovery helper when validating unknown third-party JSON payloads."
+  },
+  {
+    "id": "mod-xx-q43",
+    "tag": "Q43",
+    "title": "DW Challenge: Flatten an array of objects into one key-value sentence string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (flatMap, pluck, joinBy) — flatMap + pluck collapses nested key-value pairs cleanly into a 1D string array before joinBy."
+  },
+  {
+    "id": "mod-xx-q44",
+    "tag": "Q44",
+    "title": "DW Challenge: Trim trailing spaces recursively while skipping a protected key ('Code')",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun, match) — Regex /\\s+$/ strips only trailing whitespace while keeping leading spaces and protected keys intact."
+  },
+  {
+    "id": "mod-xx-q45",
+    "tag": "Q45",
+    "title": "DW Challenge: Flatten a nested parent-child hierarchy into a flat asset list",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun) — Passing parent ID down the recursion stack produces clean adjacency lists for relational DB inserts."
+  },
+  {
+    "id": "mod-xx-q46",
+    "tag": "Q46",
+    "title": "DW Challenge: Find the first duplicate number in an array",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun, contains) — Tracking 'seen' as an accumulator returns the FIRST element whose second occurrence appears earliest."
+  },
+  {
+    "id": "mod-xx-q47",
+    "tag": "Q47",
+    "title": "DW Challenge: Sum digits of a number repeatedly until a single digit remains (digital root)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun, sum) — 7+8+9 = 24 -> 2+4 = 6. Fun recursive check for technical screening rounds."
+  },
+  {
+    "id": "mod-xx-q48",
+    "tag": "Q48",
+    "title": "DW Challenge: Find only duplicate numbers along with their occurrence counts",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (groupBy, filterObject, pluck) — Filter out sizeOf(arr) == 1 to isolate duplicates in one clean O(N) pass."
+  },
+  {
+    "id": "mod-xx-q49",
+    "tag": "Q49",
+    "title": "DW Challenge: Generate pagination {startIndex, endRecord} ranges recursively",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun) — min([end, total]) guarantees the final page never overshoots total record count."
+  },
+  {
+    "id": "mod-xx-q50",
+    "tag": "Q50",
+    "title": "DW Challenge: Aggregate totalSales and averageSales grouped by region and product",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (groupBy, pluck, sum, avg) — avg() from dw::Core saves you from dividing by sizeOf() manually and avoids div-by-zero edge cases."
+  },
+  {
+    "id": "mod-xx-q51",
+    "tag": "Q51",
+    "title": "DW Challenge: Combine duplicate dynamic keys with space-joined values",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (groupBy, pluck, joinBy) — groupBy + pluck is the cleanest pattern whenever duplicate key rows must be merged."
+  },
+  {
+    "id": "mod-xx-q52",
+    "tag": "Q52",
+    "title": "DW Challenge: Assign department to each employee by checking dept.ids contains emp.id",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, filter, contains) — Always include default 'Unassigned' in case an employee ID isn't mapped yet."
+  },
+  {
+    "id": "mod-xx-q53",
+    "tag": "Q53",
+    "title": "DW Challenge: Add 1 to every numeric string element in an array",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (map, as Number) — Without parentheses around ($ as Number), operator precedence can cause type errors."
+  },
+  {
+    "id": "mod-xx-q54",
+    "tag": "Q54",
+    "title": "DW Challenge: Add 1-based sequence numbers at both outer and nested array levels",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (nested map) — Quote reserved keyword 'type' when accessing j.'type' inside DataWeave expressions."
+  },
+  {
+    "id": "mod-xx-q55",
+    "tag": "Q55",
+    "title": "DW Challenge: Mask multiple PII fields (email, phone, creditCard) in one pass",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (dw::util::Values::mask) — Chain mask operations inside a reusable .dwl module imported by your global logging library."
+  },
+  {
+    "id": "mod-xx-q56",
+    "tag": "Q56",
+    "title": "DW Challenge: Compute total spend grouped by (category, paymentMethod)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (groupBy, pluck, sumBy) — Building a composite key (cat ++ '|' ++ pay) handles multi-column GROUP BY in a single O(N) pass."
+  },
+  {
+    "id": "mod-xx-q57",
+    "tag": "Q57",
+    "title": "DW Challenge: Calculate total cost per product across multiple order lines",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (groupBy, pluck, sum) — Multiply qty * price per line before summing to handle dynamic unit pricing cleanly."
+  },
+  {
+    "id": "mod-xx-q58",
+    "tag": "Q58",
+    "title": "DW Challenge: Find the highest-paid employee inside each department",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (groupBy, pluck, maxBy) — maxBy returns the full winning object cleanly without sorting the entire group."
+  },
+  {
+    "id": "mod-xx-q59",
+    "tag": "Q59",
+    "title": "DW Challenge: Pick the highest-grade subject and matching feedback per student",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (pluck, maxBy) — Converting grades to [{k, v}] with pluck makes finding the winning key effortless."
+  },
+  {
+    "id": "mod-xx-q60",
+    "tag": "Q60",
+    "title": "DW Challenge: Count trimmed, case-insensitive string occurrences",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (trim, lower, groupBy) — Always normalize with lower(trim($)) BEFORE groupBy so ' b' and 'B' merge accurately."
+  },
+  {
+    "id": "mod-xx-q61",
+    "tag": "Q61",
+    "title": "DW Challenge: Check whether a number or string is a palindrome",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (as String, [-1 to 0]) — Compare strings after lower() if checking case-insensitive word palindromes like 'Level'."
+  },
+  {
+    "id": "mod-xx-q62",
+    "tag": "Q62",
+    "title": "DW Challenge: Check whether a number is an Armstrong number (e.g., 1634)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (splitBy, pow, sum) — DataWeave has a built-in 'pow' operator: 1^4 + 6^4 + 3^4 + 4^4 = 1634."
+  },
+  {
+    "id": "mod-xx-q63",
+    "tag": "Q63",
+    "title": "DW Challenge: Count vowels (a, e, i, o, u) in a string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (lower, splitBy, filter) — Normalize to lower() once so uppercase 'A/E/I/O/U' are counted properly."
+  },
+  {
+    "id": "mod-xx-q64",
+    "tag": "Q64",
+    "title": "DW Challenge: Check whether a number is a perfect square",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (sqrt, floor) — Guard negative numbers (payload >= 0) in production so sqrt() never throws an error."
+  },
+  {
+    "id": "mod-xx-q65",
+    "tag": "Q65",
+    "title": "DW Challenge: Compute the factorial of a number recursively (6! = 720)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (recursive fun) — Always include the base case (n <= 1) so 0! and 1! both return 1 safely."
+  },
+  {
+    "id": "mod-xx-q66",
+    "tag": "Q66",
+    "title": "DW Challenge: Generate the Fibonacci series for N terms",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (recursive fun, map) — Keep N small for naive recursion; for large N pass an accumulator array [0, 1] for O(N) performance."
+  },
+  {
+    "id": "mod-xx-q67",
+    "tag": "Q67",
+    "title": "DW Challenge: Find all prime numbers up to a given limit",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (filter, range, mod) — Checking divisors only up to floor(sqrt(n)) speeds this up significantly for large limits."
+  },
+  {
+    "id": "mod-xx-q68",
+    "tag": "Q68",
+    "title": "DW Challenge: Reverse each array element while preserving Number vs String type",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Senior",
+    "snippet": "DW 2.0 (map, is Number, [-1 to 0]) — Watch out for trailing zeros on numbers (120 reversed as Number becomes 21)."
+  },
+  {
+    "id": "mod-xx-q69",
+    "tag": "Q69",
+    "title": "DW Challenge: Find the second-largest unique number in an array",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (distinctBy, orderBy) — Always apply distinctBy $ BEFORE picking index [1] so duplicate max values like [10, 10] don't fool you!"
+  },
+  {
+    "id": "mod-xx-q70",
+    "tag": "Q70",
+    "title": "DW Challenge: Find ALL longest string(s) in an array (handling ties)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (maxBy, sizeOf, filter) — maxBy alone only returns the FIRST winner; filtering by maxLen returns every tie cleanly."
+  },
+  {
+    "id": "mod-xx-q71",
+    "tag": "Q71",
+    "title": "DW Challenge: Check if a number is a BuzzNumber (divisible by 7 or ends with 7)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (mod, endsWith) — Simple boolean combination testing both arithmetic (mod) and string (endsWith) skills."
+  },
+  {
+    "id": "mod-xx-q72",
+    "tag": "Q72",
+    "title": "DW Challenge: Check whether two strings are anagrams",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (lower, splitBy, orderBy) — Sorting normalized characters turns anagram detection into a single clean equality check."
+  },
+  {
+    "id": "mod-xx-q73",
+    "tag": "Q73",
+    "title": "DW Challenge: Count occurrences of a specific character in a string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (splitBy, filter, sizeOf) — Wrap both sides in lower() if the match should be case-insensitive."
+  },
+  {
+    "id": "mod-xx-q74",
+    "tag": "Q74",
+    "title": "DW Challenge: Remove all occurrences of a character from a string",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (replace ... with) — DataWeave replace accepts both literal strings and regex patterns seamlessly."
+  },
+  {
+    "id": "mod-xx-q75",
+    "tag": "Q75",
+    "title": "DW Challenge: Generate an incremental number triangle pattern (1..N)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "Developer",
+    "snippet": "DW 2.0 (range, map, joinBy) — Classic loop-free functional solution proving nested range + joinBy mastery in DataWeave 2.0."
   }
 ]
