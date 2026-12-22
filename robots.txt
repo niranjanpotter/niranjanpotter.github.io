@@ -1,34 +1,44 @@
 User-agent: *
 Allow: /
+Disallow: /assets/data/modules.html
 Disallow: /backup-index-1.5MB.html
 Disallow: /backup-index-phase1.html
 
 # Allow AI search & citation crawlers (ChatGPT, Claude, Perplexity, Google AI Overviews)
 User-agent: GPTBot
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /assets/data/modules.html
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /assets/data/modules.html
 
 Sitemap: https://niranjanpotter.github.io/sitemap.xml

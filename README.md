@@ -1,6 +1,6 @@
-# MuleSoft Enterprise Architecture & Interview Hub (2026 Edition)
+# MuleSoft Interview Hub (464 Q&As · 104 DataWeave Labs)
 
-A high-performance, mobile-optimized static knowledge hub containing **320 real-world scenario-based MuleSoft interview questions**, architectural diagrams, DataWeave 2.0 playground, and technical deep-dives.
+A high-performance, mobile-optimized static knowledge hub containing **464 real-world scenario-based MuleSoft interview questions**, **104 solved DataWeave 2.0 coding exercises**, Interactive Learning Studio, architectural diagrams, and live DataWeave 2.0 playground.
 
 **Live Website**: [https://niranjanpotter.github.io/](https://niranjanpotter.github.io/)  
 **Author**: Niranjan Potter
@@ -11,7 +11,7 @@ A high-performance, mobile-optimized static knowledge hub containing **320 real-
 
 ```text
 niranjanpotter.github.io/
-├── index.html                 # Main knowledge hub with 46 modules & 320 Q&A cards
+├── index.html                 # Main knowledge hub with 51 modules & 464 Q&A cards
 ├── sitemap.xml                # Canonical XML sitemap for search engine indexing
 ├── robots.txt                 # Search engine crawler policies and sitemap pointer
 ├── 404.html                   # Custom brand-consistent 404 error page
