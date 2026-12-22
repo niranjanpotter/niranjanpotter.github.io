@@ -18,8 +18,8 @@
       mods: [
         { id: 'mod-a', label: 'A. 2-Min Pitch & API-Led' },
         { id: 'mod-o', label: 'O. API-Led & RAML' },
-        { id: 'mod-r', label: 'R. DataWeave 2.0 Core' },
-        { id: 'mod-v', label: 'V. Advanced DataWeave' },
+        { id: 'mod-r', label: 'R. DataWeave 2.0 Core (4)' },
+        { id: 'mod-qq', label: 'QQ. Adv DW Functions (8)' },
         { id: 'mod-l', label: 'L. Error Handling' },
         { id: 'mod-g', label: 'G. Scatter-Gather' },
         { id: 'mod-h', label: 'H. ForEach & Parallel' },
@@ -494,6 +494,12 @@
     if (fcFilter === 'unmastered') {
       return list.filter(function (q) { return !state.mastered[q.id]; });
     }
+    if (fcFilter === 'dataweave') {
+      var dwRx = /\b(dataweave|dw\s*2\.0|dwl|mapobject|pluck|reduce|groupby|flatten|flatmap|lookup\(|skipnullon|flatfile|p\(\s*['"])/i;
+      return list.filter(function (q) {
+        return dwRx.test((q.title || '') + ' ' + (q.snippet || ''));
+      });
+    }
     if (fcFilter === 'developer') {
       return list.filter(function (q) { return (q.role || '').toLowerCase().indexOf('developer') !== -1; });
     }
@@ -771,6 +777,7 @@
               '<button type="button" class="ls-pill-btn active" data-fc="all">All 360</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="weak">⭐ Weak Spots &amp; Saved</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="unmastered">Unmastered</button>' +
+              '<button type="button" class="ls-pill-btn" data-fc="dataweave">💻 DataWeave Only</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="developer">Developer</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="senior">Senior / Lead</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="architect">Architect</button>' +

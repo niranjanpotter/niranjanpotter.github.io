@@ -1,74 +1,72 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
-  <title>Advanced DataWeave Transformations &amp; Scripts | MuleSoft Q&amp;A</title>
-  <meta name="description" content="Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html">
-  <meta property="og:title" content="Advanced DataWeave Transformations &amp; Scripts — MuleSoft Interview Q&amp;A (2026)">
-  <meta property="og:description" content="Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.">
-  <meta property="og:url" content="https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c">
-  <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/css/diagrams.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Advanced DataWeave Transformations & Scripts", "item": "https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced DataWeave Transformations & Scripts — MuleSoft Interview Questions & Scenarios (2026)", "description": "Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c"}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#090D16" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<title>CloudHub 2.0, mTLS, Rate Limiting &amp; Transactions | MuleSoft 360 Q&amp;A Hub</title>
+<meta content="Architecture and runtime deep dives on CloudHub 1.0 vs 2.0, mTLS debugging, Rate Limiting vs Spike Control vs Throttling, XA vs Local Transactions, and guaranteed delivery." name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+<link href="https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html" rel="canonical"/>
+<meta content="CloudHub 2.0, mTLS, Rate Limiting &amp; Transactions" property="og:title"/>
+<meta content="Architecture and runtime deep dives on CloudHub 1.0 vs 2.0, mTLS debugging, Rate Limiting vs Spike Control vs Throttling, XA vs Local Transactions, and guaranteed delivery." property="og:description"/>
+<meta content="https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c" name="twitter:image"/>
+<link href="../assets/css/article.css" rel="stylesheet"/>
+<link href="../assets/css/diagrams.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Advanced DataWeave Transformations & Scripts", "item": "https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced DataWeave Transformations & Scripts — MuleSoft Interview Questions & Scenarios (2026)", "description": "Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/advanced-dataweave-transformations-scripts.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261203c"}</script>
 </head>
 <body class="dark-theme">
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="../index.html" class="brand">
-        <span class="brand-logo">⚡</span>
-        <span class="brand-text">MuleSoft Hub</span>
-        <span class="badge-edition">2026 EDITION</span>
-      </a>
-      <div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="../index.html" class="btn btn-outline">← All 48 Modules</a>
-        <a href="https://mulesoft.niranjanpotter.dpdns.org/" class="btn btn-outline" target="_blank" rel="noopener">📝 67 Setup Guides ↗</a>
-      </div>
-    </div>
-  </header>
-
-  <div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
-    <nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
-      <a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
+<header class="navbar">
+<div class="nav-container">
+<a class="brand" href="../index.html">
+<span class="brand-logo">⚡</span>
+<span class="brand-text">MuleSoft Hub</span>
+<span class="badge-edition">2026 EDITION</span>
+</a>
+<div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
+<a class="btn btn-outline" href="../index.html">← All 48 Modules</a>
+<a class="btn btn-outline" href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">📝 67 Setup Guides ↗</a>
+</div>
+</div>
+</header>
+<div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
+<nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
+<a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
       <span>DataWeave 2.0 Masterclass</span> &gt;
       <span style="color: var(--text-main);">Advanced DataWeave Transformations &amp; Scripts</span>
-    </nav>
-
-    <header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
-      <span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">DataWeave 2.0 Masterclass · Senior</span>
-      <h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">Advanced DataWeave Transformations &amp; Scripts — Interview Questions &amp; Scenarios (2026)</h1>
-      <p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.</p>
-    </header>
-
-    <main>
-      <section aria-labelledby="mod-v-title" class="blog-article" data-category="DataWeave 2.0 Masterclass" data-role="Senior" id="mod-v">
+</nav>
+<header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+<span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">DataWeave 2.0 Masterclass · Senior</span>
+<h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">CloudHub 2.0, mTLS, Rate Limiting &amp; Transactions</h1>
+<p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.</p>
+</header>
+<main>
+<section aria-labelledby="mod-v-title" class="blog-article" data-category="Deployment &amp; CloudHub 2.0" data-role="Senior" id="mod-v">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-senior">Module V</span>
 <span class="badge badge-senior">[SENIOR]</span>
-<span class="badge badge-primary">DataWeave 2.0 Masterclass</span>
+<span class="badge badge-primary">Deployment &amp; CloudHub 2.0</span>
 <span>⏱️ 4 min read</span>
 <span>📄 Guide Pages 67–70</span>
 <span>🎯 5 Interview Topics</span>
 </div>
-<h2 class="article-title">⚙️ Advanced DataWeave Transformations &amp; Scripts</h2>
-<p class="article-excerpt">Complex XML with namespaces, dynamic DWL loaded from S3, base64 encoding/decoding, and heavy JSON aggregation.</p>
+<h2 class="article-title">🔐 CloudHub 2.0, mTLS, Rate Limiting &amp; Transactions</h2>
+<p class="article-excerpt">Architecture and runtime deep dives on CloudHub 1.0 vs 2.0, mTLS debugging, Rate Limiting vs Spike Control vs Throttling, XA vs Local Transactions, and guaranteed delivery.</p>
 </div>
 <div class="faq-card" data-role="senior" id="mod-v-q1">
 <div class="faq-header">
@@ -290,26 +288,23 @@
 </div>
 </div>
 </section>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-real-interview-q-a-collection-global-companies.html">← Real Interview Q&amp;A Collection (Global Comp</a><a class="btn btn-outline" href="cloudhub-1-0-vs-2-0-technical-lead-topics.html">CloudHub 1.0 vs 2.0 &amp; Technical Lead Topic →</a></div>
-    </main>
-
-    <section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
-      <h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
-        <li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" target="_blank" rel="noopener">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration" target="_blank" rel="noopener">📘 Connect MuleSoft with Splunk (All 8 Ways) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket" target="_blank" rel="noopener">📘 Push MuleSoft Code to Bitbucket (2026 API Tokens) ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" target="_blank" rel="noopener">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/mulesoft-vs-workato-vs-salesforce-vs-sap-2026" target="_blank" rel="noopener">🛠️ 2026 Platform Radar (MuleSoft vs Workato vs SAP) ↗</a></li>
-      </ul>
-    </section>
-
-    <section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
-      <h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
-      <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
-        <li><a href="dataweave-2-0-reference-core-operators.html">DataWeave 2.0 Reference &amp; Core Operators</a></li><li><a href="advanced-dataweave-2-0-functions-real-world-transformations.html">Advanced DataWeave 2.0 Functions &amp; Real-World Transformations</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
-      </ul>
-    </section>
-
-    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
-      <p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener">MuleSoft Engineering Blog</a></p>
-    </footer>
-  </div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-real-interview-q-a-collection-global-companies.html">← Real Interview Q&amp;A Collection (Global Comp</a><a class="btn btn-outline" href="cloudhub-1-0-vs-2-0-technical-lead-topics.html">CloudHub 1.0 vs 2.0 &amp; Technical Lead Topic →</a></div>
+</main>
+<section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
+<h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
+<ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+<li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" rel="noopener" target="_blank">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration" rel="noopener" target="_blank">📘 Connect MuleSoft with Splunk (All 8 Ways) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket" rel="noopener" target="_blank">📘 Push MuleSoft Code to Bitbucket (2026 API Tokens) ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" rel="noopener" target="_blank">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/mulesoft-vs-workato-vs-salesforce-vs-sap-2026" rel="noopener" target="_blank">🛠️ 2026 Platform Radar (MuleSoft vs Workato vs SAP) ↗</a></li>
+</ul>
+</section>
+<section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
+<h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
+<ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+<li><a href="dataweave-2-0-reference-core-operators.html">DataWeave 2.0 Reference &amp; Core Operators</a></li><li><a href="advanced-dataweave-2-0-functions-real-world-transformations.html">Advanced DataWeave 2.0 Functions &amp; Real-World Transformations</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
+</ul>
+</section>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+<p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">MuleSoft Engineering Blog</a></p>
+</footer>
+</div>
 </body>
 </html>
