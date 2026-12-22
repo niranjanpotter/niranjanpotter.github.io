@@ -1,7 +1,7 @@
 /* Interactive Learning Studio for niranjanpotter.github.io
  * Features:
  * 1. Role-Based Study Roadmaps (Developer, Senior/Lead, Architect, 48-Hr Crash Course)
- * 2. Active-Recall Flashcards + Weak-Spots / Bookmark Deck (all 345 Q&As)
+ * 2. Active-Recall Flashcards + Weak-Spots / Bookmark Deck (all 464 Q&As)
  * 3. 6 Interactive Visual Concept Labs (Play / Step-by-Step runtime tracers)
  * 4. 15 "Spot the Bug" Real MuleSoft Production Challenges
  * 5. Daily 5-Question Sprint + Local Study Streak
