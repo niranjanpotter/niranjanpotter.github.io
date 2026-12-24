@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>MuleSoft 485 Interview Q&amp;As &amp; Topic Study Guides</title>
+    <title>MuleSoft 500 Interview Q&amp;As &amp; Topic Study Guides</title>
     <link>https://niranjanpotter.github.io/</link>
     <atom:link href="https://niranjanpotter.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>485 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 47 deep-dive topic modules.</description>
+    <description>500 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 52 deep-dive topic modules.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 10:00:00 +0000</lastBuildDate>
     <item>
-      <title>MuleSoft 485 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
+      <title>MuleSoft 500 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
       <link>https://niranjanpotter.github.io/</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Interactive MuleSoft interview preparation hub with 485 real-world scenarios across 52 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
+      <description>Interactive MuleSoft interview preparation hub with 500 real-world scenarios across 53 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
     </item>
     <item>
       <title>Advanced DataWeave 2.0 Functions &amp; Real-World Transformations — MuleSoft Interview Q&amp;A (2026)</title>
@@ -78,14 +78,14 @@
       <description>High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions</description>
     </item>
     <item>
-      <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 485 Q&amp;A Hub</title>
+      <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 500 Q&amp;A Hub</title>
       <link>https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
       <description>29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...</description>
     </item>
     <item>
-      <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 485 Q&amp;A Hub</title>
+      <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 500 Q&amp;A Hub</title>
       <link>https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
@@ -120,7 +120,7 @@
       <description>MuleSoft AI capabilities, Model Context Protocol (MCP) tool hosting, Terraform for API Manager policies, and Snowflake Batch loaders.</description>
     </item>
     <item>
-      <title>2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 485 Q&amp;A Hub</title>
+      <title>2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 500 Q&amp;A Hub</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
@@ -307,6 +307,13 @@
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-quick-reference-interview-cheat-sheet.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
       <description>High-yield rapid review: 30 critical one-liner definitions and standard interview answers.</description>
+    </item>
+    <item>
+      <title>RAML 1.0 vs OpenAPI (OAS 3.1/3.2) &amp; Top 15 Senior Scenarios</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-raml-vs-openapi-oas-3-2-top-15-senior-scenarios.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-raml-vs-openapi-oas-3-2-top-15-senior-scenarios.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>RAML 1.0 vs OpenAPI (OAS 3.1/3.2) &amp; Top 15 Senior Scenarios</description>
     </item>
     <item>
       <title>Real Company Interview Questions: Deloitte, Persistent, Genpact &amp; Hexaware (2026) — MuleSoft Interview Q&amp;A (2026)</title>

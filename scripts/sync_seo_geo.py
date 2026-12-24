@@ -88,7 +88,7 @@ def update_index_html() -> None:
         txt = txt.replace(
             '<link rel="sitemap" type="application/xml" title="Sitemap" href="https://niranjanpotter.github.io/sitemap.xml"/>',
             '<link rel="sitemap" type="application/xml" title="Sitemap" href="https://niranjanpotter.github.io/sitemap.xml"/>\n'
-            '<link rel="alternate" type="application/rss+xml" title="MuleSoft 485 Interview Q&amp;As RSS" href="https://niranjanpotter.github.io/feed.xml"/>',
+            '<link rel="alternate" type="application/rss+xml" title="MuleSoft 500 Interview Q&amp;As RSS" href="https://niranjanpotter.github.io/feed.xml"/>',
             1,
         )
 
@@ -104,7 +104,7 @@ def update_index_html() -> None:
             obj["author"] = {
                 "@type": "Person",
                 "name": "Niranjan Potter",
-                "description": f"MuleSoft & Enterprise Integration Architect curating 485 scenario interview Q&As, {blog_count} production setup guides, and free browser-only architect tools.",
+                "description": f"MuleSoft & Enterprise Integration Architect curating 500 scenario interview Q&As, {blog_count} production setup guides, and free browser-only architect tools.",
                 "url": "https://www.linkedin.com/in/niranjan-potter-551b49171",
                 "sameAs": SAME_AS_URLS,
             }
@@ -180,11 +180,11 @@ def detect_blog_guide_count() -> int:
 def write_llms_files(topics: list[dict]) -> None:
     blog_count = detect_blog_guide_count()
     llms_lines = [
-        "# MuleSoft 485 Interview Q&As & Mock Labs (niranjanpotter.github.io)",
-        f"> Interactive MuleSoft 4.x / Agentforce / CloudHub 2.0 interview preparation workbench curated by Niranjan Potter featuring {len(topics) + 1} structured modules (485 scenario-based Q&As), a live browser DataWeave 2.0 Playground, Error Handling Simulator, CloudHub vCore Cost Calculator, Timed Mock Interview mode, and {len(topics)} dedicated topic study pages. For consolidated full Markdown reference, fetch https://niranjanpotter.github.io/llms-full.txt.",
+        "# MuleSoft 500 Interview Q&As & Mock Labs (niranjanpotter.github.io)",
+        f"> Interactive MuleSoft 4.x / Agentforce / CloudHub 2.0 interview preparation workbench curated by Niranjan Potter featuring {len(topics) + 1} structured modules (500 scenario-based Q&As), a live browser DataWeave 2.0 Playground, Error Handling Simulator, CloudHub vCore Cost Calculator, Timed Mock Interview mode, and {len(topics)} dedicated topic study pages. For consolidated full Markdown reference, fetch https://niranjanpotter.github.io/llms-full.txt.",
         "",
         "## Core Interactive Interview Workbench",
-        f"- [MuleSoft 485 Interview Q&A Hub ({len(topics) + 1} Modules, Mock Interview, DW Playground)]({BASE_URL}/): Searchable 485-question technical bank covering DataWeave 2.0, Mule 4.9 / 4.13 Edge internals, Batch Processing, Scatter-Gather, Anypoint MQ, Agentforce & MCP.",
+        f"- [MuleSoft 500 Interview Q&A Hub ({len(topics) + 1} Modules, Mock Interview, DW Playground)]({BASE_URL}/): Searchable 500-question technical bank covering DataWeave 2.0, Mule 4.9 / 4.13 Edge internals, Batch Processing, Scatter-Gather, Anypoint MQ, Agentforce & MCP.",
         "",
         f"## {len(topics)} MuleSoft Interview Topic Deep Dives (/topics/*.html)",
     ]
@@ -209,16 +209,16 @@ def write_llms_files(topics: list[dict]) -> None:
     (GH_ROOT / "llms.txt").write_text("\n".join(llms_lines), encoding="utf-8")
 
     full_lines = [
-        f"# MuleSoft 485 Interview Q&As — Full AI Reference ({len(topics) + 1} Pages, Updated Dec 2026)",
+        f"# MuleSoft 500 Interview Q&As — Full AI Reference ({len(topics) + 1} Pages, Updated Dec 2026)",
         f"Canonical Root: {BASE_URL}/",
         "Author: Niranjan Potter (https://www.linkedin.com/in/niranjan-potter-551b49171)",
         f"Companion Production Blog ({blog_count} Guides): {BLOG_URL}/",
         "Companion Tools & Radar: https://niranjanpotter.dpdns.org/",
         "",
         "---",
-        f"## 1. Interactive MuleSoft 485 Interview Workbench",
+        f"## 1. Interactive MuleSoft 500 Interview Workbench",
         f"URL: {BASE_URL}/",
-        "Quick Summary: 485 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 52 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.",
+        "Quick Summary: 500 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 53 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.",
     ]
     for i, t in enumerate(topics, 2):
         full_lines.extend(
@@ -240,11 +240,11 @@ def write_feed_xml(topics: list[dict]) -> None:
     now_rfc = email.utils.format_datetime(datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc))
     items = [
         "    <item>\n"
-        "      <title>MuleSoft 485 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>\n"
+        "      <title>MuleSoft 500 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>\n"
         f"      <link>{BASE_URL}/</link>\n"
         f'      <guid isPermaLink="true">{BASE_URL}/</guid>\n'
         f"      <pubDate>{now_rfc}</pubDate>\n"
-        "      <description>Interactive MuleSoft interview preparation hub with 485 real-world scenarios across 52 modules, live DataWeave 2.0 playground, and timed mock tests.</description>\n"
+        "      <description>Interactive MuleSoft interview preparation hub with 500 real-world scenarios across 53 modules, live DataWeave 2.0 playground, and timed mock tests.</description>\n"
         "    </item>"
     ]
     for t in topics:
@@ -261,10 +261,10 @@ def write_feed_xml(topics: list[dict]) -> None:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         "  <channel>\n"
-        "    <title>MuleSoft 485 Interview Q&amp;As &amp; Topic Study Guides</title>\n"
+        "    <title>MuleSoft 500 Interview Q&amp;As &amp; Topic Study Guides</title>\n"
         f"    <link>{BASE_URL}/</link>\n"
         f'    <atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>\n'
-        "    <description>485 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 47 deep-dive topic modules.</description>\n"
+        "    <description>500 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 52 deep-dive topic modules.</description>\n"
         "    <language>en-us</language>\n"
         f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
         + "\n".join(items)

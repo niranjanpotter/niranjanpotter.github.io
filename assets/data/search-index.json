@@ -4363,5 +4363,140 @@
     "category": "Production Scenarios & Incidents",
     "role": "Developer",
     "snippet": "✓ ANSWER groupBy splits an Array (or Object) into a grouped Object where each key is the result of your grouping expression and each value is an Array of matching items — e.g., payload groupBy $.department. It powers sums/counts per group (paired wi"
+  },
+  {
+    "id": "mod-zz-q1",
+    "tag": "Q1",
+    "title": "RAML 1.0 vs OpenAPI (OAS 3.0 / 3.1 / 3.2) — Complete Comparison & When Should You Choose Which?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Developer / Architect",
+    "snippet": "✓ ANSWER RAML 1.0 (YAML-only, MuleSoft-originated) excels at human readability, DRY reusability (Traits, ResourceTypes, Overlays, DataTypes, SecuritySchemes), and classic MuleSoft API-led design. OpenAPI / OAS 3.0–3.2 (YAML/JSON, Linux Foundation in"
+  },
+  {
+    "id": "mod-zz-q2",
+    "tag": "Q2",
+    "title": "How do you migrate an existing RAML 1.0 API specification to OpenAPI 3.1/3.2 in MuleSoft without breaking consumers?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Architect",
+    "snippet": "✓ ANSWER Step 1: Keep the HTTP contract identical (paths, methods, status codes, headers, JSON fields) so consumers see zero breaking changes. Step 2: Convert RAML DataTypes -> OAS components/schemas, Traits -> components/parameters + responses, Res"
+  },
+  {
+    "id": "mod-zz-q3",
+    "tag": "Q3",
+    "title": "Design an end-to-end Idempotent Payment API in Mule 4 so network retries never double-charge a customer.",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Architect",
+    "snippet": "✓ ANSWER Require a client-supplied Idempotency-Key header (UUID) on every POST /payments request. In Mule 4, check an atomic idempotency store (DynamoDB conditional PutItem with attribute_not_exists(id) or Redis SET NX EX — NOT single-region OSv2 fo"
+  },
+  {
+    "id": "mod-zz-q4",
+    "tag": "Q4",
+    "title": "A downstream SAP endpoint goes down for 2 hours during peak traffic — how do you protect callers and ensure zero lost orders?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Architect",
+    "snippet": "✓ ANSWER Decouple ingestion from SAP using Anypoint MQ. Accept valid orders quickly at the Experience API, persist/publish to an Anypoint MQ queue with MANUAL acknowledgement and a Dead Letter Queue (DLQ), and return HTTP 202 Accepted + correlationI"
+  },
+  {
+    "id": "mod-zz-q5",
+    "tag": "Q5",
+    "title": "Two APIs must update a SQL Database AND Salesforce atomically — how do you handle consistency without slow XA transactions?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Architect",
+    "snippet": "✓ ANSWER XA (2PC) transactions don't work across REST APIs like Salesforce and degrade throughput with distributed locks. Instead use the Saga Pattern (or Transactional Outbox): (1) Insert the order row AND an outbox event row in the same local SQL "
+  },
+  {
+    "id": "mod-zz-q6",
+    "tag": "Q6",
+    "title": "You deploy a new version of a Mule API and an existing mobile client breaks — how do you handle API Versioning & Zero-Downtime Cutover?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Architect",
+    "snippet": "✓ ANSWER Never introduce breaking changes (removing fields, renaming keys, changing types) inside the same major version. For additive changes (new optional fields), keep /v1/. For breaking changes, deploy /v2/ side-by-side alongside /v1/ on CloudHu"
+  },
+  {
+    "id": "mod-zz-q7",
+    "tag": "Q7",
+    "title": "A Mule 4 API works in DEV but fails in PROD with 'PKIX path building failed' — how do you diagnose and fix TLS/mTLS?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER 'PKIX path building failed' means Mule's HTTP Request truststore does not trust the remote server's TLS certificate chain (missing Root or Intermediate CA, self-signed cert, or expired cert). Diagnose: run `openssl s_client -connect host:44"
+  },
+  {
+    "id": "mod-zz-q8",
+    "tag": "Q8",
+    "title": "A nightly Batch Job of 200,000 records fails halfway at record 95,000 — what happens and how do you reprocess ONLY failed records?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER By default, Mule 4 Batch Jobs continue processing healthy records even when individual records fail (up to maxFailedRecords). Failed records skip subsequent ALL-policy steps and flow into a dedicated Batch Step with acceptPolicy='ONLY_FAILU"
+  },
+  {
+    "id": "mod-zz-q9",
+    "tag": "Q9",
+    "title": "How do you secure an Experience API exposed to external partners using Defense-in-Depth in MuleSoft?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Layer 5 independent controls so no single failure exposes data: (1) Transport: TLS 1.3 + mutual TLS (mTLS) at CloudHub 2.0 Ingress / Omni Gateway for partner identity. (2) Authentication: OAuth 2.0 (Client Credentials / JWT Bearer) validate"
+  },
+  {
+    "id": "mod-zz-q10",
+    "tag": "Q10",
+    "title": "A sudden 10x traffic spike hits your CloudHub 2.0 API — differentiate Spike Control vs Rate Limiting vs Horizontal Scaling.",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Architect",
+    "snippet": "✓ ANSWER Rate Limiting enforces a hard quota over a window (e.g., 1,000 req/min) and immediately rejects excess calls with HTTP 429 — protects business SLA tiers. Spike Control smooths short bursts by queuing excess requests briefly before rejecting"
+  },
+  {
+    "id": "mod-zz-q11",
+    "tag": "Q11",
+    "title": "How do you design a Multi-Tenant MuleSoft API where 20 clients share one app but need separate backend URLs, credentials, and rate limits?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Resolve tenantId strictly from the verified JWT claim (client_id / tenant_id — never trust an unverified query param!). Store tenant metadata (backend URL, auth secret ref, timeout, rate tier) in a cached config store (DynamoDB/DB + Redis 5"
+  },
+  {
+    "id": "mod-zz-q12",
+    "tag": "Q12",
+    "title": "Your Mule API's response time jumps from 200ms to 4 seconds after a release — how do you pinpoint whether it's DataWeave, GC, threads, or downstream?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER Compare end-to-end duration against per-step span timings using OpenTelemetry / Splunk correlationId logs (add start/end timestamps around DW transforms and outbound HTTP/DB calls). (1) If gap is inside HTTP/DB call -> downstream latency, m"
+  },
+  {
+    "id": "mod-zz-q13",
+    "tag": "Q13",
+    "title": "How do you implement Zero-Downtime Secret & Certificate Rotation in MuleSoft without manual restarts?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Senior / Architect",
+    "snippet": "✓ ANSWER Store secrets and certs in AWS Secrets Manager / HashiCorp Vault (not static plaintext YAML in Git). Use dual-active rotation (Overlap Window): generate the NEW secret/cert alongside the OLD one so both work temporarily, update Secrets Mana"
+  },
+  {
+    "id": "mod-zz-q14",
+    "tag": "Q14",
+    "title": "An upstream webhook fires twice within 50ms hitting 2 CloudHub 2.0 replicas — why can Object Store v2 miss the duplicate and how do you fix it?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Object Store v2 is eventually consistent across nodes for concurrent sub-100ms check-then-store calls (`contains` followed by `store` is NOT atomic!). Both replicas read `contains == false` at the same millisecond and process the webhook tw"
+  },
+  {
+    "id": "mod-zz-q15",
+    "tag": "Q15",
+    "title": "How do you frame a high-stakes Architecture Trade-Off (e.g., Sync vs Async, or MuleSoft vs AWS Lambda/Workato) in an Architect interview?",
+    "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
+    "category": "Enterprise Architect Masterclass",
+    "role": "Architect",
+    "snippet": "✓ ANSWER Use a 4-step consulting structure: (1) Anchor on the business requirement (SLA, volume, compliance, team skills). (2) Compare 2–3 concrete options across Cost, Latency, Resiliency, Governance & Time-to-Market. (3) State your clear recommend"
   }
 ]

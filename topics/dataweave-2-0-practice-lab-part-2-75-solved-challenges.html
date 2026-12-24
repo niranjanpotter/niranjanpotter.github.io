@@ -6,19 +6,19 @@
   <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
-  <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 485 Q&amp;A Hub</title>
+  <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 500 Q&amp;A Hub</title>
   <meta name="description" content="75 unique, interview-ready DataWeave 2.0 challenges completing our 104-exercise DataWeave Lab: string/object tricks, recursion, dw::util::Tree, dw::util::V...">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html">
-  <meta property="og:title" content="DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 485 Q&amp;A Hub">
+  <meta property="og:title" content="DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 500 Q&amp;A Hub">
   <meta property="og:description" content="75 unique, interview-ready DataWeave 2.0 challenges completing our 104-exercise DataWeave Lab: string/object tricks, recursion, dw::util::Tree, dw::util::V...">
   <meta property="og:url" content="https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224c">
+  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224c">
+  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
   <link rel="stylesheet" href="../assets/css/article.css">
   <link rel="stylesheet" href="../assets/css/diagrams.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you convert an array of 'k:v' strings into an array of objects in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Parentheses around (p[0]) evaluate a dynamic key; use p[1] default '' if a colon might be missing."}}, {"@type": "Question", "name": "How do you self-lookup manager name inside the same employee array in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Pre-indexing with groupBy avoids O(N^2) nested filter scans on large employee lists."}}, {"@type": "Question", "name": "How do you group SKU codes by the 4-digit year embedded inside each string in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Combine substringAfter with fixed slicing [0 to 3] (or regex match) to extract embedded identifiers cleanly."}}, {"@type": "Question", "name": "How do you build 4-character incremental prefix chunks from a string in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Works cleanly for any string length divisible by chunk size; wrap with floor() when trailing chars vary."}}, {"@type": "Question", "name": "How do you filter objects by city and join matching names into a CSV string in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Multi-value selector .name after filter extracts just the name strings in one line before joinBy."}}, {"@type": "Question", "name": "How do you round down a numeric string to the nearest whole integer in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "DataWeave also ships ceil() (round up) and round() (nearest integer)."}}, {"@type": "Question", "name": "How do you convert a character to ASCII code and code back to character in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "fromCharCode expects a Number, so always cast string inputs with 'as Number'."}}, {"@type": "Question", "name": "How do you split an object into separate Keys and Values arrays in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "keysOf returns Key[] (cast with as String if comparing strictly with Strings); valuesOf returns Any[]."}}, {"@type": "Question", "name": "How do you filter filenames by allowed extensions (.csv or .xlsx) in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Normalize with lower($) first so uppercase '.CSV' filenames are never missed."}}, {"@type": "Question", "name": "How do you find common values present in two arrays (intersection) in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Add distinctBy $ at the end if the first array may contain duplicates."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Advanced DataWeave 2.0 Functions & Real-World Transformations", "item": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Questions & Scenarios (2026)", "description": "lookup() constraints, mapObject vs pluck, dynamic property resolution, FlatFile FFD schemas, and streaming performance.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224c"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Questions & Scenarios (2026)", "description": "lookup() constraints, mapObject vs pluck, dynamic property resolution, FlatFile FFD schemas, and streaming performance.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d"}</script>
 </head>
 <body class="dark-theme">
   <header class="navbar">
@@ -37,7 +37,7 @@
         <span class="badge-edition">2026 EDITION</span>
       </a>
       <div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="../index.html" class="btn btn-outline">← All 52 Modules</a>
+        <a href="../index.html" class="btn btn-outline">← All 53 Modules</a>
         <a href="https://mulesoft.niranjanpotter.dpdns.org/" class="btn btn-outline" target="_blank" rel="noopener">📝 69 Setup Guides ↗</a>
       </div>
     </div>

@@ -4654,7 +4654,7 @@ if (typeof window !== 'undefined') {
 })();
 
 window.copyLinkedInShareText = function(btn) {
-  var shareText = 'Preparing for a MuleSoft interview? Check out this 100% free, no-login MuleSoft Hub (485 real scenarios across 52 modules + live DataWeave 2.0 playground + Error Simulator + vCore calculator + timed mock interviews): https://niranjanpotter.github.io/ — Drop your feedback or favorite topic in the comments! #MuleSoft #Anypoint #DataWeave #Integration';
+  var shareText = 'Preparing for a MuleSoft interview? Check out this 100% free, no-login MuleSoft Hub (500 real scenarios across 53 modules + live DataWeave 2.0 playground + Error Simulator + vCore calculator + timed mock interviews): https://niranjanpotter.github.io/ — Drop your feedback or favorite topic in the comments! #MuleSoft #Anypoint #DataWeave #Integration';
   var applyCopied = function() {
     if (!btn) return;
     if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
