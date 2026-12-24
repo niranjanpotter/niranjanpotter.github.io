@@ -4318,5 +4318,50 @@
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
     "snippet": "✓ ANSWER Three exact reasons cause this: (1) HTTP Request overwrites payload and attributes with the remote API's response — or an empty body on HTTP 204/201 — so pre-call fields like payload.orderId vanish. (2) Content-Type / MIME mismatch: backend"
+  },
+  {
+    "id": "mod-yy-q17",
+    "tag": "Q17",
+    "title": "Can you call a Subflow using DataWeave's lookup() function?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER No — this is a classic Mule 4 interview trap! DataWeave's lookup('flowName', payload, timeoutMs) can ONLY invoke a Flow or Private Flow, never a Subflow. Attempting to call a Subflow throws a runtime error. If you must use lookup(), wrap th"
+  },
+  {
+    "id": "mod-yy-q18",
+    "tag": "Q18",
+    "title": "How do you make an HTTP Request component dynamic so it supports multiple endpoints safely?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Drive method, path, headers, and queryParams using DataWeave expressions on the HTTP Request component (e.g., method='#[vars.targetMethod default \"GET\"]', path='#[vars.targetPath]', or url='#[vars.fullTargetUrl]'). Populate headers/queryPar"
+  },
+  {
+    "id": "mod-yy-q19",
+    "tag": "Q19",
+    "title": "How do you create and share a custom DataWeave package/library across Mule 4 APIs?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER For single-app reuse, place .dwl modules under src/main/resources/dw/ and import them (import fn from dw::MyUtils). For enterprise multi-API reuse: (1) Create a standalone DataWeave Library project in Anypoint Code Builder / VS Code (or dw "
+  },
+  {
+    "id": "mod-yy-q20",
+    "tag": "Q20",
+    "title": "What is the practical use of custom libraries and packages in DataWeave?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Custom DataWeave libraries eliminate copy-pasted logic across dozens of Mule 4 microservices. Key enterprise uses: (1) Shared PII masking and JSON log scrubbing. (2) Canonical data model mappings (SAP, Salesforce, Order schemas). (3) Centra"
+  },
+  {
+    "id": "mod-yy-q21",
+    "tag": "Q21",
+    "title": "What is the use of the groupBy function in DataWeave 2.0, and what is its main trap?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer",
+    "snippet": "✓ ANSWER groupBy splits an Array (or Object) into a grouped Object where each key is the result of your grouping expression and each value is an Array of matching items — e.g., payload groupBy $.department. It powers sums/counts per group (paired wi"
   }
 ]
