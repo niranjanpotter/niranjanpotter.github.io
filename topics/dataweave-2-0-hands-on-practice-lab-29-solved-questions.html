@@ -6,19 +6,19 @@
   <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
-  <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 464 Q&amp;A Hub</title>
+  <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 476 Q&amp;A Hub</title>
   <meta name="description" content="29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html">
-  <meta property="og:title" content="DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 464 Q&amp;A Hub">
+  <meta property="og:title" content="DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 476 Q&amp;A Hub">
   <meta property="og:description" content="29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...">
   <meta property="og:url" content="https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261222">
+  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261222">
+  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224">
   <link rel="stylesheet" href="../assets/css/article.css">
   <link rel="stylesheet" href="../assets/css/diagrams.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you split an array of integers into Odd and Even buckets in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "You can also use groupBy ((n) -> if ((n mod 2) == 0) 'even' else 'odd') to scan the array in a single pass."}}, {"@type": "Question", "name": "How do you swap keys and values in an array of single-key objects in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Wrap the value variable in parentheses {(v): k} to evaluate it as a dynamic object key; cast k as String to avoid Key type surprises."}}, {"@type": "Question", "name": "How do you reverse the word order of a sentence in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Negative-to-zero range slicing [-1 to 0] reverses any array cleanly in DataWeave 2.0 without writing loops."}}, {"@type": "Question", "name": "How do you filter an array of objects by a field value (e.g., Year > 2023) in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "Always cast numeric string fields with 'as Number' before comparing — string comparisons evaluate lexicographically ('9' > '2025')."}}, {"@type": "Question", "name": "How do you keep only even numbers using the built-in isEven helper in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "isEven($) is built right into dw::Core — cleaner and more readable than writing ($ mod 2) == 0."}}, {"@type": "Question", "name": "How do you extract the last N characters from each code string in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "dw::core::Strings::last handles strings shorter than N safely without throwing an IndexOutOfBounds exception."}}, {"@type": "Question", "name": "How do you count alphabetic characters inside an alphanumeric string in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "countCharactersBy avoids allocating an intermediate character array and works with isNumeric, isAlpha, or custom lambdas."}}, {"@type": "Question", "name": "How do you calculate Hamming Distance between two equal-length strings in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "hammingDistance counts differing character positions — ideal for fuzzy SKU checks and checksum validation."}}, {"@type": "Question", "name": "How do you count total objects or key-value pairs using sizeOf in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "sizeOf works on arrays, objects, and strings — know that sizeOf(null) throws an error unless guarded with (payload default [])."}}, {"@type": "Question", "name": "How do you generate an array of N random integers in DataWeave 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "randomInt(max) returns an integer from 0 (inclusive) to max (exclusive) — useful for generating mock test IDs or jitter delays."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Advanced DataWeave 2.0 Functions & Real-World Transformations", "item": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Questions & Scenarios (2026)", "description": "lookup() constraints, mapObject vs pluck, dynamic property resolution, FlatFile FFD schemas, and streaming performance.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261222"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Questions & Scenarios (2026)", "description": "lookup() constraints, mapObject vs pluck, dynamic property resolution, FlatFile FFD schemas, and streaming performance.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/advanced-dataweave-2-0-functions-real-world-transformations.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224"}</script>
 </head>
 <body class="dark-theme">
   <header class="navbar">
@@ -37,7 +37,7 @@
         <span class="badge-edition">2026 EDITION</span>
       </a>
       <div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="../index.html" class="btn btn-outline">← All 51 Modules</a>
+        <a href="../index.html" class="btn btn-outline">← All 52 Modules</a>
         <a href="https://mulesoft.niranjanpotter.dpdns.org/" class="btn btn-outline" target="_blank" rel="noopener">📝 68 Setup Guides ↗</a>
       </div>
     </div>

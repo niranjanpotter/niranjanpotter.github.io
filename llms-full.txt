@@ -1,13 +1,13 @@
-# MuleSoft 464 Interview Q&As — Full AI Reference (51 Pages, Updated Dec 2026)
+# MuleSoft 476 Interview Q&As — Full AI Reference (52 Pages, Updated Dec 2026)
 Canonical Root: https://niranjanpotter.github.io/
 Author: Niranjan Potter (https://www.linkedin.com/in/niranjan-potter-551b49171)
 Companion Production Blog (68 Guides): https://mulesoft.niranjanpotter.dpdns.org/
 Companion Tools & Radar: https://niranjanpotter.dpdns.org/
 
 ---
-## 1. Interactive MuleSoft 464 Interview Workbench
+## 1. Interactive MuleSoft 476 Interview Workbench
 URL: https://niranjanpotter.github.io/
-Quick Summary: 464 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 51 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.
+Quick Summary: 476 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 52 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.
 
 ---
 ## 2. Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Q&A (2026)
@@ -64,13 +64,13 @@ Summary: High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, E
 Key Topics Covered: ☁️ CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026) | What is a Static IP in CloudHub, and in which exact scenarios does a Static IP get changed or released? | How does a MuleSoft Scheduler run in a multi-worker CloudHub environment, and what timezone does it use by default? | What is the default CloudHub log retention limit, and what happens to your logs when you delete a Mule application? | How do you prevent a Mule application hosted in CloudHub from being publicly accessible on the internet? | Can one Mule app access another Mule app's Object Store v2? Explain the 10 MB limit and Entry TTL vs Expiration Interval.
 
 ---
-## 11. DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 464 Q&A Hub
+## 11. DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 476 Q&A Hub
 URL: https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html
 Summary: 29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...
 Key Topics Covered: 💻 DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | Split an array of integers into Odd and Even buckets | Swap keys and values in an array of single-key objects | Reverse the word order of a sentence | Filter an array of objects by a field value (e.g., Year > 2023) | Keep only even numbers using the built-in isEven helper
 
 ---
-## 12. DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 464 Q&A Hub
+## 12. DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 476 Q&A Hub
 URL: https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html
 Summary: 75 unique, interview-ready DataWeave 2.0 challenges completing our 104-exercise DataWeave Lab: string/object tricks, recursion, dw::util::Tree, dw::util::V...
 Key Topics Covered: 💻 DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | Convert an array of 'k:v' strings into an array of objects | Self-lookup manager name inside the same employee array | Group SKU codes by the 4-digit year embedded inside each string | Build 4-character incremental prefix chunks from a string | Filter objects by city and join matching names into a CSV string
@@ -100,7 +100,7 @@ Summary: MuleSoft AI capabilities, Model Context Protocol (MCP) tool hosting, Te
 Key Topics Covered: ❄️ 2026 Modern Tech: Agentforce AI, MCP & Snowflake | What is Anypoint Partner Manager (APM)? How does it differ from the X12 EDI Connector? | Your interviewer asks: "How would you integrate MuleSoft with Snowflake for a nightly ETL | What is the MuleSoft MCP Connector and how does it connect MuleSoft to AI agents? | What is the Anypoint Terraform Provider and why would you use it? | When would you choose Anypoint Secrets Manager over AWS Secrets Manager (or vice versa)?
 
 ---
-## 17. 2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As | MuleSoft 464 Q&A Hub
+## 17. 2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As | MuleSoft 476 Q&A Hub
 URL: https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html
 Summary: 15 brand-new senior developer and architect interview Q&As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 +...
 Key Topics Covered: 🔥 Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps) | Why is wrapping an HTTP Request inside Until Successful without an error filter a production trap, and how do you handle retriable vs non-retriable errors? | Explain the causal chain behind STREAM_MAXIMUM_SIZE_EXCEEDED on an HTTP Request or Transform, and how do you resolve it cleanly? | How do you generate signed JWTs natively in Mule 4.13 / DataWeave 2.13 without external Java or Exchange libraries? | Why did custom Java calls in DataWeave throw IllegalAccessException after upgrading to Mule 4.13 (Java 17), and how do you fix it? | After October 31, 2026, a CloudHub API suddenly started returning 502 Bad Gateway errors. What is the most likely root cause?
@@ -298,13 +298,19 @@ Summary: 20 classic trap questions where junior candidates fail and how senior e
 Key Topics Covered: 🪤 Top 20 Interview Traps & Senior Corrections (T1-T20) | What is the difference between HTTP 401 and 403, and how do you handle both in MuleSoft? | Design Scenario: A banking client needs an API handling 10,000 transactions/minute with PCI-DSS compliance — how do you architect it? | Trap #1: Architecture Differences Between Mule 3 and Mule 4 | Trap #2: Error Handling Behavior Inside Sub-Flows vs Private Flows | Trap #3: DataWeave 2.0 vs Legacy MEL in Mule 4 Expressions
 
 ---
-## 50. Until Successful Scope & Resiliency — MuleSoft Interview Q&A (2026)
+## 50. Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling | MuleSoft 476 Q&A Hub
+URL: https://niranjanpotter.github.io/topics/mulesoft-troubleshooting-pagination-routing-error-handling-interview-rescue.html
+Summary: 12 razor-sharp senior interview Q&As built directly around the top 5 panel rejection gaps: structured 4-line communication, 5-step production troubleshooti...
+Key Topics Covered: 🔥 Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps) | Why is wrapping an HTTP Request inside Until Successful without an error filter a production trap, and how do you handle retriable vs non-retriable errors? | Explain the causal chain behind STREAM_MAXIMUM_SIZE_EXCEEDED on an HTTP Request or Transform, and how do you resolve it cleanly? | How do you generate signed JWTs natively in Mule 4.13 / DataWeave 2.13 without external Java or Exchange libraries? | Why did custom Java calls in DataWeave throw IllegalAccessException after upgrading to Mule 4.13 (Java 17), and how do you fix it? | After October 31, 2026, a CloudHub API suddenly started returning 502 Bad Gateway errors. What is the most likely root cause?
+
+---
+## 51. Until Successful Scope & Resiliency — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/mulesoft-until-successful-scope-resiliency.html
 Summary: Retry frequency, exponential backoff, exhausted retry handling, and reconnection strategies.
 Key Topics Covered: ⏳ Until Successful Scope & Resiliency | What is Until Successful? When do you use it? | What happens when Until Successful exhausts all retries? | Until Successful vs reconnection strategy — what is the difference? | 🚀 Step-by-Step Production Setup Guides & Free Tools | 📚 Related MuleSoft Interview Topics
 
 ---
-## 51. Senior Java & MuleSoft Technical Interview Mastery — MuleSoft Interview Q&A (2026)
+## 52. Senior Java & MuleSoft Technical Interview Mastery — MuleSoft Interview Q&A (2026)
 URL: https://niranjanpotter.github.io/topics/senior-java-mulesoft-technical-interview-mastery.html
 Summary: Production-tested 5–10 years senior engineering & lead level interview preparation covering Java memory & OOP foundations, Mule 4 reactive event internals, ba
 Key Topics Covered: ☕ Senior Java & MuleSoft Technical Interview Mastery | Why are Strings immutable in Java and what is the String Constant Pool (SCP)? | String vs StringBuilder vs StringBuffer — Memory allocation, GC pressure, and lock contention in multi-threaded MuleSoft runtimes | How does immutability work in DataWeave 2.0 compared to Java Strings, and how does DW manage off-heap memory buffers for large payloads (>100MB)? | Constructors in Java: Default, Parameterized, and Copy constructors in building thread-safe, immutable domain models | Constructor chaining with this() vs super() and its role in Mule SDK lifecycle & dependency injection

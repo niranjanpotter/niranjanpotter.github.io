@@ -4174,5 +4174,113 @@
     "category": "DataWeave 2.0 Masterclass",
     "role": "Developer",
     "snippet": "DW 2.0 (range, map, joinBy) — Classic loop-free functional solution proving nested range + joinBy mastery in DataWeave 2.0."
+  },
+  {
+    "id": "mod-yy-q1",
+    "tag": "Q1",
+    "title": "How do you structure MuleSoft interview answers using the 4-Line Formula to score 9/10 on communication?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Use a strict 30–45 second 4-line structure: (1) Direct answer first (1 sentence naming the exact component/pattern). (2) Technical mechanism (1–2 sentences using exact Mule 4 terms: vars, attributes, httpStatus, primaryNodeOnly, maxConcurre"
+  },
+  {
+    "id": "mod-yy-q2",
+    "tag": "Q2",
+    "title": "What is your 5-step production troubleshooting playbook when a Mule 4 API starts failing?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER Step 1: Trace X-Correlation-ID in Anypoint Monitoring or Splunk across Experience -> Process -> System APIs to isolate the exact failing layer. Step 2: Check HTTP status + Mule error namespace (HTTP:TIMEOUT, CONNECTIVITY, MULE:EXPRESSION, 4"
+  },
+  {
+    "id": "mod-yy-q3",
+    "tag": "Q3",
+    "title": "How do you troubleshoot high CPU, thread pool exhaustion, and hung Mule 4 flows?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER Mule 4 uses three reactive pools (CPU_LITE, CPU_INTENSIVE, IO). High CPU with flat memory usually means expensive synchronous DataWeave loops, nested O(N^2) filter scans, regex backtracking, or excessive payload logging. Hung flows with low"
+  },
+  {
+    "id": "mod-yy-q4",
+    "tag": "Q4",
+    "title": "How do you troubleshoot OutOfMemoryError (Java heap vs Metaspace) on CloudHub 2.0?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER First identify the exact OOM variant in logs: 'Java heap space' means payload/collection bloat (e.g., reading a 1 GB CSV without streaming, caching huge payloads in RAM, or large in-memory Scatter-Gather responses). 'Metaspace' points to dy"
+  },
+  {
+    "id": "mod-yy-q5",
+    "tag": "Q5",
+    "title": "How do you troubleshoot intermittent 502 Bad Gateway, 504 Gateway Timeout, and HTTP:TIMEOUT errors?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER 502 Bad Gateway at DLB/Ingress means the upstream Mule worker crashed, restarted mid-request, or closed the keep-alive TCP socket prematurely (mismatch between Ingress idle timeout and HTTP Listener timeout). 504 Gateway Timeout / HTTP:TIME"
+  },
+  {
+    "id": "mod-yy-q6",
+    "tag": "Q6",
+    "title": "How do you troubleshoot and prevent HTTP 429 Too Many Requests errors from downstream APIs?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER 429 errors happen when concurrent Mule workers exceed a downstream quota (e.g., Salesforce, SAP, Stripe, or Object Store v2's 10 TPS free tier). Troubleshoot by inspecting Retry-After headers, bursting threads (Parallel ForEach without maxC"
+  },
+  {
+    "id": "mod-yy-q7",
+    "tag": "Q7",
+    "title": "What is the exact difference between Offset/Limit, Cursor/Keyset, and Streaming/Bulk pagination in Mule 4?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER 1. Offset/Limit (LIMIT 100 OFFSET 200): Simple and allows jumping to page N, but degrades sharply on deep pages (DB scans & discards skipped rows) and causes skipped/duplicate rows if records are inserted/deleted mid-run. 2. Cursor/Keyset/T"
+  },
+  {
+    "id": "mod-yy-q8",
+    "tag": "Q8",
+    "title": "How do you implement safe Cursor/Token pagination in Mule 4 without risking StackOverflow or infinite loops?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER Avoid unbounded recursive flow-ref calls for thousands of pages (risks stack growth). Use a recursive/loop control pattern with: (1) A hard maxPages safety guard (prevents infinite loops if a vendor returns a stale token). (2) Persist lastC"
+  },
+  {
+    "id": "mod-yy-q9",
+    "tag": "Q9",
+    "title": "How should On Error Continue vs On Error Propagate be placed across Experience, Process, and System APIs?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Golden rule: On Error Continue handles the error, marks the flow/scope SUCCESS, and returns HTTP 200 OK by default (unless you override vars.httpStatus). On Error Propagate handles/logs the error and RE-THROWS it upward (default HTTP 500). "
+  },
+  {
+    "id": "mod-yy-q10",
+    "tag": "Q10",
+    "title": "What is the exact 1-sentence difference between Choice, First Successful, Scatter-Gather, Parallel ForEach, and ForEach?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER 1. Choice: Evaluates if/else conditions and runs ONLY the first matching route. 2. First Successful: Runs routes sequentially as fallbacks until one succeeds without error. 3. Scatter-Gather: Broadcasts one event in PARALLEL to multiple DIF"
+  },
+  {
+    "id": "mod-yy-q11",
+    "tag": "Q11",
+    "title": "How do you handle partial failures in Scatter-Gather and Parallel ForEach without discarding healthy results?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Senior / Lead",
+    "snippet": "✓ ANSWER By default, if 1 of 3 routes in Scatter-Gather (or 1 of 20 items in Parallel ForEach) fails, the entire scope throws MULE:COMPOSITE_ROUTING and discards the other successful responses! Fix: wrap each route (or the body inside Parallel ForEa"
+  },
+  {
+    "id": "mod-yy-q12",
+    "tag": "Q12",
+    "title": "How do you diagnose and fix the top 3 DataWeave runtime errors in 60 seconds?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER 1. 'Cannot coerce Null to String/Number': Missing field or null value hit ++, as Number, or arithmetic. Fix: guard with default (e.g., (payload.name default '') ++ ' ' ++ (payload.amt default 0)). 2. 'Type mismatch / Expected Array found Ob"
   }
 ]

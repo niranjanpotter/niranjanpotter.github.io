@@ -24634,3 +24634,377 @@ output application/json
     </div>
   </div>
 </section>
+
+<section class="blog-article" data-category="Production Scenarios &amp; Incidents" data-role="Developer / Senior" id="mod-yy" aria-labelledby="mod-yy-title">
+  <div class="article-header">
+    <div class="article-meta">
+      <span class="badge badge-lead">Module YY</span>
+      <span class="badge badge-lead">[DEVELOPER / SENIOR / LEAD]</span>
+      <span class="badge badge-primary">Production Scenarios &amp; Incidents</span>
+      <span>⏱️ 15 min read</span>
+      <span>🎯 12 Rescue Q&amp;As</span>
+    </div>
+    <h2 class="article-title" id="mod-yy-title">🛟 Interview Rescue Pack: Troubleshooting, Pagination, Routing &amp; Error Handling</h2>
+    <p class="article-excerpt">12 razor-sharp senior interview Q&amp;As built directly around the top 5 panel rejection gaps: structured 4-line communication, 5-step production troubleshooting (CPU, OOM, 502/504, 429, DW errors), safe Mule 4 pagination (Offset vs Cursor/Token vs Bulk), API-led error propagation, and the 5-router decision matrix.</p>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-yy-q1">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q1</span>
+        <span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you structure MuleSoft interview answers using the 4-Line Formula to score 9/10 on communication?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">Use a strict 30–45 second 4-line structure: (1) Direct answer first (1 sentence naming the exact component/pattern). (2) Technical mechanism (1–2 sentences using exact Mule 4 terms: vars, attributes, httpStatus, primaryNodeOnly, maxConcurrency, correlationId). (3) One trade-off or trap (shows senior judgment). (4) One proof line from your project (&#x27;On our billing platform, we used X so Y improved.&#x27;). Never walk through backstory before stating the answer.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"Start with the answer, explain the Mule 4 mechanism with exact terms, name one real trade-off, and close with one concrete project outcome — all in under 45 seconds."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior / lead" id="mod-yy-q2">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q2</span>
+        <span class="badge badge-senior">[SENIOR / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">What is your 5-step production troubleshooting playbook when a Mule 4 API starts failing?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">Step 1: Trace X-Correlation-ID in Anypoint Monitoring or Splunk across Experience -&gt; Process -&gt; System APIs to isolate the exact failing layer. Step 2: Check HTTP status + Mule error namespace (HTTP:TIMEOUT, CONNECTIVITY, MULE:EXPRESSION, 429, 502/504). Step 3: Check worker health (CPU %, Heap/GC pauses, thread pool saturation, replica restarts). Step 4: Check external dependencies (OAuth invalid_grant, TLS/mTLS cert expiry, firewall/VPC, Anypoint MQ DLQ depth). Step 5: Reproduce with minimal payload in Postman/local Studio and ship a fix paired with an MUnit regression test.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"I trace correlationId across XAPI/PAPI/SAPI first, inspect HTTP status and Mule error type, check CPU/heap/thread health, verify external auth/TLS/DLQ state, then reproduce and lock the fix with an MUnit test."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior / lead" id="mod-yy-q3">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q3</span>
+        <span class="badge badge-senior">[SENIOR / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you troubleshoot high CPU, thread pool exhaustion, and hung Mule 4 flows?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">Mule 4 uses three reactive pools (CPU_LITE, CPU_INTENSIVE, IO). High CPU with flat memory usually means expensive synchronous DataWeave loops, nested O(N^2) filter scans, regex backtracking, or excessive payload logging. Hung flows with low CPU usually mean IO pool exhaustion from blocking external calls without timeouts or missing maxConcurrency on Parallel ForEach. Fix: capture a thread dump, enforce explicit response timeouts (e.g., 5–10s), set maxConcurrency, optimize DW with groupBy indexing, and switch heavy sync work to async MQ queues.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"High CPU points to DW loops, regex, or excessive logging; hung flows with low CPU point to IO thread exhaustion from missing timeouts or unbounded Parallel ForEach. I verify with thread dumps, timeouts, maxConcurrency, and groupBy indexing."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior / lead" id="mod-yy-q4">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q4</span>
+        <span class="badge badge-senior">[SENIOR / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you troubleshoot OutOfMemoryError (Java heap vs Metaspace) on CloudHub 2.0?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">First identify the exact OOM variant in logs: &#x27;Java heap space&#x27; means payload/collection bloat (e.g., reading a 1 GB CSV without streaming, caching huge payloads in RAM, or large in-memory Scatter-Gather responses). &#x27;Metaspace&#x27; points to dynamic classloading leaks or oversized libraries. Fix: enable input streaming=true + output deferred=true in DataWeave, process large sets via Batch Job with blockSize 100–500, move large files to S3 Claim-Check, avoid storing payloads in Object Store v2, and analyze a heap dump if memory climbs steadily across GC cycles.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"I separate heap exhaustion (payload bloat) from Metaspace leaks first, then fix heap OOM with streaming=true, deferred=true, Batch Jobs, and S3 Claim-Check rather than blindly doubling vCores."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior / lead" id="mod-yy-q5">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q5</span>
+        <span class="badge badge-senior">[SENIOR / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you troubleshoot intermittent 502 Bad Gateway, 504 Gateway Timeout, and HTTP:TIMEOUT errors?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">502 Bad Gateway at DLB/Ingress means the upstream Mule worker crashed, restarted mid-request, or closed the keep-alive TCP socket prematurely (mismatch between Ingress idle timeout and HTTP Listener timeout). 504 Gateway Timeout / HTTP:TIMEOUT means the downstream backend exceeded your responseTimeout. Fix: align idle/keep-alive timeouts (server &gt; load balancer idle timeout), configure connection idle timeout &amp; reconnection strategy on HTTP Request, verify graceful shutdown + 2+ replicas for zero-downtime rolling deploys, and check TLS/mTLS cipher compatibility.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"502 points to upstream worker crashes or keep-alive socket mismatch; 504/HTTP:TIMEOUT points to slow downstream backends. I align idle timeouts, enable zero-downtime multi-replica deploys, and add explicit HTTP Request timeouts + circuit breakers."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior / lead" id="mod-yy-q6">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q6</span>
+        <span class="badge badge-senior">[SENIOR / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you troubleshoot and prevent HTTP 429 Too Many Requests errors from downstream APIs?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">429 errors happen when concurrent Mule workers exceed a downstream quota (e.g., Salesforce, SAP, Stripe, or Object Store v2&#x27;s 10 TPS free tier). Troubleshoot by inspecting Retry-After headers, bursting threads (Parallel ForEach without maxConcurrency), or missing cache hits. Fix: cap concurrency with maxConcurrency, add Anypoint MQ / SQS smoothing queues (rate-limited consumers), cache hot read responses in Redis (not OSv2 &gt; 10 TPS), honor Retry-After inside Until Successful, and switch bulk Salesforce loads to Bulk API 2.0.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"I check Retry-After headers and thread bursts, then stop 429s with maxConcurrency limits, queue-based smoothing, Redis caching for hot reads, and Bulk API 2.0 for high-volume Salesforce jobs."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-yy-q7">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q7</span>
+        <span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">What is the exact difference between Offset/Limit, Cursor/Keyset, and Streaming/Bulk pagination in Mule 4?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">1. Offset/Limit (LIMIT 100 OFFSET 200): Simple and allows jumping to page N, but degrades sharply on deep pages (DB scans &amp; discards skipped rows) and causes skipped/duplicate rows if records are inserted/deleted mid-run. 2. Cursor/Keyset/Token (nextPageToken, lastId &gt; cursor, Salesforce queryMore): O(1) indexed performance, zero drift during concurrent writes — default choice for REST/DB APIs. 3. Streaming/Bulk (DB streaming, Salesforce Bulk API 2.0, Batch Job): Best for &gt;100k records where you stream straight through without page-by-page HTTP overhead.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"I use Offset/Limit only for small UI tables, Cursor/Keyset/nextPageToken as my default for APIs and DB syncs because it stays O(1) with zero row drift, and Streaming/Bulk API 2.0 above 100k records."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior / lead" id="mod-yy-q8">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q8</span>
+        <span class="badge badge-senior">[SENIOR / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you implement safe Cursor/Token pagination in Mule 4 without risking StackOverflow or infinite loops?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">Avoid unbounded recursive flow-ref calls for thousands of pages (risks stack growth). Use a recursive/loop control pattern with: (1) A hard maxPages safety guard (prevents infinite loops if a vendor returns a stale token). (2) Persist lastCursor in Object Store v2 (persistent=true) only after each page commits so a restart resumes safely. (3) Publish page chunks into Anypoint MQ or a Batch Job instead of accumulating all pages in a single RAM array. (4) Deduplicate downstream by record ID + updatedAt (idempotency).</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"I cap maxPages to prevent infinite loops, checkpoint the cursor in persistent Object Store v2 after each committed page, push chunks to MQ/Batch instead of RAM arrays, and deduplicate by record ID."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-yy-q9">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q9</span>
+        <span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How should On Error Continue vs On Error Propagate be placed across Experience, Process, and System APIs?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">Golden rule: On Error Continue handles the error, marks the flow/scope SUCCESS, and returns HTTP 200 OK by default (unless you override vars.httpStatus). On Error Propagate handles/logs the error and RE-THROWS it upward (default HTTP 500). Across API-led layers: (1) System API -&gt; use On Error Propagate for failures (5xx/4xx) so Process/Experience APIs know the call failed (never swallow a SAP failure into 200 OK!). (2) Process API -&gt; Propagate critical errors; use Continue inside a Try scope ONLY for optional enrichment/fallback. (3) Experience API -&gt; catch propagated errors at the boundary, set exact vars.httpStatus (400/401/404/502/503), and return standardized JSON error bodies with correlationId.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"Continue returns success (200 OK trap); Propagate re-throws upward. I propagate from System/Process APIs and translate to clean 4xx/5xx JSON with correlationId only at the Experience API boundary."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-yy-q10">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q10</span>
+        <span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">What is the exact 1-sentence difference between Choice, First Successful, Scatter-Gather, Parallel ForEach, and ForEach?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">1. Choice: Evaluates if/else conditions and runs ONLY the first matching route. 2. First Successful: Runs routes sequentially as fallbacks until one succeeds without error. 3. Scatter-Gather: Broadcasts one event in PARALLEL to multiple DIFFERENT target routes (returns Object {&#x27;0&#x27;: msg0, &#x27;1&#x27;: msg1}). 4. Parallel ForEach: Runs the SAME route in PARALLEL across elements of an array (ordered Array output — always set maxConcurrency!). 5. ForEach: Runs sequentially on 1 thread and preserves the ORIGINAL payload after the scope ends.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"Different APIs in parallel -&gt; Scatter-Gather. Same logic over items in parallel -&gt; Parallel ForEach (with maxConcurrency). Sequential fallback -&gt; First Successful. If/else -&gt; Choice. Sequential keeping original payload -&gt; ForEach."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="senior / lead" id="mod-yy-q11">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q11</span>
+        <span class="badge badge-senior">[SENIOR / LEAD]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you handle partial failures in Scatter-Gather and Parallel ForEach without discarding healthy results?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">By default, if 1 of 3 routes in Scatter-Gather (or 1 of 20 items in Parallel ForEach) fails, the entire scope throws MULE:COMPOSITE_ROUTING and discards the other successful responses! Fix: wrap each route (or the body inside Parallel ForEach) in a Try scope with On Error Continue that returns a structured fallback marker (e.g., {status: &#x27;FAILED&#x27;, source: &#x27;SAP&#x27;, error: error.description}). Then inspect the aggregated results afterward: return HTTP 200 for full success, 207 Multi-Status / partial payload if optional enrichment failed, or propagate 502 if a mandatory system failed.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"Wrap each route or loop item in a Try scope with On Error Continue returning a structured failure marker, then decide between partial 207/fallback response or failing fast for mandatory dependencies."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-card" data-role="developer / senior" id="mod-yy-q12">
+    <div class="faq-header">
+      <div class="faq-meta-row">
+        <span class="q-tag">Q12</span>
+        <span class="badge badge-dev">[DEVELOPER / SENIOR]</span>
+        <span class="q-read-time">⏱️ 2 min read</span>
+        <span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module YY</span>
+      </div>
+      <h3 class="q-title">How do you diagnose and fix the top 3 DataWeave runtime errors in 60 seconds?</h3>
+      <div class="faq-action-bar">
+        <button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+          <span class="reveal-btn-icon">👁️</span>
+          <span class="reveal-btn-text">Reveal Crisp 9/10 Answer &amp; 30-Sec Pitch</span>
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-dim);">🎯 Interview Rescue</span>
+      </div>
+    </div>
+    <div class="answer-drawer">
+      <div class="answer-drawer-inner">
+        <div class="answer-body-content">
+          <div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+          <p class="doc-p">1. &#x27;Cannot coerce Null to String/Number&#x27;: Missing field or null value hit ++, as Number, or arithmetic. Fix: guard with default (e.g., (payload.name default &#x27;&#x27;) ++ &#x27; &#x27; ++ (payload.amt default 0)). 2. &#x27;Type mismatch / Expected Array found Object&#x27;: XML single-element quirk or unexpected API payload shape. Fix: use XML multi-value selector .*item (always Array) or coerce safely (if (x is Array) x else [x]). 3. &#x27;STREAM_MAXIMUM_SIZE_EXCEEDED&#x27;: In-memory repeatable buffer overflowed on a large payload. Fix: switch to file-stored repeatable streaming, MIME streaming=true, and output deferred=true.</p>
+          <div class="callout callout-verbal interview-pitch-card">
+            <div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec Crisp Pitch)</strong></div>
+            <div class="callout-body">"Guard nulls with default for coercion crashes, use .*item or type guards for Array/Object mismatches, and switch to file-stored streaming + deferred=true for STREAM_MAXIMUM_SIZE_EXCEEDED."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
