@@ -4282,5 +4282,41 @@
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
     "snippet": "✓ ANSWER 1. 'Cannot coerce Null to String/Number': Missing field or null value hit ++, as Number, or arithmetic. Fix: guard with default (e.g., (payload.name default '') ++ ' ' ++ (payload.amt default 0)). 2. 'Type mismatch / Expected Array found Ob"
+  },
+  {
+    "id": "mod-yy-q13",
+    "tag": "Q13",
+    "title": "What are all the types of Event Processors and Routers in Mule 4?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Everything inside a Mule flow's Process section is an Event Processor across 6 groups: (1) Connectors/Operations (HTTP Request, DB Select, Salesforce Upsert, Anypoint MQ Publish, SFTP Read). (2) Core Components (Set Payload, Set/Remove Vari"
+  },
+  {
+    "id": "mod-yy-q14",
+    "tag": "Q14",
+    "title": "How do you show clean, custom error messages to customers in Mule 4 without leaking stack traces?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Propagate errors from System and Process APIs using On Error Propagate (never swallow SAP/DB failures as 200 OK). At the Experience API boundary, catch specific error types (HTTP:BAD_REQUEST, HTTP:NOT_FOUND, HTTP:TIMEOUT, ANY), set vars.htt"
+  },
+  {
+    "id": "mod-yy-q15",
+    "tag": "Q15",
+    "title": "Why does Scatter-Gather always require at least two routes?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer",
+    "snippet": "✓ ANSWER Scatter-Gather exists strictly to broadcast a single Mule Event concurrently across multiple distinct routes and aggregate their results into one composite Object ({'0': msg0, '1': msg1}). With zero or one route there is nothing to scatter "
+  },
+  {
+    "id": "mod-yy-q16",
+    "tag": "Q16",
+    "title": "Why is the payload not accessible (or changed) after an HTTP Request on Transform Message, and how do you debug it?",
+    "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
+    "category": "Production Scenarios & Incidents",
+    "role": "Developer / Senior",
+    "snippet": "✓ ANSWER Three exact reasons cause this: (1) HTTP Request overwrites payload and attributes with the remote API's response — or an empty body on HTTP 204/201 — so pre-call fields like payload.orderId vanish. (2) Content-Type / MIME mismatch: backend"
   }
 ]
