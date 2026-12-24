@@ -1,7 +1,7 @@
 # MuleSoft 480 Interview Q&As — Full AI Reference (52 Pages, Updated Dec 2026)
 Canonical Root: https://niranjanpotter.github.io/
 Author: Niranjan Potter (https://www.linkedin.com/in/niranjan-potter-551b49171)
-Companion Production Blog (68 Guides): https://mulesoft.niranjanpotter.dpdns.org/
+Companion Production Blog (69 Guides): https://mulesoft.niranjanpotter.dpdns.org/
 Companion Tools & Radar: https://niranjanpotter.dpdns.org/
 
 ---
