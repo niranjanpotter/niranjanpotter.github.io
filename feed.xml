@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>MuleSoft 500 Interview Q&amp;As &amp; Topic Study Guides</title>
+    <title>MuleSoft 510 Interview Q&amp;As &amp; Topic Study Guides</title>
     <link>https://niranjanpotter.github.io/</link>
     <atom:link href="https://niranjanpotter.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>500 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 52 deep-dive topic modules.</description>
+    <description>500 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 53 deep-dive topic modules.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 10:00:00 +0000</lastBuildDate>
     <item>
-      <title>MuleSoft 500 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
+      <title>MuleSoft 510 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
       <link>https://niranjanpotter.github.io/</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Interactive MuleSoft interview preparation hub with 500 real-world scenarios across 53 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
+      <description>Interactive MuleSoft interview preparation hub with 500 real-world scenarios across 54 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
     </item>
     <item>
       <title>Advanced DataWeave 2.0 Functions &amp; Real-World Transformations — MuleSoft Interview Q&amp;A (2026)</title>
@@ -71,21 +71,28 @@
       <description>Horizontal vs vertical scaling, 100MB log limits, property encryption, persistent queues, and Maven CI/CD.</description>
     </item>
     <item>
-      <title>CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026) — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026) — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions</description>
+      <description>CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026) — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
-      <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 500 Q&amp;A Hub</title>
+      <title>DataWeave 2.0 Complete Standard Library Reference</title>
+      <link>https://niranjanpotter.github.io/topics/dataweave-2-0-complete-standard-library-reference.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-complete-standard-library-reference.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>DataWeave 2.0 Complete Standard Library Reference</description>
+    </item>
+    <item>
+      <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 510 Q&amp;A Hub</title>
       <link>https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
       <description>29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...</description>
     </item>
     <item>
-      <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 500 Q&amp;A Hub</title>
+      <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 510 Q&amp;A Hub</title>
       <link>https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
@@ -99,11 +106,11 @@
       <description>DataWeave 2.0 Reference &amp; Core Operators — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
-      <title>20 Production Scenario Questions &amp; Cross-Questions (S1-S20) — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>20 Production Scenario Questions &amp; Cross-Questions (S1-S20) — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-20-production-scenario-questions-cross-questions-s1-s20.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-20-production-scenario-questions-cross-questions-s1-s20.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>20 deep real-world production incident battlecards: SAP 500s, MQ duplicates, 10x traffic spikes, dual-write consistency, and 800ms DW bottlenecks.</description>
+      <description>20 Production Scenario Questions &amp; Cross-Questions (S1-S20) — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
       <title>2026 AI Agentforce, MCP &amp; Autonomous Agent Networks — MuleSoft Interview Q&amp;A (2026)</title>
@@ -120,11 +127,11 @@
       <description>MuleSoft AI capabilities, Model Context Protocol (MCP) tool hosting, Terraform for API Manager policies, and Snowflake Batch loaders.</description>
     </item>
     <item>
-      <title>2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 500 Q&amp;A Hub</title>
+      <title>Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 &amp; Retry Traps) — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>15 brand-new senior developer and architect interview Q&amp;As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 +...</description>
+      <description>Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 &amp; Retry Traps) — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
       <title>Advanced Enterprise Connectors (Snowflake, ServiceNow, Workday, Cosmos DB &amp; gRPC) — MuleSoft Interview Q&amp;A (2026)</title>
@@ -169,11 +176,11 @@
       <description>8-part client discovery framework, discovery questionnaire, workshop agenda, delivery delighters, and sign-off checklist.</description>
     </item>
     <item>
-      <title>AWS Integration Patterns (S3, SQS, DynamoDB) — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>AWS Integration Patterns (S3, SQS, DynamoDB) — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>AWS SigV4, S3 createObject, DynamoDB queries, SQS vs Anypoint MQ, and visibility timeout tuning.</description>
+      <description>AWS Integration Patterns (S3, SQS, DynamoDB) — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
       <title>B2B Integration, EDI (X12/EDIFACT) &amp; Partner Manager — MuleSoft Interview Q&amp;A (2026)</title>
@@ -267,25 +274,25 @@
       <description>Connected App setup, X.509 certificate generation, zero-downtime key rotation, and multi-environment setup.</description>
     </item>
     <item>
-      <title>ObjectStore Deep Dive (OSv2, TTL, Watermarking) — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>ObjectStore Deep Dive (OSv2, TTL, Watermarking) — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-objectstore-deep-dive-osv2-ttl-watermarking.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-objectstore-deep-dive-osv2-ttl-watermarking.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Object Store v2 in CloudHub, TTL expiration, watermarking for incremental syncs, and Cache scope comparison.</description>
+      <description>ObjectStore Deep Dive (OSv2, TTL, Watermarking) — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
-      <title>Platform Events &amp; Change Data Capture (CDC) — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>Platform Events &amp; Change Data Capture (CDC) — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-platform-events-change-data-capture-cdc.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-platform-events-change-data-capture-cdc.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Event replay channels, 72-hour retention, duplicate event deduplication, and CDC vs Platform Events.</description>
+      <description>Platform Events &amp; Change Data Capture (CDC) — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
-      <title>Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry.</description>
+      <description>Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
       <title>Production Best Practices &amp; Naming Standards — MuleSoft Interview Q&amp;A (2026)</title>
@@ -330,18 +337,18 @@
       <description>Real interview questions asked by Fortune 500 enterprises, banks, and major SI consultancies.</description>
     </item>
     <item>
-      <title>Salesforce Connector &amp; Bulk API 2.0 — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>Salesforce Connector &amp; Bulk API 2.0 — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-salesforce-connector-bulk-api-2-0.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-salesforce-connector-bulk-api-2-0.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>SOQL operations, Upsert with External IDs, Bulk API v2, and Salesforce governor limits handling.</description>
+      <description>Salesforce Connector &amp; Bulk API 2.0 — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
-      <title>SAP + Salesforce End-to-End Integration — MuleSoft Interview Q&amp;A (2026)</title>
+      <title>SAP + Salesforce End-to-End Integration — Interview Questions &amp; Scenarios (2026)</title>
       <link>https://niranjanpotter.github.io/topics/mulesoft-sap-salesforce-end-to-end-integration.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-sap-salesforce-end-to-end-integration.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Bidirectional sync, infinite loop prevention, SAP downtime resiliency, and dead-letter queues.</description>
+      <description>SAP + Salesforce End-to-End Integration — Interview Questions &amp; Scenarios (2026)</description>
     </item>
     <item>
       <title>Scatter-Gather Router Deep Dive — MuleSoft Interview Q&amp;A (2026)</title>

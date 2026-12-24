@@ -1,0 +1,535 @@
+﻿<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#090D16" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<title>DataWeave 2.0 Complete Standard Library Reference | MuleSoft 510 Q&amp;A Hub</title>
+<meta content="Every DataWeave 2.0 standard library module and function: dw::Core, Arrays, Objects, Strings, Dates, Periods, Binaries, Numbers, URL, Crypto, Runtime, dw::util::*, Custom Libraries &amp; Namespaces." name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+<link href="https://niranjanpotter.github.io/topics/dataweave-2-0-complete-standard-library-reference.html" rel="canonical"/>
+<meta content="DataWeave 2.0 Complete Standard Library Reference | MuleSoft 510 Q&amp;A Hub" property="og:title"/>
+<meta content="Every DataWeave 2.0 standard library module and function: dw::Core, Arrays, Objects, Strings, Dates, Periods, Binaries, Numbers, URL, Crypto, Runtime, dw::util::*, Custom Libraries &amp; Namespaces." property="og:description"/>
+<meta content="https://niranjanpotter.github.io/topics/dataweave-2-0-complete-standard-library-reference.html" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224e" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224e" name="twitter:image"/>
+<link href="../assets/css/article.css?v=20261224" rel="stylesheet"/>
+<link href="../assets/css/diagrams.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "dw::Core Hidden Gems: unzip, scan, find, replace, match, matches, contains, startsWith, isBlank", "acceptedAnswer": {"@type": "Answer", "text": "I use scan for all regex captures, find for index positions, match/matches for single validation checks, unzip to transpose pairs back into arrays, and isBlank instead of isEmpty whenever whitespace-only strings must count as empty."}}, {"@type": "Question", "name": "dw::Core I/O, Math & Object Helpers: read, write, readUrl, fail, abs, minBy, entriesOf, pow", "acceptedAnswer": {"@type": "Answer", "text": "I use read/write to convert embedded JSON/XML/CSV strings dynamically, readUrl for classpath lookup files, minBy/entriesOf for clean aggregation, abs/pow for math, and fail() to stop bad payloads early with explicit messages."}}, {"@type": "Question", "name": "dw::core::Arrays Complete Guide: join, leftJoin, outerJoin, partition, slice, drop, dropWhile, take, takeWhile", "acceptedAnswer": {"@type": "Answer", "text": "For correlating two arrays I use dw::core::Arrays join, leftJoin, or outerJoin instead of nested filter loops so performance stays linear. For slicing and splitting I reach for partition, slice, drop/dropWhile, and take/takeWhile."}}, {"@type": "Question", "name": "dw::core::Arrays Predicates & Lookups: every, some, indexOf, firstWith, indexWhere", "acceptedAnswer": {"@type": "Answer", "text": "Instead of building throwaway filtered arrays with sizeOf, I use dw::core::Arrays every and some for short-circuit validation, and indexOf, indexWhere, or firstWith to grab the exact matching item or index in one pass."}}, {"@type": "Question", "name": "dw::core::Objects Complete Guide: mergeWith, entrySet, keySet, valueSet, everyEntry, someEntry, takeWhile", "acceptedAnswer": {"@type": "Answer", "text": "When combining config objects I prefer mergeWith over ++ because ++ can produce duplicate keys while mergeWith cleanly overrides them. For object validation and inspection I use entrySet, keySet, valueSet, everyEntry, someEntry, and takeWhile."}}, {"@type": "Question", "name": "dw::core::Strings Complete Guide: pluralize, singularize, substringBy, leftPad, rightPad, reverse, repeat, remove, unwrap, wrapIfMissing, prependIfMissing, appendIfMissing & Validators", "acceptedAnswer": {"@type": "Answer", "text": "For fixed-width files and clean URLs I rely on dw::core::Strings — leftPad/rightPad, wrapIfMissing, prependIfMissing, appendIfMissing, unwrap, remove, repeat, reverse, pluralize/singularize, substringBy — plus validators like isDecimal, isAlphanumeric, and isWhitespace."}}, {"@type": "Question", "name": "dw::core::Dates & dw::core::Periods: atBeginningOfDay, daysBetween, monthsBetween, yearsBetween, period, localDateTime", "acceptedAnswer": {"@type": "Answer", "text": "For date math I use dw::core::Dates helpers like atBeginningOfDay, daysBetween, monthsBetween, yearsBetween, and localDateTime, paired with dw::core::Periods so calendar additions respect leap years and variable month lengths."}}, {"@type": "Question", "name": "dw::core::Binaries, dw::core::Numbers & dw::core::URL: fromBase64, toHex, fromHex, toRadix, fromRadix, encodeURI, decodeURI", "acceptedAnswer": {"@type": "Answer", "text": "I use dw::core::Binaries for Base64/Hex conversion (fromBase64, toHex, fromHex), dw::core::Numbers for toRadix/fromRadix conversions, and dw::core::URL encodeURI/decodeURI for safe HTTP URL handling without manual string hacks."}}, {"@type": "Question", "name": "dw::Crypto & dw::Runtime: MD5, SHA/HMAC, try, orElse, orElseTry, wait", "acceptedAnswer": {"@type": "Answer", "text": "I use dw::Crypto for MD5, SHA-256, and webhook HMAC signatures, and dw::Runtime try/orElse/orElseTry to handle risky coercions cleanly inside DataWeave without failing the whole payload. I avoid wait() on hot API paths because it blocks threads."}}, {"@type": "Question", "name": "dw::util::* Utilities & Custom Libraries: Timer, Coercions, Diff, Math, mask, update, path, Custom Modules & Namespaces", "acceptedAnswer": {"@type": "Answer", "text": "For enterprise polish I use dw::util::Values (mask, update, path), Coercions for safe parsing, Timer to benchmark scripts, Diff for change detection, and Math helpers. Shared DWL helpers go into a versioned Exchange custom library with namespace-safe imports."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DataWeave 2.0 Complete Standard Library Reference", "item": "https://niranjanpotter.github.io/topics/dataweave-2-0-complete-standard-library-reference.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DataWeave 2.0 Complete Standard Library Reference | MuleSoft 510 Q&A Hub", "description": "Every DataWeave 2.0 standard library module and function: dw::Core, Arrays, Objects, Strings, Dates, Periods, Binaries, Numbers, URL, Crypto, Runtime, dw::util::*, Custom Libraries & Namespaces.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-12-24T00:00:00+00:00", "dateModified": "2026-12-24T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/dataweave-2-0-complete-standard-library-reference.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224e"}</script>
+</head>
+<body class="dark-theme">
+<header class="navbar">
+<div class="nav-container">
+<a class="brand" href="../index.html">
+<span class="brand-logo">⚡</span>
+<span class="brand-text">MuleSoft Hub</span>
+<span class="badge-edition">2026 EDITION</span>
+</a>
+<div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
+<a class="btn btn-outline" href="../index.html">← All 54 Modules</a>
+<a class="btn btn-outline" href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">📝 69 Setup Guides ↗</a>
+</div>
+</div>
+</header>
+<div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
+<nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
+<a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
+      <span>DataWeave 2.0 Masterclass</span> &gt;
+      <span style="color: var(--text-main);">DataWeave 2.0 Complete Standard Library Reference</span>
+</nav>
+<header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+<span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">DataWeave 2.0 Masterclass · Developer / Senior / Architect</span>
+<h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">DataWeave 2.0 Complete Standard Library Reference</h1>
+<p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">Every DataWeave 2.0 standard library module and function: dw::Core, Arrays, Objects, Strings, Dates, Periods, Binaries, Numbers, URL, Crypto, Runtime, dw::util::*, Custom Libraries &amp; Namespaces.</p>
+</header>
+<main>
+<section aria-labelledby="mod-aaa-title" class="blog-article" data-category="DataWeave 2.0 Masterclass" data-role="Developer / Senior / Architect" id="mod-aaa">
+<div class="article-header">
+<div class="article-meta">
+<span class="badge badge-lead">Module AAA</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR / ARCHITECT]</span>
+<span class="badge badge-primary">DataWeave 2.0 Masterclass</span>
+<span>⏱️ 20 min read</span>
+<span>💻 10 Complete Stdlib Guides</span>
+</div>
+<h2 class="article-title" id="mod-aaa-title">📚 DataWeave 2.0 Complete Standard Library Reference (All Modules &amp; Functions)</h2>
+<p class="article-excerpt">Every remaining standard library function in DataWeave 2.0 — dw::Core, Arrays, Objects, Strings, Dates, Periods, Binaries, Numbers, URL, Crypto, Runtime, dw::util::* (Values, Timer, Coercions, Diff, Math), Custom Libraries &amp; XML Namespaces — with runnable snippets, gotchas, and 30-second AI-ready pitches.</p>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q1">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q1</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::Core Hidden Gems: unzip, scan, find, replace, match, matches, contains, startsWith, isBlank</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Beyond <code>map</code>/<code>filter</code>/<code>reduce</code>, interviewers frequently test <code>dw::Core</code> string, regex, and tuple helpers:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+---
+{
+  unzipped: unzip([[1, "a"], [2, "b"]]),            // [[1,2],["a","b"]]
+  scanned:  "INV-101, INV-202" scan /INV-\d+/,     // [["INV-101"],["INV-202"]]
+  found:    "abc123def" find /\d+/,                // [[3,6]] (index ranges)
+  replaced: "a-b-c" replace "-" with "_",          // "a_b_c"
+  matched:  "ord_42" match /ord_(\d+)/,           // ["ord_42","42"]
+  isValid:  "user@co.com" matches /.+@.+\..+/,    // true
+  hasWord:  "Mule 4.9 LTS" contains "4.9",         // true
+  prefixOk: "Bearer xyz" startsWith "Bearer ",     // true
+  blankChk: isBlank("   ")                         // true (vs isEmpty("   ") == false)
+}</code></pre><p class="doc-p"><strong>Key trap:</strong> <code>isEmpty("   ")</code> returns <code>false</code> because spaces have length 3, whereas <code>isBlank("   ")</code> returns <code>true</code>.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I use scan for all regex captures, find for index positions, match/matches for single validation checks, unzip to transpose pairs back into arrays, and isBlank instead of isEmpty whenever whitespace-only strings must count as empty."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q2">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q2</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::Core I/O, Math &amp; Object Helpers: read, write, readUrl, fail, abs, minBy, entriesOf, pow</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">These core functions handle dynamic serialization, external file loading, defensive validation, and numeric/object aggregation:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var orders = [{id: 1, total: 50}, {id: 2, total: 15}]
+---
+{
+  parsed:    read('{"ok":true}', "application/json"),
+  asCsvStr:  write([{a: 1, b: 2}], "application/csv"),
+  lookupTbl: readUrl("classpath://config/codes.json", "application/json"),
+  absVal:    abs(-42),                               // 42
+  squared:   2 pow 8,                                // 256
+  cheapest:  orders minBy $.total,                   // {id: 2, total: 15}
+  entries:   entriesOf({env: "prod", tier: "gold"})  // [{key:"env",value:"prod"},...]
+  // Defensive check: if (isBlank(payload.id)) fail("Missing id") else payload.id
+}</code></pre><p class="doc-p"><strong>Note:</strong> Prefer <code>fail("message")</code> inside DataWeave guards so Mule raises a clean <code>MULE:EXPRESSION</code> with your exact reason instead of a cryptic null-pointer error downstream.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I use read/write to convert embedded JSON/XML/CSV strings dynamically, readUrl for classpath lookup files, minBy/entriesOf for clean aggregation, abs/pow for math, and fail() to stop bad payloads early with explicit messages."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q3">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q3</span>
+<span class="badge badge-senior">[SENIOR / LEAD]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::core::Arrays Complete Guide: join, leftJoin, outerJoin, partition, slice, drop, dropWhile, take, takeWhile</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p"><code>dw::core::Arrays</code> gives you SQL-style joins and windowing functions in pure functional DataWeave (O(n) indexed internally — much faster than nested <code>filter</code> loops):</p><pre class="code-block"><code>%dw 2.0
+import * from dw::core::Arrays
+output application/json
+var users  = [{id: 1, name: "Ava"}, {id: 2, name: "Ben"}]
+var orders = [{uid: 1, amt: 99}, {uid: 3, amt: 40}]
+var nums   = [1, 2, 3, 4, 5]
+---
+{
+  innerJ:    join(users, orders, (u) -&gt; u.id, (o) -&gt; o.uid),
+  leftJ:     leftJoin(users, orders, (u) -&gt; u.id, (o) -&gt; o.uid),
+  outerJ:    outerJoin(users, orders, (u) -&gt; u.id, (o) -&gt; o.uid),
+  splitEven: nums partition (n) -&gt; (n mod 2) == 0,  // {success:[2,4], failure:[1,3,5]}
+  midSlice:  slice(nums, 1, 4),                     // [2,3,4]
+  dropped:   nums drop 2,                           // [3,4,5]
+  dropLt3:   nums dropWhile ($ &lt; 3),                // [3,4,5]
+  taken:     nums take 2,                           // [1,2]
+  takeLt3:   nums takeWhile ($ &lt; 3)                 // [1,2]
+}</code></pre><p class="doc-p"><strong>Interview tip:</strong> Always mention <code>join</code> / <code>leftJoin</code> / <code>outerJoin</code> over nested <code>map + filter</code> — it avoids O(n × m) CPU spikes on large payloads.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"For correlating two arrays I use dw::core::Arrays join, leftJoin, or outerJoin instead of nested filter loops so performance stays linear. For slicing and splitting I reach for partition, slice, drop/dropWhile, and take/takeWhile."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q4">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q4</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::core::Arrays Predicates &amp; Lookups: every, some, indexOf, firstWith, indexWhere</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Use these short-circuiting functions to validate collections or locate the first matching record without scanning or building extra arrays:</p><pre class="code-block"><code>%dw 2.0
+import * from dw::core::Arrays
+output application/json
+var items = [{sku: "A", qty: 5}, {sku: "B", qty: 0}, {sku: "C", qty: 3}]
+---
+{
+  allInStock: items every ($.qty &gt; 0),          // false
+  anyOOS:     items some ($.qty == 0),          // true
+  idxOfVal:   ["x", "y", "z"] indexOf "y",      // 1 (-1 if missing)
+  firstOOS:   items firstWith ($.qty == 0),     // {sku:"B",qty:0}
+  whereOOS:   items indexWhere ($.qty == 0)     // 1
+}</code></pre><p class="doc-p"><code>every</code> and <code>some</code> stop immediately on the first decisive element, making them cleaner and faster than <code>sizeOf(arr filter ...)</code>.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Instead of building throwaway filtered arrays with sizeOf, I use dw::core::Arrays every and some for short-circuit validation, and indexOf, indexWhere, or firstWith to grab the exact matching item or index in one pass."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q5">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q5</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::core::Objects Complete Guide: mergeWith, entrySet, keySet, valueSet, everyEntry, someEntry, takeWhile</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p"><code>dw::core::Objects</code> lets you merge configs cleanly, inspect key/value sets, and validate every property of an object:</p><pre class="code-block"><code>%dw 2.0
+import * from dw::core::Objects
+output application/json
+var defaults = {timeout: 3000, retries: 3}
+var override = {retries: 5, env: "prod"}
+---
+{
+  merged:     defaults mergeWith override,                 // {timeout:3000,retries:5,env:"prod"}
+  entries:    entrySet(defaults),                          // [{key:"timeout",value:3000},...]
+  keys:       keySet(defaults),                            // ["timeout","retries"]
+  vals:       valueSet(defaults),                          // [3000,3]
+  allPos:     defaults everyEntry (v, k) -&gt; v &gt; 0,         // true
+  hasRetry:   defaults someEntry (v, k) -&gt; k == "retries", // true
+  headOnly:   defaults takeWhile (v, k) -&gt; v &gt; 100         // {timeout:3000}
+}</code></pre><p class="doc-p"><strong>Gotcha:</strong> <code>obj1 ++ obj2</code> keeps duplicate keys in Mule/DW objects, whereas <code>mergeWith</code> overwrites matching keys with the right-hand object cleanly.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"When combining config objects I prefer mergeWith over ++ because ++ can produce duplicate keys while mergeWith cleanly overrides them. For object validation and inspection I use entrySet, keySet, valueSet, everyEntry, someEntry, and takeWhile."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q6">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q6</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::core::Strings Complete Guide: pluralize, singularize, substringBy, leftPad, rightPad, reverse, repeat, remove, unwrap, wrapIfMissing, prependIfMissing, appendIfMissing &amp; Validators</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Fixed-width EDI/SAP formatting, URL normalization, and input validation all rely on <code>dw::core::Strings</code>:</p><pre class="code-block"><code>%dw 2.0
+import * from dw::core::Strings
+output application/json
+---
+{
+  pl:      pluralize("order"),                   // "orders"
+  sg:      singularize("invoices"),              // "invoice"
+  sub:     substringBy("a,b,c", $ == ","),       // ["a","b","c"]
+  lpad:    leftPad("42", 5, "0"),                // "00042"
+  rpad:    rightPad("HI", 5, "."),               // "HI..."
+  rev:     reverse("mule"),                      // "elum"
+  rep:     repeat("*", 4),                       // "****"
+  rem:     remove("Mule-4-LTS", "-"),            // "Mule4LTS"
+  unw:     unwrap("'hello'", "'"),              // "hello"
+  wrap:    wrapIfMissing("api", "/"),            // "/api/"
+  pre:     prependIfMissing("v1/orders", "/"),   // "/v1/orders"
+  app:     appendIfMissing("https://a.io", "/"), // "https://a.io/"
+  decOk:   isDecimal("12.34"),                   // true
+  alnumOk: isAlphanumeric("Mule4"),              // true
+  wsOnly:  isWhitespace(" \t\n")                 // true
+}</code></pre><p class="doc-p">In real projects, <code>leftPad</code>/<code>rightPad</code> power COBOL/EDI fixed-width files, while <code>prependIfMissing</code>/<code>appendIfMissing</code> stop double-slash URL bugs.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"For fixed-width files and clean URLs I rely on dw::core::Strings — leftPad/rightPad, wrapIfMissing, prependIfMissing, appendIfMissing, unwrap, remove, repeat, reverse, pluralize/singularize, substringBy — plus validators like isDecimal, isAlphanumeric, and isWhitespace."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q7">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q7</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::core::Dates &amp; dw::core::Periods: atBeginningOfDay, daysBetween, monthsBetween, yearsBetween, period, localDateTime</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">SLA calculations, billing cycles, and timezone-safe reporting use <code>dw::core::Dates</code> and <code>dw::core::Periods</code>:</p><pre class="code-block"><code>%dw 2.0
+import * from dw::core::Dates
+import * from dw::core::Periods
+output application/json
+var d1 = |2026-01-15|
+var d2 = |2027-02-20|
+---
+{
+  sod:       atBeginningOfDay(|2026-12-24T15:45:10Z|),
+  days:      daysBetween(d1, d2),
+  months:    monthsBetween(d1, d2),
+  years:     yearsBetween(d1, d2),
+  nextMonth: d1 + period({months: 1}),
+  localDt:   localDateTime({year: 2026, month: 12, day: 24, hour: 9, minutes: 30, seconds: 0})
+}</code></pre><p class="doc-p"><strong>Pro tip:</strong> Always use <code>dw::core::Periods</code> (<code>period({months: 1})</code>) for calendar math so month-end lengths (28/30/31 days) and leap years are handled accurately instead of hardcoding <code>P30D</code>.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"For date math I use dw::core::Dates helpers like atBeginningOfDay, daysBetween, monthsBetween, yearsBetween, and localDateTime, paired with dw::core::Periods so calendar additions respect leap years and variable month lengths."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="developer / senior" id="mod-aaa-q8">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q8</span>
+<span class="badge badge-senior">[SENIOR / LEAD]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::core::Binaries, dw::core::Numbers &amp; dw::core::URL: fromBase64, toHex, fromHex, toRadix, fromRadix, encodeURI, decodeURI</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Encoding attachments, checksums, radix conversions, and safe query URLs are built right into DataWeave 2.0:</p><pre class="code-block"><code>%dw 2.0
+import * from dw::core::Binaries
+import * from dw::core::Numbers
+import * from dw::core::URL
+output application/json
+---
+{
+  decoded:   fromBase64("TXVsZVNvZnQ=") as String,        // "MuleSoft"
+  hexEnc:    toHex("OK" as Binary),                       // "4F4B"
+  hexDec:    fromHex("4F4B") as String,                   // "OK"
+  toBinary:  toRadix(255, 2),                             // "11111111"
+  fromBin:   fromRadix("11111111", 2),                    // 255
+  encUrl:    encodeURI("https://api.io/q?name=A B&amp;x=1"),  // encodes space
+  decUrl:    decodeURI("https://api.io/q?name=A%20B")     // restores space
+}</code></pre><p class="doc-p">Use <code>encodeURIComponent</code> when encoding a single query parameter value (it escapes <code>&amp;</code> and <code>=</code>), and <code>encodeURI</code> when preserving full URL structure.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I use dw::core::Binaries for Base64/Hex conversion (fromBase64, toHex, fromHex), dw::core::Numbers for toRadix/fromRadix conversions, and dw::core::URL encodeURI/decodeURI for safe HTTP URL handling without manual string hacks."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="senior / architect" id="mod-aaa-q9">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q9</span>
+<span class="badge badge-architect">[SENIOR / ARCHITECT]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::Crypto &amp; dw::Runtime: MD5, SHA/HMAC, try, orElse, orElseTry, wait</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p"><code>dw::Crypto</code> handles hashing/webhook HMAC verification natively, while <code>dw::Runtime</code> gives functional error recovery inside a Transform Message component without wrapping the whole flow in Try scopes:</p><pre class="code-block"><code>%dw 2.0
+import MD5, hashWith, HMACBinary from dw::Crypto
+import try, orElse, orElseTry, wait from dw::Runtime
+output application/json
+---
+{
+  md5Hash:   MD5("order-123" as Binary),
+  sha256:    hashWith("order-123" as Binary, "SHA-256"),
+  sigHex:    HMACBinary("secret" as Binary, "body" as Binary, "HmacSHA256") as String,
+  safeParse: try(() -&gt; ("abc" as Number)) orElse 0,
+  chained:   try(() -&gt; payload.a as Number) orElseTry (() -&gt; payload.b as Number) orElse -1,
+  delayed:   wait(() -&gt; "done", 100)  // pauses 100ms (use sparingly — blocks thread!)
+}</code></pre><p class="doc-p"><strong>Production warning:</strong> Avoid <code>wait()</code> on high-throughput HTTP flows because it blocks the runtime thread. Use scheduler/Anypoint MQ delayed delivery instead.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I use dw::Crypto for MD5, SHA-256, and webhook HMAC signatures, and dw::Runtime try/orElse/orElseTry to handle risky coercions cleanly inside DataWeave without failing the whole payload. I avoid wait() on hot API paths because it blocks threads."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="faq-card" data-role="senior / architect" id="mod-aaa-q10">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q10</span>
+<span class="badge badge-architect">[SENIOR / ARCHITECT]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module AAA</span>
+</div>
+<h3 class="q-title">dw::util::* Utilities &amp; Custom Libraries: Timer, Coercions, Diff, Math, mask, update, path, Custom Modules &amp; Namespaces</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Model Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DataWeave Stdlib</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Senior architects stand out by knowing the <code>dw::util::*</code> toolkit and packaging reusable DataWeave logic as versioned Exchange libraries:</p><pre class="code-block"><code>%dw 2.0
+import * from dw::util::Values
+import duration from dw::util::Timer
+import toNumberOrNull from dw::util::Coercions
+import diff from dw::util::Diff
+import * from dw::util::Math
+output application/json
+---
+{
+  masked:    {ssn: "123-45-6789"} mask field("ssn") with "***",
+  updated:   {a: {b: 1}} update ["a", "b"] with ($ + 1),
+  pResult:   {a: {b: 9}} update path("a", "b") with ($ * 2),
+  coerced:   toNumberOrNull("not-a-num"),          // null (never throws)
+  timed:     duration(() -&gt; (1 to 1000) reduce ($ + $$)),
+  changed:   diff({a: 1, b: 2}, {a: 1, b: 3}),     // {matches:false, diffs:[...]}
+  rounded:   round(3.14159)
+}</code></pre><p class="doc-p"><strong>Custom Library &amp; Namespace Packaging:</strong> Place shared <code>.dwl</code> files under <code>src/main/dw/com/acme/Formatters.dwl</code> inside a Mule <strong>DataWeave Library</strong> project, publish it to <strong>Anypoint Exchange</strong> with Maven, add it to <code>pom.xml</code> with <code>&lt;classifier&gt;dw-library&lt;/classifier&gt;</code>, and import via <code>import * from com::acme::Formatters</code>. For XML tags/attributes, declare <code>ns soap http://schemas.xmlsoap.org/soap/envelope/</code> so you can access <code>payload.soap#Envelope</code> cleanly.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"For enterprise polish I use dw::util::Values (mask, update, path), Coercions for safe parsing, Timer to benchmark scripts, Diff for change detection, and Math helpers. Shared DWL helpers go into a versioned Exchange custom library with namespace-safe imports."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html">← Global Consulting Interview Questions (PWC</a><a class="btn btn-outline" href="mulesoft-real-company-interview-questions-deloitte-persistent-genpact-he.html">Real Company Interview Questions: Deloitte →</a></div>
+</main>
+<section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
+<h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
+<ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+<li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket" rel="noopener" target="_blank">📘 Push MuleSoft Code to Bitbucket (2026 API Tokens) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" rel="noopener" target="_blank">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mule-4-13-dataweave-2-13-jwt-jpms-upgrade-guide" rel="noopener" target="_blank">📘 Mule 4.13 &amp; DataWeave 2.13: Native JWT &amp; JPMS ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor" rel="noopener" target="_blank">🛠️ Offline JWT Decoder &amp; Security Auditor ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" rel="noopener" target="_blank">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li>
+</ul>
+</section>
+<section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
+<h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
+<ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+<li><a href="mulesoft-top-20-interview-traps-senior-corrections-t1-t20.html">Top 20 Interview Traps &amp; Senior Corrections (T1-T20)</a></li><li><a href="mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html">Global Consulting Interview Questions (PWC, Deloitte, Hexaware)</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
+</ul>
+</section>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+<p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">MuleSoft Engineering Blog</a></p>
+</footer>
+</div>
+<script>function toggleAnswerDrawer(btn){var card=btn.closest(".faq-card");if(!card)return;var drawer=card.querySelector(".answer-drawer");if(!drawer)return;var isOpen=drawer.classList.toggle("open");btn.setAttribute("aria-expanded",isOpen?"true":"false");drawer.style.maxHeight=isOpen?(drawer.scrollHeight+40)+"px":"";}</script>
+</body>
+</html>

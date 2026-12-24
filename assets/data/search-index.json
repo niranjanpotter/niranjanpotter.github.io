@@ -4498,5 +4498,95 @@
     "category": "Enterprise Architect Masterclass",
     "role": "Architect",
     "snippet": "✓ ANSWER Use a 4-step consulting structure: (1) Anchor on the business requirement (SLA, volume, compliance, team skills). (2) Compare 2–3 concrete options across Cost, Latency, Resiliency, Governance & Time-to-Market. (3) State your clear recommend"
+  },
+  {
+    "id": "mod-aaa-q1",
+    "tag": "Q1",
+    "title": "dw::Core Hidden Gems: unzip, scan, find, replace, match, matches, contains, startsWith, isBlank",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "I use scan for all regex captures, find for index positions, match/matches for single validation checks, unzip to transpose pairs back into arrays, and isBlank instead of isEmpty whenever whitespace-only strings must cou"
+  },
+  {
+    "id": "mod-aaa-q2",
+    "tag": "Q2",
+    "title": "dw::Core I/O, Math & Object Helpers: read, write, readUrl, fail, abs, minBy, entriesOf, pow",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "I use read/write to convert embedded JSON/XML/CSV strings dynamically, readUrl for classpath lookup files, minBy/entriesOf for clean aggregation, abs/pow for math, and fail() to stop bad payloads early with explicit mess"
+  },
+  {
+    "id": "mod-aaa-q3",
+    "tag": "Q3",
+    "title": "dw::core::Arrays Complete Guide: join, leftJoin, outerJoin, partition, slice, drop, dropWhile, take, takeWhile",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "For correlating two arrays I use dw::core::Arrays join, leftJoin, or outerJoin instead of nested filter loops so performance stays linear. For slicing and splitting I reach for partition, slice, drop/dropWhile, and take/"
+  },
+  {
+    "id": "mod-aaa-q4",
+    "tag": "Q4",
+    "title": "dw::core::Arrays Predicates & Lookups: every, some, indexOf, firstWith, indexWhere",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "Instead of building throwaway filtered arrays with sizeOf, I use dw::core::Arrays every and some for short-circuit validation, and indexOf, indexWhere, or firstWith to grab the exact matching item or index in one pass."
+  },
+  {
+    "id": "mod-aaa-q5",
+    "tag": "Q5",
+    "title": "dw::core::Objects Complete Guide: mergeWith, entrySet, keySet, valueSet, everyEntry, someEntry, takeWhile",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "When combining config objects I prefer mergeWith over ++ because ++ can produce duplicate keys while mergeWith cleanly overrides them. For object validation and inspection I use entrySet, keySet, valueSet, everyEntry, so"
+  },
+  {
+    "id": "mod-aaa-q6",
+    "tag": "Q6",
+    "title": "dw::core::Strings Complete Guide: pluralize, singularize, substringBy, leftPad, rightPad, reverse, repeat, remove, unwrap, wrapIfMissing, prependIfMissing, appendIfMissing & Validators",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "For fixed-width files and clean URLs I rely on dw::core::Strings — leftPad/rightPad, wrapIfMissing, prependIfMissing, appendIfMissing, unwrap, remove, repeat, reverse, pluralize/singularize, substringBy — plus validators"
+  },
+  {
+    "id": "mod-aaa-q7",
+    "tag": "Q7",
+    "title": "dw::core::Dates & dw::core::Periods: atBeginningOfDay, daysBetween, monthsBetween, yearsBetween, period, localDateTime",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "For date math I use dw::core::Dates helpers like atBeginningOfDay, daysBetween, monthsBetween, yearsBetween, and localDateTime, paired with dw::core::Periods so calendar additions respect leap years and variable month le"
+  },
+  {
+    "id": "mod-aaa-q8",
+    "tag": "Q8",
+    "title": "dw::core::Binaries, dw::core::Numbers & dw::core::URL: fromBase64, toHex, fromHex, toRadix, fromRadix, encodeURI, decodeURI",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "I use dw::core::Binaries for Base64/Hex conversion (fromBase64, toHex, fromHex), dw::core::Numbers for toRadix/fromRadix conversions, and dw::core::URL encodeURI/decodeURI for safe HTTP URL handling without manual string"
+  },
+  {
+    "id": "mod-aaa-q9",
+    "tag": "Q9",
+    "title": "dw::Crypto & dw::Runtime: MD5, SHA/HMAC, try, orElse, orElseTry, wait",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "senior / architect",
+    "snippet": "I use dw::Crypto for MD5, SHA-256, and webhook HMAC signatures, and dw::Runtime try/orElse/orElseTry to handle risky coercions cleanly inside DataWeave without failing the whole payload. I avoid wait() on hot API paths b"
+  },
+  {
+    "id": "mod-aaa-q10",
+    "tag": "Q10",
+    "title": "dw::util::* Utilities & Custom Libraries: Timer, Coercions, Diff, Math, mask, update, path, Custom Modules & Namespaces",
+    "modTitle": "DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "senior / architect",
+    "snippet": "For enterprise polish I use dw::util::Values (mask, update, path), Coercions for safe parsing, Timer to benchmark scripts, Diff for change detection, and Math helpers. Shared DWL helpers go into a versioned Exchange cust"
   }
 ]
