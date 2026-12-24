@@ -1,63 +1,61 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
-  <title>Platform Operations, Terraform &amp; OpenTelemetry Dir | MuleSoft Q&amp;A</title>
-  <meta name="description" content="Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry.">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html">
-  <meta property="og:title" content="Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — MuleSoft Interview Q&amp;A (2026)">
-  <meta property="og:description" content="Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry.">
-  <meta property="og:url" content="https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
-  <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/css/diagrams.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Platform Operations, Terraform & OpenTelemetry Direct Telemetry", "item": "https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Platform Operations, Terraform & OpenTelemetry Direct Telemetry — MuleSoft Interview Questions & Scenarios (2026)", "description": "Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform & OpenTelemetry Direct Telemetry.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d"}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#090D16" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<title>Platform Operations, Terraform &amp; OpenTelemetry Dir | MuleSoft Q&amp;A</title>
+<meta content="Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry." name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+<link href="https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html" rel="canonical"/>
+<meta content="Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — MuleSoft Interview Q&amp;A (2026)" property="og:title"/>
+<meta content="Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry." property="og:description"/>
+<meta content="https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d" name="twitter:image"/>
+<link href="../assets/css/article.css" rel="stylesheet"/>
+<link href="../assets/css/diagrams.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Platform Operations, Terraform & OpenTelemetry Direct Telemetry", "item": "https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Platform Operations, Terraform & OpenTelemetry Direct Telemetry — MuleSoft Interview Questions & Scenarios (2026)", "description": "Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform & OpenTelemetry Direct Telemetry.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/mulesoft-platform-operations-terraform-opentelemetry-direct-telemetry.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d"}</script>
 </head>
 <body class="dark-theme">
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="../index.html" class="brand">
-        <span class="brand-logo">⚡</span>
-        <span class="brand-text">MuleSoft Hub</span>
-        <span class="badge-edition">2026 EDITION</span>
-      </a>
-      <div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="../index.html" class="btn btn-outline">← All 53 Modules</a>
-        <a href="https://mulesoft.niranjanpotter.dpdns.org/" class="btn btn-outline" target="_blank" rel="noopener">📝 69 Setup Guides ↗</a>
-      </div>
-    </div>
-  </header>
-
-  <div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
-    <nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
-      <a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
+<header class="navbar">
+<div class="nav-container">
+<a class="brand" href="../index.html">
+<span class="brand-logo">⚡</span>
+<span class="brand-text">MuleSoft Hub</span>
+<span class="badge-edition">2026 EDITION</span>
+</a>
+<div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
+<a class="btn btn-outline" href="../index.html">← All 53 Modules</a>
+<a class="btn btn-outline" href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">📝 69 Setup Guides ↗</a>
+</div>
+</div>
+</header>
+<div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
+<nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
+<a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
       <span>Deployment &amp; CloudHub 2.0</span> &gt;
       <span style="color: var(--text-main);">Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry</span>
-    </nav>
-
-    <header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
-      <span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">Deployment &amp; CloudHub 2.0 · Lead / Architect</span>
-      <h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — Interview Questions &amp; Scenarios (2026)</h1>
-      <p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry.</p>
-    </header>
-
-    <main>
-      <section aria-labelledby="mod-ll-title" class="blog-article" data-category="Deployment &amp; CloudHub 2.0" data-role="Lead / Architect" id="mod-ll">
+</nav>
+<header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+<span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">Deployment &amp; CloudHub 2.0 · Lead / Architect</span>
+<h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry — Interview Questions &amp; Scenarios (2026)</h1>
+<p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">Scenario-based MuleSoft interview questions and architecture deep dive for Platform Operations, Terraform &amp; OpenTelemetry Direct Telemetry.</p>
+</header>
+<main>
+<section aria-labelledby="mod-ll-title" class="blog-article" data-category="Deployment &amp; CloudHub 2.0" data-role="Lead / Architect" id="mod-ll">
 <div class="article-header">
 <div class="article-meta">
 <span class="module-badge">MODULE LL</span>
@@ -122,33 +120,30 @@
 <div class="answer-badge-tag"><span class="badge badge-success">✓ ANSWER</span></div>
 <div class="answer-section">
 <div class="ans-badge ans-badge-script">🎯 HOW TO ANSWER (VERBAL SCRIPT)</div>
-<p><em>"Historically, streaming traces and metrics from Mule applications to third-party APM tools like Dynatrace, Datadog, or New Relic required installing heavy Java agents (e.g., `-javaagent` in wrapper.conf) or deploying local collector sidecars in Runtime Fabric. In the 2026 runtime standards, MuleSoft supports native OpenTelemetry (OTel) Direct Exporting. The Mule runtime engine instruments Project Reactor execution directly, creating standardized W3C Trace Context spans for every HTTP listener, flow-ref, scatter-gather route, and connector call. It streams these traces via non-blocking OTLP (OpenTelemetry Protocol) over gRPC directly to enterprise collectors, providing distributed tracing across polyglot microservices without CPU overhead or proprietary vendor lock-in."</em></p>
+<p><em>"Historically, streaming traces and metrics from Mule applications to third-party APM tools like Dynatrace, Datadog, or New Relic required installing heavy Java agents (e.g., <code>-javaagent</code> in wrapper.conf) or deploying local collector sidecars in Runtime Fabric. In the 2026 runtime standards, MuleSoft supports native OpenTelemetry (OTel) Direct Exporting. The Mule runtime engine instruments Project Reactor execution directly, creating standardized W3C Trace Context spans for every HTTP listener, flow-ref, scatter-gather route, and connector call. It streams these traces via non-blocking OTLP (OpenTelemetry Protocol) over gRPC directly to enterprise collectors, providing distributed tracing across polyglot microservices without CPU overhead or proprietary vendor lock-in."</em></p>
 </div>
 </div>
 </div>
 </div>
 </div>
 </section>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-b2b-integration-edi-x12-edifact-partner-manager.html">← B2B Integration, EDI (X12/EDIFACT) &amp; Partn</a><a class="btn btn-outline" href="mulesoft-advanced-enterprise-connectors-snowflake-servicenow-workday-cos.html">Advanced Enterprise Connectors (Snowflake, →</a></div>
-    </main>
-
-    <section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
-      <h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
-        <li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration" target="_blank" rel="noopener">📘 Connect MuleSoft with Splunk (All 8 Ways &amp; HEC) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket" target="_blank" rel="noopener">📘 Push MuleSoft Code to Bitbucket (2026 API Tokens) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/cloudhub-dlb-tls-502-maven-4-10-4-cicd-fixes" target="_blank" rel="noopener">📘 Fix CloudHub DLB 502 TLS Errors &amp; Maven Builds ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/muleguard" target="_blank" rel="noopener">🛠️ MuleGuard Static Quality &amp; Security Rules ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" target="_blank" rel="noopener">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li>
-      </ul>
-    </section>
-
-    <section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
-      <h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
-      <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
-        <li><a href="cloudhub-1-0-vs-2-0-technical-lead-topics.html">CloudHub 1.0 vs 2.0 &amp; Technical Lead Topics</a></li><li><a href="cloudhub-infrastructure-topology-deep-dive.html">CloudHub &amp; Infrastructure Topology Deep Dive</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
-      </ul>
-    </section>
-
-    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
-      <p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener">MuleSoft Engineering Blog</a></p>
-    </footer>
-  </div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-b2b-integration-edi-x12-edifact-partner-manager.html">← B2B Integration, EDI (X12/EDIFACT) &amp; Partn</a><a class="btn btn-outline" href="mulesoft-advanced-enterprise-connectors-snowflake-servicenow-workday-cos.html">Advanced Enterprise Connectors (Snowflake, →</a></div>
+</main>
+<section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
+<h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
+<ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+<li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration" rel="noopener" target="_blank">📘 Connect MuleSoft with Splunk (All 8 Ways &amp; HEC) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket" rel="noopener" target="_blank">📘 Push MuleSoft Code to Bitbucket (2026 API Tokens) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/cloudhub-dlb-tls-502-maven-4-10-4-cicd-fixes" rel="noopener" target="_blank">📘 Fix CloudHub DLB 502 TLS Errors &amp; Maven Builds ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/muleguard" rel="noopener" target="_blank">🛠️ MuleGuard Static Quality &amp; Security Rules ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" rel="noopener" target="_blank">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li>
+</ul>
+</section>
+<section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
+<h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
+<ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+<li><a href="cloudhub-1-0-vs-2-0-technical-lead-topics.html">CloudHub 1.0 vs 2.0 &amp; Technical Lead Topics</a></li><li><a href="cloudhub-infrastructure-topology-deep-dive.html">CloudHub &amp; Infrastructure Topology Deep Dive</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
+</ul>
+</section>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+<p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">MuleSoft Engineering Blog</a></p>
+</footer>
+</div>
 </body>
 </html>

@@ -1,63 +1,61 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
-  <title>CloudHub, ObjectStore, RAML &amp; DataWeave Live Codin | MuleSoft Q&amp;A</title>
-  <meta name="description" content="High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html">
-  <meta property="og:title" content="CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026) — MuleSoft Interview Q&amp;A (2026)">
-  <meta property="og:description" content="High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions">
-  <meta property="og:url" content="https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
-  <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/css/diagrams.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)", "item": "https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026) — MuleSoft Interview Questions & Scenarios (2026)", "description": "High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions (pluck, zip, key removal, log, splitBy, null coalescing).", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d"}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#090D16" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<title>CloudHub, ObjectStore, RAML &amp; DataWeave Live Codin | MuleSoft Q&amp;A</title>
+<meta content="High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions" name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+<link href="https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html" rel="canonical"/>
+<meta content="CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026) — MuleSoft Interview Q&amp;A (2026)" property="og:title"/>
+<meta content="High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions" property="og:description"/>
+<meta content="https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d" name="twitter:image"/>
+<link href="../assets/css/article.css" rel="stylesheet"/>
+<link href="../assets/css/diagrams.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026)", "item": "https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CloudHub, ObjectStore, RAML & DataWeave Live Coding Q&A (2026) — MuleSoft Interview Questions & Scenarios (2026)", "description": "High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions (pluck, zip, key removal, log, splitBy, null coalescing).", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/cloudhub-objectstore-raml-dataweave-live-coding-q-a-2026.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d"}</script>
 </head>
 <body class="dark-theme">
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="../index.html" class="brand">
-        <span class="brand-logo">⚡</span>
-        <span class="brand-text">MuleSoft Hub</span>
-        <span class="badge-edition">2026 EDITION</span>
-      </a>
-      <div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="../index.html" class="btn btn-outline">← All 53 Modules</a>
-        <a href="https://mulesoft.niranjanpotter.dpdns.org/" class="btn btn-outline" target="_blank" rel="noopener">📝 69 Setup Guides ↗</a>
-      </div>
-    </div>
-  </header>
-
-  <div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
-    <nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
-      <a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
+<header class="navbar">
+<div class="nav-container">
+<a class="brand" href="../index.html">
+<span class="brand-logo">⚡</span>
+<span class="brand-text">MuleSoft Hub</span>
+<span class="badge-edition">2026 EDITION</span>
+</a>
+<div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
+<a class="btn btn-outline" href="../index.html">← All 53 Modules</a>
+<a class="btn btn-outline" href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">📝 69 Setup Guides ↗</a>
+</div>
+</div>
+</header>
+<div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
+<nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
+<a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
       <span>CloudHub, RAML &amp; DataWeave Coding</span> &gt;
       <span style="color: var(--text-main);">CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026)</span>
-    </nav>
-
-    <header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
-      <span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">CloudHub, RAML &amp; DataWeave Coding · Developer / Senior Developer</span>
-      <h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026) — Interview Questions &amp; Scenarios (2026)</h1>
-      <p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions (pluck, zip, key removal, log, splitBy, null coalescing).</p>
-    </header>
-
-    <main>
-      <section aria-labelledby="mod-uu-title" class="blog-article" data-category="CloudHub, RAML &amp; DataWeave Coding" data-role="Developer / Senior Developer" id="mod-uu">
+</nav>
+<header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+<span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">CloudHub, RAML &amp; DataWeave Coding · Developer / Senior Developer</span>
+<h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">CloudHub, ObjectStore, RAML &amp; DataWeave Live Coding Q&amp;A (2026) — Interview Questions &amp; Scenarios (2026)</h1>
+<p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">High-frequency CloudHub operations, ObjectStore TTL/failover quizzes, Exchange lifecycle traps, modular RAML examples, and live DataWeave 2.0 coding questions (pluck, zip, key removal, log, splitBy, null coalescing).</p>
+</header>
+<main>
+<section aria-labelledby="mod-uu-title" class="blog-article" data-category="CloudHub, RAML &amp; DataWeave Coding" data-role="Developer / Senior Developer" id="mod-uu">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-lead">Module UU</span>
@@ -495,7 +493,7 @@ get:
 <div class="callout callout-danger">
 <div class="callout-header"><span class="callout-icon">⚠️</span><strong>Interviewer Cross-Question &amp; Deep-Dive</strong></div>
 <div class="callout-body">
-<p>Q: What is the difference between a RAML Trait and a Resource Type? A: A Trait applies to a single HTTP method (e.g., queryParams, common error headers via `is:`), whereas a Resource Type defines reusable patterns across an entire resource and its methods (via `type:`).</p>
+<p>Q: What is the difference between a RAML Trait and a Resource Type? A: A Trait applies to a single HTTP method (e.g., queryParams, common error headers via <code>is:</code>), whereas a Resource Type defines reusable patterns across an entire resource and its methods (via <code>type:</code>).</p>
 </div>
 </div>
 </div>
@@ -653,26 +651,23 @@ output application/json
 </div>
 </div>
 </section>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-real-company-interview-questions-deloitte-persistent-genpact-he.html">← Real Company Interview Questions: Deloitte</a></div>
-    </main>
-
-    <section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
-      <h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
-        <li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration" target="_blank" rel="noopener">📘 Connect MuleSoft with Splunk (All 8 Ways &amp; HEC) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" target="_blank" rel="noopener">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/cloudhub-dlb-tls-502-maven-4-10-4-cicd-fixes" target="_blank" rel="noopener">📘 Fix CloudHub DLB 502 TLS Errors &amp; Maven Builds ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" target="_blank" rel="noopener">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking" target="_blank" rel="noopener">🛠️ Offline PII Log Scrubber (DW Masking) ↗</a></li>
-      </ul>
-    </section>
-
-    <section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
-      <h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
-      <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
-        <li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li><li><a href="mulesoft-oauth-2-0-jwt-bearer-token-flow.html">OAuth 2.0 &amp; JWT Bearer Token Flow</a></li><li><a href="mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html">AWS Integration Patterns (S3, SQS, DynamoDB)</a></li>
-      </ul>
-    </section>
-
-    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
-      <p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener">MuleSoft Engineering Blog</a></p>
-    </footer>
-  </div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-real-company-interview-questions-deloitte-persistent-genpact-he.html">← Real Company Interview Questions: Deloitte</a></div>
+</main>
+<section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
+<h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
+<ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+<li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-splunk-integration" rel="noopener" target="_blank">📘 Connect MuleSoft with Splunk (All 8 Ways &amp; HEC) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" rel="noopener" target="_blank">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/cloudhub-dlb-tls-502-maven-4-10-4-cicd-fixes" rel="noopener" target="_blank">📘 Fix CloudHub DLB 502 TLS Errors &amp; Maven Builds ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" rel="noopener" target="_blank">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/offline-pii-log-scrubber-dataweave-masking" rel="noopener" target="_blank">🛠️ Offline PII Log Scrubber (DW Masking) ↗</a></li>
+</ul>
+</section>
+<section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
+<h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
+<ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+<li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li><li><a href="mulesoft-oauth-2-0-jwt-bearer-token-flow.html">OAuth 2.0 &amp; JWT Bearer Token Flow</a></li><li><a href="mulesoft-aws-integration-patterns-s3-sqs-dynamodb.html">AWS Integration Patterns (S3, SQS, DynamoDB)</a></li>
+</ul>
+</section>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+<p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">MuleSoft Engineering Blog</a></p>
+</footer>
+</div>
 </body>
 </html>
