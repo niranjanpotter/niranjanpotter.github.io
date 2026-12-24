@@ -1532,11 +1532,10 @@ function handleSearchInput(e) {
     return;
   }
 
+  const tokens = query.split(/\s+/).filter(Boolean);
   const matches = (typeof SEARCH_INDEX !== 'undefined' ? SEARCH_INDEX : []).filter(item => {
-    return item.title.toLowerCase().includes(query) ||
-           item.tag.toLowerCase().includes(query) ||
-           item.category.toLowerCase().includes(query) ||
-           item.snippet.toLowerCase().includes(query);
+    const hay = `${item.title || ''} ${item.modTitle || ''} ${item.tag || ''} ${item.category || ''} ${item.snippet || ''}`.toLowerCase();
+    return tokens.every(tok => hay.includes(tok));
   }).slice(0, 15);
 
   if (matches.length === 0) {
@@ -4386,7 +4385,7 @@ if (typeof window !== 'undefined') {
 
   function getTotalQas() {
     var cards = document.querySelectorAll('.faq-card').length;
-    return Math.max(cards, 485);
+    return Math.max(cards, 500);
   }
 
   function loadDoneSet() {

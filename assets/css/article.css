@@ -1,5 +1,3 @@
-@import url('fonts.css');
-
 /* MuleSoft Hub - Article & Guide Stylesheet (2026 Edition) */
 
 :root {
@@ -56,7 +54,7 @@ body.light-theme {
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
+  :root:not([data-theme="dark"]) body:not(.dark-theme) {
     --bg-page: #f8fafc;
     --bg-surface: #ffffff;
     --bg-card: #ffffff;

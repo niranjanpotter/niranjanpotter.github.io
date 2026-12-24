@@ -1,63 +1,61 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+
+<html data-theme="dark" lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
-  <title>2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 500 Q&amp;A Hub</title>
-  <meta name="description" content="15 brand-new senior developer and architect interview Q&amp;As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 +...">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html">
-  <meta property="og:title" content="2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 500 Q&amp;A Hub">
-  <meta property="og:description" content="15 brand-new senior developer and architect interview Q&amp;As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 +...">
-  <meta property="og:url" content="https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d">
-  <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/css/diagrams.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Salesforce is retiring Connected Apps and the OAuth Username-Password flow on 20 Feb 2027 — how do you migrate production MuleSoft Salesforce Connector apps to External Client Apps?", "acceptedAnswer": {"@type": "Answer", "text": "Because Salesforce retires the OAuth Username-Password flow on February 20, 2027 and moves to External Client Apps, I audit Login History and Connected Apps OAuth Usage first, provision a least-privilege API-only integration user on an External Client App, switch our MuleSoft Salesforce Connector to Client Credentials or JWT Bearer, and roll out via Sandbox with invalid_grant alerting."}}, {"@type": "Question", "name": "When migrating MuleSoft to a Salesforce External Client App, do you choose OAuth Client Credentials or JWT Bearer, and how do you prevent 30-day idle refresh token failures?", "acceptedAnswer": {"@type": "Answer", "text": "For headless Mule-to-Salesforce APIs I default to OAuth Client Credentials on an External Client App with a dedicated Run-As integration user, and choose JWT Bearer when InfoSec mandates certificate-based auth or multi-user impersonation. Both flows mint fresh access tokens on demand without refresh tokens, so monthly batch jobs never break from the 30-day idle refresh token expiry."}}, {"@type": "Question", "name": "Mule 4.6 LTS Extended Support ends 6 Feb 2027 — what breaks when upgrading Mule 4.6 (Java 8) to Mule 4.9 LTS (Java 17), and how do you plan a zero-downtime upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "Upgrading from Mule 4.6 on Java 8 to Mule 4.9 LTS on Java 17 before the February 6, 2027 end-of-support cutoff comes down to four checks: eliminating illegal JDK reflection blocked by JPMS, adding explicit JAXB/Jakarta dependencies where needed, bumping connectors and Mule Maven Plugin in our Parent POM, and validating MUnit 3.x suites before rolling out zero-downtime on CloudHub 2.0."}}, {"@type": "Question", "name": "How does MuleSoft govern non-Mule APIs on AWS API Gateway, Apigee, or Azure APIM using Omni Gateway 1.15.0 and Open Policies?", "acceptedAnswer": {"@type": "Answer", "text": "With Omni Gateway 1.15.0 and MuleSoft Open Policies for AWS API Gateway, we don't force non-Mule traffic to hairpin through CloudHub. Instead, we catalog AWS, Azure, and Mule APIs in Anypoint Exchange and push standardized security and OAS 3.2 schema validation policies directly from API Manager to each gateway."}}, {"@type": "Question", "name": "How do you expose existing Mule 4 APIs as governed MCP tools via MCP Bridge (OAS 3.2) and discover M365 Copilot, ServiceNow, and Informatica CDGC agents in Anypoint Exchange?", "acceptedAnswer": {"@type": "Answer", "text": "Instead of building custom AI glue code, we use MuleSoft MCP Bridge with OAS 3.2 to turn existing governed Mule 4 APIs into typed MCP tools, and use Anypoint Exchange Scanners to discover and govern M365 Copilot, ServiceNow, and Informatica CDGC agents behind Omni Gateway and Agent Broker."}}, {"@type": "Question", "name": "How do you integrate MuleSoft IDP into Mule 4 flows to extract unstructured data from PDFs and messy Excel (.xlsx) spreadsheets with human-in-the-loop review?", "acceptedAnswer": {"@type": "Answer", "text": "We publish an IDP Document Action—which now handles both PDFs and unstructured .xlsx Excel files natively—submit documents asynchronously from Mule 4, enforce a 90% confidence threshold so low-confidence fields trigger Human-in-the-Loop review, and push verified JSON straight into SAP or Salesforce."}}, {"@type": "Question", "name": "How do you build a production GenAI + Hybrid RAG pipeline in Mule 4 while preventing PII leaks, hallucinations, and runaway LLM token costs?", "acceptedAnswer": {"@type": "Answer", "text": "In production RAG, MuleSoft is the trust boundary: we scrub PII before calling any LLM, combine Vector DB semantic chunks with live System API facts to stop hallucinations, version prompts externally, and add semantic caching plus per-client token quotas to control LLM spend."}}, {"@type": "Question", "name": "Why is Salesforce Pub/Sub API (gRPC + Avro) replacing legacy CometD/Bayeux for Platform Events & CDC in MuleSoft, and how do you guarantee zero lost events?", "acceptedAnswer": {"@type": "Answer", "text": "Salesforce Pub/Sub API uses HTTP/2 gRPC and Avro with pull-based flow control, eliminating CometD long-polling drops and OOM bursts. To guarantee zero lost events, I persist the Replay ID in Object Store v2 only after downstream commit succeeds and deduplicate replays with eventUuid."}}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps)", "item": "https://niranjanpotter.github.io/topics/mulesoft-late-2026-scenarios-mule-4-13-dw-util-jwt-tls-502-retry-traps.html"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 & Retry Traps) — MuleSoft Interview Questions & Scenarios (2026)", "description": "Fresh Oct–Nov 2026 scenarios: Until Successful non-retriable 4xx traps, STREAM_MAXIMUM_SIZE_EXCEEDED, DataWeave 2.13 native JWT & JDK 17 JPMS fixes, Oct 31 TLS 502 errors, Maven 4.10.4, Omni Gateway 1.15 & Agent Fabric A2A bridges.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/mulesoft-late-2026-scenarios-mule-4-13-dw-util-jwt-tls-502-retry-traps.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d"}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#090D16" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<title>2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 500 Q&amp;A Hub</title>
+<meta content="15 brand-new senior developer and architect interview Q&amp;As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 +..." name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+<link href="https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html" rel="canonical"/>
+<meta content="2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As | MuleSoft 500 Q&amp;A Hub" property="og:title"/>
+<meta content="15 brand-new senior developer and architect interview Q&amp;As covering the Feb 2027 Salesforce Connected Apps and Mule 4.6 EOS cutoffs, Omni Gateway 1.15.0 +..." property="og:description"/>
+<meta content="https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d" name="twitter:image"/>
+<link href="../assets/css/article.css" rel="stylesheet"/>
+<link href="../assets/css/diagrams.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Salesforce is retiring Connected Apps and the OAuth Username-Password flow on 20 Feb 2027 — how do you migrate production MuleSoft Salesforce Connector apps to External Client Apps?", "acceptedAnswer": {"@type": "Answer", "text": "Because Salesforce retires the OAuth Username-Password flow on February 20, 2027 and moves to External Client Apps, I audit Login History and Connected Apps OAuth Usage first, provision a least-privilege API-only integration user on an External Client App, switch our MuleSoft Salesforce Connector to Client Credentials or JWT Bearer, and roll out via Sandbox with invalid_grant alerting."}}, {"@type": "Question", "name": "When migrating MuleSoft to a Salesforce External Client App, do you choose OAuth Client Credentials or JWT Bearer, and how do you prevent 30-day idle refresh token failures?", "acceptedAnswer": {"@type": "Answer", "text": "For headless Mule-to-Salesforce APIs I default to OAuth Client Credentials on an External Client App with a dedicated Run-As integration user, and choose JWT Bearer when InfoSec mandates certificate-based auth or multi-user impersonation. Both flows mint fresh access tokens on demand without refresh tokens, so monthly batch jobs never break from the 30-day idle refresh token expiry."}}, {"@type": "Question", "name": "Mule 4.6 LTS Extended Support ends 6 Feb 2027 — what breaks when upgrading Mule 4.6 (Java 8) to Mule 4.9 LTS (Java 17), and how do you plan a zero-downtime upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "Upgrading from Mule 4.6 on Java 8 to Mule 4.9 LTS on Java 17 before the February 6, 2027 end-of-support cutoff comes down to four checks: eliminating illegal JDK reflection blocked by JPMS, adding explicit JAXB/Jakarta dependencies where needed, bumping connectors and Mule Maven Plugin in our Parent POM, and validating MUnit 3.x suites before rolling out zero-downtime on CloudHub 2.0."}}, {"@type": "Question", "name": "How does MuleSoft govern non-Mule APIs on AWS API Gateway, Apigee, or Azure APIM using Omni Gateway 1.15.0 and Open Policies?", "acceptedAnswer": {"@type": "Answer", "text": "With Omni Gateway 1.15.0 and MuleSoft Open Policies for AWS API Gateway, we don't force non-Mule traffic to hairpin through CloudHub. Instead, we catalog AWS, Azure, and Mule APIs in Anypoint Exchange and push standardized security and OAS 3.2 schema validation policies directly from API Manager to each gateway."}}, {"@type": "Question", "name": "How do you expose existing Mule 4 APIs as governed MCP tools via MCP Bridge (OAS 3.2) and discover M365 Copilot, ServiceNow, and Informatica CDGC agents in Anypoint Exchange?", "acceptedAnswer": {"@type": "Answer", "text": "Instead of building custom AI glue code, we use MuleSoft MCP Bridge with OAS 3.2 to turn existing governed Mule 4 APIs into typed MCP tools, and use Anypoint Exchange Scanners to discover and govern M365 Copilot, ServiceNow, and Informatica CDGC agents behind Omni Gateway and Agent Broker."}}, {"@type": "Question", "name": "How do you integrate MuleSoft IDP into Mule 4 flows to extract unstructured data from PDFs and messy Excel (.xlsx) spreadsheets with human-in-the-loop review?", "acceptedAnswer": {"@type": "Answer", "text": "We publish an IDP Document Action—which now handles both PDFs and unstructured .xlsx Excel files natively—submit documents asynchronously from Mule 4, enforce a 90% confidence threshold so low-confidence fields trigger Human-in-the-Loop review, and push verified JSON straight into SAP or Salesforce."}}, {"@type": "Question", "name": "How do you build a production GenAI + Hybrid RAG pipeline in Mule 4 while preventing PII leaks, hallucinations, and runaway LLM token costs?", "acceptedAnswer": {"@type": "Answer", "text": "In production RAG, MuleSoft is the trust boundary: we scrub PII before calling any LLM, combine Vector DB semantic chunks with live System API facts to stop hallucinations, version prompts externally, and add semantic caching plus per-client token quotas to control LLM spend."}}, {"@type": "Question", "name": "Why is Salesforce Pub/Sub API (gRPC + Avro) replacing legacy CometD/Bayeux for Platform Events & CDC in MuleSoft, and how do you guarantee zero lost events?", "acceptedAnswer": {"@type": "Answer", "text": "Salesforce Pub/Sub API uses HTTP/2 gRPC and Avro with pull-based flow control, eliminating CometD long-polling drops and OOM bursts. To guarantee zero lost events, I persist the Replay ID in Object Store v2 only after downstream commit succeeds and deduplicate replays with eventUuid."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niranjanpotter.github.io/"}, {"@type": "ListItem", "position": 2, "name": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As", "item": "https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2027 Cutoffs, Agent Network 2.0 & Architect Deep-Dive Q&As — MuleSoft Interview Questions & Scenarios (2026)", "description": "15 high-urgency late-2026 & 2027 MuleSoft Q&As covering Mule 4.6 LTS EOS (6 Feb 2027), Salesforce Connected Apps retirement (20 Feb 2027), Agent Network 2.0 on Hyperforce, Informatica CDGC, Omni Gateway 1.15.1, Agent Fabric, and RTF Insights.", "author": {"@type": "Person", "name": "Niranjan Potter", "url": "https://niranjanpotter.github.io/"}, "publisher": {"@type": "Organization", "name": "MuleSoft Hub", "url": "https://niranjanpotter.github.io/"}, "datePublished": "2026-12-24T00:00:00+00:00", "dateModified": "2026-12-24T00:00:00+00:00", "mainEntityOfPage": "https://niranjanpotter.github.io/topics/mulesoft-2027-cutoffs-agent-network-architect-deep-dive-q-a.html", "image": "https://niranjanpotter.github.io/assets/img/og-article.png?v=20261224d"}</script>
 </head>
 <body class="dark-theme">
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="../index.html" class="brand">
-        <span class="brand-logo">⚡</span>
-        <span class="brand-text">MuleSoft Hub</span>
-        <span class="badge-edition">2026 EDITION</span>
-      </a>
-      <div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="../index.html" class="btn btn-outline">← All 53 Modules</a>
-        <a href="https://mulesoft.niranjanpotter.dpdns.org/" class="btn btn-outline" target="_blank" rel="noopener">📝 69 Setup Guides ↗</a>
-      </div>
-    </div>
-  </header>
-
-  <div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
-    <nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
-      <a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
-      <span>Interview Traps &amp; Pitfalls</span> &gt;
-      <span style="color: var(--text-main);">Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 &amp; Retry Traps)</span>
-    </nav>
-
-    <header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
-      <span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">Interview Traps &amp; Pitfalls · Senior Developer / Architect</span>
-      <h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 &amp; Retry Traps) — Interview Questions &amp; Scenarios (2026)</h1>
-      <p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">Fresh Oct–Nov 2026 scenarios: Until Successful non-retriable 4xx traps, STREAM_MAXIMUM_SIZE_EXCEEDED, DataWeave 2.13 native JWT &amp; JDK 17 JPMS fixes, Oct 31 TLS 502 errors, Maven 4.10.4, Omni Gateway 1.15 &amp; Agent Fabric A2A bridges.</p>
-    </header>
-
-    <main>
-      <section aria-labelledby="mod-ss-title" class="blog-article" data-category="Interview Traps &amp; Pitfalls" data-role="Senior Developer / Architect" id="mod-ss">
+<header class="navbar">
+<div class="nav-container">
+<a class="brand" href="../index.html">
+<span class="brand-logo">⚡</span>
+<span class="brand-text">MuleSoft Hub</span>
+<span class="badge-edition">2026 EDITION</span>
+</a>
+<div class="nav-controls" style="display:flex;gap:10px;flex-wrap:wrap;">
+<a class="btn btn-outline" href="../index.html">← All 53 Modules</a>
+<a class="btn btn-outline" href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">📝 69 Setup Guides ↗</a>
+</div>
+</div>
+</header>
+<div class="container main-content-layout" style="max-width: 1050px; margin: 30px auto; padding: 0 20px;">
+<nav class="breadcrumb-trail" style="margin-bottom: 20px; color: var(--text-dim); font-size: 0.85rem;">
+<a href="../index.html" style="color: var(--accent-cyan); text-decoration: none;">Home</a> &gt;
+      <span>Modern Architecture &amp; AI</span> &gt;
+      <span style="color: var(--text-main);">2027 Cutoffs, Agent Network 2.0 &amp; Architect Deep-Dive Q&amp;As</span>
+</nav>
+<header class="page-hero-header" style="margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+<span class="module-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">Modern Architecture &amp; AI · Senior Developer / Architect</span>
+<h1 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 14px 0 10px 0; line-height: 1.25;">Late-2026 Scenarios (Mule 4.13, dw::util::jwt, TLS 502 &amp; Retry Traps) — Interview Questions &amp; Scenarios (2026)</h1>
+<p style="color: var(--text-dim); font-size: 1.05rem; max-width: 850px; line-height: 1.6;">15 high-urgency late-2026 &amp; 2027 MuleSoft Q&amp;As covering Mule 4.6 LTS EOS (6 Feb 2027), Salesforce Connected Apps retirement (20 Feb 2027), Agent Network 2.0 on Hyperforce, Informatica CDGC, Omni Gateway 1.15.1, Agent Fabric, and RTF Insights.</p>
+</header>
+<main>
+<section aria-labelledby="mod-ss-title" class="blog-article" data-category="Interview Traps &amp; Pitfalls" data-role="Senior Developer / Architect" id="mod-ss">
 <div class="article-header">
 <div class="article-meta">
 <span class="badge badge-lead">Module SS</span>
@@ -629,26 +627,24 @@ mvn clean test -Dmunit.coverage.fail=true -Dmule.maven.plugin.version=4.10.4</co
 </div>
 </div>
 </section>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html">← Global Consulting Interview Questions (PWC</a><a class="btn btn-outline" href="mulesoft-real-company-interview-questions-deloitte-persistent-genpact-he.html">Real Company Interview Questions: Deloitte →</a></div>
-    </main>
-
-    <section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
-      <h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
-        <li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket" target="_blank" rel="noopener">📘 Push MuleSoft Code to Bitbucket (2026 API Tokens) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" target="_blank" rel="noopener">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mule-4-13-dataweave-2-13-jwt-jpms-upgrade-guide" target="_blank" rel="noopener">📘 Mule 4.13 &amp; DataWeave 2.13: Native JWT &amp; JPMS ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor" target="_blank" rel="noopener">🛠️ Offline JWT Decoder &amp; Security Auditor ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" target="_blank" rel="noopener">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li>
-      </ul>
-    </section>
-
-    <section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
-      <h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
-      <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
-        <li><a href="mulesoft-top-20-interview-traps-senior-corrections-t1-t20.html">Top 20 Interview Traps &amp; Senior Corrections (T1-T20)</a></li><li><a href="mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html">Global Consulting Interview Questions (PWC, Deloitte, Hexaware)</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
-      </ul>
-    </section>
-
-    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
-      <p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" target="_blank" rel="noopener">MuleSoft Engineering Blog</a></p>
-    </footer>
-  </div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;"><a class="btn btn-outline" href="mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html">← Global Consulting Interview Questions (PWC</a><a class="btn btn-outline" href="mulesoft-real-company-interview-questions-deloitte-persistent-genpact-he.html">Real Company Interview Questions: Deloitte →</a></div>
+</main>
+<section class="related-topics-section" style="margin-top: 32px; padding: 24px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 12px;">
+<h3 style="color: #fff; margin: 0 0 12px 0;">🚀 Step-by-Step Production Setup Guides &amp; Free Tools</h3>
+<ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+<li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/how-to-push-mulesoft-code-to-bitbucket" rel="noopener" target="_blank">📘 Push MuleSoft Code to Bitbucket (2026 API Tokens) ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mulesoft-dataweave-cli-dw-setup-guide" rel="noopener" target="_blank">📘 DataWeave CLI (dw v2.12.3) Setup &amp; CI/CD Tests ↗</a></li><li><a href="https://mulesoft.niranjanpotter.dpdns.org/blog/mule-4-13-dataweave-2-13-jwt-jpms-upgrade-guide" rel="noopener" target="_blank">📘 Mule 4.13 &amp; DataWeave 2.13: Native JWT &amp; JPMS ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/offline-jwt-decoder-security-auditor" rel="noopener" target="_blank">🛠️ Offline JWT Decoder &amp; Security Auditor ↗</a></li><li><a href="https://niranjanpotter.dpdns.org/auto-json-to-dataweave-workato-sap-groovy-mapper" rel="noopener" target="_blank">🛠️ Offline JSON-to-DataWeave 2.0 Mapper ↗</a></li>
+</ul>
+</section>
+<section class="related-topics-section" style="margin-top: 28px; padding: 28px; background: rgba(19, 27, 46, 0.7); border: 1px solid var(--border-color); border-radius: 12px;">
+<h3 style="color: #fff; margin-bottom: 15px;">📚 Related MuleSoft Interview Topics</h3>
+<ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+<li><a href="mulesoft-top-20-interview-traps-senior-corrections-t1-t20.html">Top 20 Interview Traps &amp; Senior Corrections (T1-T20)</a></li><li><a href="mulesoft-global-consulting-interview-questions-pwc-deloitte-hexaware.html">Global Consulting Interview Questions (PWC, Deloitte, Hexaware)</a></li><li><a href="mulesoft-salesforce-connector-bulk-api-2-0.html">Salesforce Connector &amp; Bulk API 2.0</a></li><li><a href="mulesoft-platform-events-change-data-capture-cdc.html">Platform Events &amp; Change Data Capture (CDC)</a></li>
+</ul>
+</section>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+<p>© 2026 Niranjan Kumar Potter · <a href="../index.html">MuleSoft Interview Hub</a> · <a href="https://mulesoft.niranjanpotter.dpdns.org/" rel="noopener" target="_blank">MuleSoft Engineering Blog</a></p>
+</footer>
+</div>
+<script>function toggleAnswerDrawer(btn){var card=btn.closest(".faq-card");if(!card)return;var drawer=card.querySelector(".answer-drawer");if(!drawer)return;var isOpen=drawer.classList.toggle("open");btn.setAttribute("aria-expanded",isOpen?"true":"false");drawer.style.maxHeight=isOpen?(drawer.scrollHeight+40)+"px":"";}</script>
 </body>
 </html>
