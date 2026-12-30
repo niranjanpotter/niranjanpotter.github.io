@@ -72,7 +72,8 @@
         { id: 'mod-vv', label: 'VV. 2027 Cutoffs & Agent 2.0' },
         { id: 'mod-zz', label: 'ZZ. RAML vs OAS & 15 Scenarios' },
         { id: 'mod-aaa', label: 'AAA. DW 2.0 Complete Stdlib' },
-        { id: 'mod-bbb', label: 'BBB. DW Part 3 & FinOps (20)' }
+        { id: 'mod-bbb', label: 'BBB. DW Part 3 & FinOps (20)' },
+        { id: 'mod-ccc', label: 'CCC. Top 15 X vs Y (VM vs JMS)' }
       ]
     },
     crash: {
@@ -90,7 +91,8 @@
         { id: 'mod-vv', label: 'VV. 2027 Deadlines (15)' },
         { id: 'mod-zz', label: 'ZZ. RAML vs OAS & 15 Scenarios' },
         { id: 'mod-aaa', label: 'AAA. DW 2.0 Complete Stdlib' },
-        { id: 'mod-bbb', label: 'BBB. DW Part 3 & FinOps (20)' }
+        { id: 'mod-bbb', label: 'BBB. DW Part 3 & FinOps (20)' },
+        { id: 'mod-ccc', label: 'CCC. Top 15 X vs Y (VM vs JMS)' }
       ]
     }
   };
@@ -524,7 +526,7 @@
 
   function loadFlashcards() {
     var cardEl = document.getElementById('ls-fc-card');
-    if (cardEl) cardEl.innerHTML = '<div style="opacity:0.75;font-size:0.86rem;">Loading 530 Q&amp;A flashcards...</div>';
+    if (cardEl) cardEl.innerHTML = '<div style="opacity:0.75;font-size:0.86rem;">Loading 545 Q&amp;A flashcards...</div>';
     var loader = (typeof window.ensureSearchIndexLoaded === 'function')
       ? window.ensureSearchIndexLoaded()
       : fetch('assets/data/search-index.json').then(function (r) { return r.json(); });
@@ -744,7 +746,7 @@
             '<span style="font-size:1.35rem;" aria-hidden="true">🎓</span>' +
             '<div>' +
               '<h2 class="ls-brand-title">Interactive MuleSoft Learning Studio</h2>' +
-              '<div class="ls-brand-sub">Role Roadmaps · 530 Active-Recall Flashcards · 6 Visual Flow Labs · 15 Spot-the-Bug Traps</div>' +
+              '<div class="ls-brand-sub">Role Roadmaps · 545 Active-Recall Flashcards · 6 Visual Flow Labs · 15 Spot-the-Bug Traps</div>' +
             '</div>' +
           '</div>' +
           '<div class="ls-daily-pill">' +
@@ -784,7 +786,7 @@
         '<div class="ls-panel" id="ls-panel-flashcards">' +
           '<div class="ls-fc-controls">' +
             '<div class="ls-fc-filters" id="ls-fc-filters">' +
-              '<button type="button" class="ls-pill-btn active" data-fc="all">All 530</button>' +
+              '<button type="button" class="ls-pill-btn active" data-fc="all">All 545</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="weak">⭐ Weak Spots &amp; Saved</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="unmastered">Unmastered</button>' +
               '<button type="button" class="ls-pill-btn" data-fc="dataweave">💻 DataWeave Only</button>' +

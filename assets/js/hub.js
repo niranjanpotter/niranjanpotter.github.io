@@ -1534,9 +1534,10 @@ function handleSearchInput(e) {
 
   const tokens = query.split(/\s+/).filter(Boolean);
   const matches = (typeof SEARCH_INDEX !== 'undefined' ? SEARCH_INDEX : []).filter(item => {
-    const hay = `${item.title || ''} ${item.modTitle || ''} ${item.tag || ''} ${item.category || ''} ${item.snippet || ''}`.toLowerCase();
+    const compStr = Array.isArray(item.companies) ? item.companies.join(' ') : '';
+    const hay = `${item.title || ''} ${item.modTitle || ''} ${item.tag || ''} ${item.category || ''} ${compStr} ${item.snippet || ''}`.toLowerCase();
     return tokens.every(tok => hay.includes(tok));
-  }).slice(0, 15);
+  }).slice(0, 25);
 
   if (matches.length === 0) {
     list.innerHTML = `<li style="padding:24px; text-align:center; color:var(--text-muted);">No technical topics matching "<strong>${escapeHtml(query)}</strong>"</li>`;
@@ -4385,7 +4386,7 @@ if (typeof window !== 'undefined') {
 
   function getTotalQas() {
     var cards = document.querySelectorAll('.faq-card').length;
-    return Math.max(cards, 530);
+    return Math.max(cards, 545);
   }
 
   function loadDoneSet() {
@@ -4653,7 +4654,7 @@ if (typeof window !== 'undefined') {
 })();
 
 window.copyLinkedInShareText = function(btn) {
-  var shareText = 'Preparing for a MuleSoft interview? Check out this 100% free, no-login MuleSoft Hub (530 real scenarios across 55 modules + live DataWeave 2.0 playground + Error Simulator + vCore calculator + timed mock interviews): https://niranjanpotter.github.io/ — Drop your feedback or favorite topic in the comments! #MuleSoft #Anypoint #DataWeave #Integration';
+  var shareText = 'Preparing for a MuleSoft interview? Check out this 100% free, no-login MuleSoft Hub (545 real scenarios across 56 modules + live DataWeave 2.0 playground + Error Simulator + vCore calculator + timed mock interviews): https://niranjanpotter.github.io/ — Drop your feedback or favorite topic in the comments! #MuleSoft #Anypoint #DataWeave #Integration';
   var applyCopied = function() {
     if (!btn) return;
     if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;

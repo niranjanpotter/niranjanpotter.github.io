@@ -753,7 +753,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "layer. How? ✓ ANSWER Use on-error-propagate at each layer. In the SAPI: catch the error → build standardized error payload → re-throw using . In the PAPI: same pattern — on-error-propagate re-throws the error upward. In the XAPI: on-error-p"
+    "snippet": "layer. How? ✓ ANSWER Use on-error-propagate at each layer. In the SAPI: catch the error → build standardized error payload → re-throw using . In the PAPI: same pattern — on-error-propagate re-throws the error upward. In the XAPI: on-error-p",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q19",
@@ -762,7 +770,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Three approaches depending on requirements: 1. Increase responseTimeout: On the HTTP Request config in PAPI that calls SAPI, increase responseTimeout value. Quick fix but doesn't solve the root cause. 2. Async pattern (preferred): "
+    "snippet": "✓ ANSWER Three approaches depending on requirements: 1. Increase responseTimeout: On the HTTP Request config in PAPI that calls SAPI, increase responseTimeout value. Quick fix but doesn't solve the root cause. 2. Async pattern (preferred): ",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q20",
@@ -771,7 +787,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER In our Enterprise Architecture: GitHub Actions triggers on push to any environment branch. Pipeline stages: 1. mvn clean compile — compile all source files 2. mvn test — run MUnit tests, generate coverage report 3. mvn sonar:sonar "
+    "snippet": "✓ ANSWER In our Enterprise Architecture: GitHub Actions triggers on push to any environment branch. Pipeline stages: 1. mvn clean compile — compile all source files 2. mvn test — run MUnit tests, generate coverage report 3. mvn sonar:sonar ",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q1",
@@ -780,7 +804,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER FEATURE DATAWEAVE 1.0 (MULE 3) DATAWEAVE 2.0 (MULE 4) Header %dw 1.0 %dw 2.0 Conditional when-otherwise if-else Imports Not available import dw::core::Strings Functions %function myFn(x) x + 1 fun myFn(x) = x + 1 Variables %var x ="
+    "snippet": "✓ ANSWER FEATURE DATAWEAVE 1.0 (MULE 3) DATAWEAVE 2.0 (MULE 4) Header %dw 1.0 %dw 2.0 Conditional when-otherwise if-else Imports Not available import dw::core::Strings Functions %function myFn(x) x + 1 fun myFn(x) = x + 1 Variables %var x =",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q2",
@@ -789,7 +821,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER p() function: Reads a value from a properties file (application properties, config YAML, Secure Properties). Used to access configuration without hardcoding. DW 1.0 vs 2.0 · p() · lookup() · zip · mask · flatten vs flatMap · skipNu"
+    "snippet": "✓ ANSWER p() function: Reads a value from a properties file (application properties, config YAML, Secure Properties). Used to access configuration without hardcoding. DW 1.0 vs 2.0 · p() · lookup() · zip · mask · flatten vs flatMap · skipNu",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q3",
@@ -798,7 +838,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER OPERATOR INPUT OUTPUT USE WHEN flatten Nested array One-level-flattened array You have [[1,2],[3,4]] and want [1,2,3,4] flatMap Array + lambda Flattened array after transformation Map each element to an array, then flatten all resu"
+    "snippet": "✓ ANSWER OPERATOR INPUT OUTPUT USE WHEN flatten Nested array One-level-flattened array You have [[1,2],[3,4]] and want [1,2,3,4] flatMap Array + lambda Flattened array after transformation Map each element to an array, then flatten all resu",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q4",
@@ -807,7 +855,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER DataWeave — skipNullOn DWL Test in Playground Copy %dw 2.0 output application/json skipNullOn=\"everywhere\" --- { \"name\": \"John\", \"company\": \"MuleSoft\", \"designation\": null } // Output: { \"name\": \"John\", \"company\": \"MuleSoft\" } // n"
+    "snippet": "✓ ANSWER DataWeave — skipNullOn DWL Test in Playground Copy %dw 2.0 output application/json skipNullOn=\"everywhere\" --- { \"name\": \"John\", \"company\": \"MuleSoft\", \"designation\": null } // Output: { \"name\": \"John\", \"company\": \"MuleSoft\" } // n",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q5",
@@ -816,7 +872,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER zip() combines two arrays element-by-element into an array of pairs (arrays of 2 elements each). DataWeave — zip() and flatten to merge DWL Test in Playground Copy %dw 2.0 output application/json --- // zip two arrays: [\"Alice\",\"Jo"
+    "snippet": "✓ ANSWER zip() combines two arrays element-by-element into an array of pairs (arrays of 2 elements each). DataWeave — zip() and flatten to merge DWL Test in Playground Copy %dw 2.0 output application/json --- // zip two arrays: [\"Alice\",\"Jo",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q6",
@@ -825,7 +889,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER DataWeave — sizeOf, typeOf, remove key DWL Test in Playground Copy %dw 2.0 output application/json --- // sizeOf: count elements in array or keys in object sizeOf([1,2,3,4]) // → 4 sizeOf({a:1, b:2}) // → 2 // typeOf: get the data "
+    "snippet": "✓ ANSWER DataWeave — sizeOf, typeOf, remove key DWL Test in Playground Copy %dw 2.0 output application/json --- // sizeOf: count elements in array or keys in object sizeOf([1,2,3,4]) // → 4 sizeOf({a:1, b:2}) // → 2 // typeOf: get the data ",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q7",
@@ -834,7 +906,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER DataWeave — reduce() for aggregation DWL Test in Playground Copy %dw 2.0 output application/json var numbers = [1, 2, 3, 4] var salaries = [50000, 60000, 45000, 70000, 55000] --- { sum: numbers reduce ((item, acc = 0) -> acc + item"
+    "snippet": "✓ ANSWER DataWeave — reduce() for aggregation DWL Test in Playground Copy %dw 2.0 output application/json var numbers = [1, 2, 3, 4] var salaries = [50000, 60000, 45000, 70000, 55000] --- { sum: numbers reduce ((item, acc = 0) -> acc + item",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q8",
@@ -843,7 +923,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER DataWeave — match vs matches // match: returns array of capture groups from regex match \"me@mulesoft.com\" match(/([a-z]*-@([a-z]*-.com/) // Output: [\"me@mulesoft.com\", \"me\", \"mulesoft\"] // matches: returns boolean — does entire str"
+    "snippet": "✓ ANSWER DataWeave — match vs matches // match: returns array of capture groups from regex match \"me@mulesoft.com\" match(/([a-z]*-@([a-z]*-.com/) // Output: [\"me@mulesoft.com\", \"me\", \"mulesoft\"] // matches: returns boolean — does entire str",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q9",
@@ -852,7 +940,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER DataWeave — Secure properties + base64 DWL Test in Playground Copy %dw 2.0 output application/json import toBase64 from dw:-core:-Binaries import fromBase64 from dw:-core:-Binaries --- { // Access secure property: apiKey: p('secure"
+    "snippet": "✓ ANSWER DataWeave — Secure properties + base64 DWL Test in Playground Copy %dw 2.0 output application/json import toBase64 from dw:-core:-Binaries import fromBase64 from dw:-core:-Binaries --- { // Access secure property: apiKey: p('secure",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-u-q10",
@@ -861,7 +957,15 @@
     "modTitle": "Real Interview Q&A Collection (Global Companies)",
     "category": "Rapid Review & Cheat Sheets",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER DataWeave — Even/Odd + type conversion DWL Test in Playground Copy %dw 2.0 output application/json var n = attributes.queryParams.number as Number --- // Even or odd: if ((n mod 2) == 0) { result: \"Even\" } else { result: \"Odd\" } //"
+    "snippet": "✓ ANSWER DataWeave — Even/Odd + type conversion DWL Test in Playground Copy %dw 2.0 output application/json var n = attributes.queryParams.number as Number --- // Even or odd: if ((n mod 2) == 0) { result: \"Even\" } else { result: \"Odd\" } //",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS",
+      "Wipro"
+    ]
   },
   {
     "id": "mod-v-q1",
@@ -2589,7 +2693,10 @@
     "modTitle": "☁️ CloudHub & Infrastructure Topology Deep Dive",
     "category": "Deployment & CloudHub 2.0",
     "role": "Senior Developer",
-    "snippet": "✓ ANSWER Enabling CloudHub Persistent Queues backs your app's VM Connector queues with AWS-managed durable queue storage instead of local worker RAM, surviving worker crashes at the cost of network/persistence latency."
+    "snippet": "✓ ANSWER Enabling CloudHub Persistent Queues backs your app's VM Connector queues with AWS-managed durable queue storage instead of local worker RAM, surviving worker crashes at the cost of network/persistence latency.",
+    "companies": [
+      "Persistent"
+    ]
   },
   {
     "id": "mod-pp-q5",
@@ -2706,7 +2813,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer",
-    "snippet": "✓ ANSWER Setting maxConcurrency='1' on parallel-foreach executes items sequentially like standard foreach while still returning an aggregated Array of Mule Messages and isolating variables per route."
+    "snippet": "✓ ANSWER Setting maxConcurrency='1' on parallel-foreach executes items sequentially like standard foreach while still returning an aggregated Array of Mule Messages and isolating variables per route.",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-rr-q2",
@@ -2715,7 +2827,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer",
-    "snippet": "✓ ANSWER For 50,000+ record syncs, avoid row-by-row or 200-record REST calls and use Salesforce Bulk API 2.0, uploading a single CSV job that auto-chunks asynchronously against the separate Bulk API quota."
+    "snippet": "✓ ANSWER For 50,000+ record syncs, avoid row-by-row or 200-record REST calls and use Salesforce Bulk API 2.0, uploading a single CSV job that auto-chunks asynchronously against the separate Bulk API quota.",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-rr-q3",
@@ -2724,7 +2841,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer",
-    "snippet": "✓ ANSWER In production Salesforce integrations, OAuth 2.0 JWT Bearer Flow uses a Connected App X.509 certificate and encrypted keystore so the Mule connector automatically caches and renews access tokens without user passwords."
+    "snippet": "✓ ANSWER In production Salesforce integrations, OAuth 2.0 JWT Bearer Flow uses a Connected App X.509 certificate and encrypted keystore so the Mule connector automatically caches and renews access tokens without user passwords.",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-rr-q4",
@@ -2733,7 +2855,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer / Architect",
-    "snippet": "✓ ANSWER IDocs handle asynchronous document exchange (inbound via sap:document-listener, outbound into SAP via sap:send), while BAPIs/RFCs handle synchronous function calls (sap:sync-rfc) like live stock checks."
+    "snippet": "✓ ANSWER IDocs handle asynchronous document exchange (inbound via sap:document-listener, outbound into SAP via sap:send), while BAPIs/RFCs handle synchronous function calls (sap:sync-rfc) like live stock checks.",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-rr-q5",
@@ -2742,7 +2869,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer",
-    "snippet": "✓ ANSWER Anypoint MQ is a serverless REST-based Anypoint cloud broker with zero ops, whereas ActiveMQ (JMS) supports XA transactions and RabbitMQ (AMQP) excels at complex exchange routing."
+    "snippet": "✓ ANSWER Anypoint MQ is a serverless REST-based Anypoint cloud broker with zero ops, whereas ActiveMQ (JMS) supports XA transactions and RabbitMQ (AMQP) excels at complex exchange routing.",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-rr-q6",
@@ -2751,7 +2883,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer",
-    "snippet": "✓ ANSWER Mule 4 initializes correlationId automatically at every event source; propagating X-Correlation-ID across HTTP headers, JMSCorrelationID, and Anypoint MQ properties enables end-to-end Splunk/OpenTelemetry tracing."
+    "snippet": "✓ ANSWER Mule 4 initializes correlationId automatically at every event source; propagating X-Correlation-ID across HTTP headers, JMSCorrelationID, and Anypoint MQ properties enables end-to-end Splunk/OpenTelemetry tracing.",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-rr-q7",
@@ -2760,7 +2897,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer",
-    "snippet": "✓ ANSWER Dynamic endpoint routing parameterizes a single HTTP Request using DataWeave variables resolved from config or Object Store—remembering to allowlist target hosts to prevent SSRF and connection pool sprawl."
+    "snippet": "✓ ANSWER Dynamic endpoint routing parameterizes a single HTTP Request using DataWeave variables resolved from config or Object Store—remembering to allowlist target hosts to prevent SSRF and connection pool sprawl.",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-rr-q8",
@@ -2769,7 +2911,12 @@
     "modTitle": "💼 Global Consulting Interview Questions (PWC, Deloitte, Hexaware)",
     "category": "Interview Traps & Pitfalls",
     "role": "Senior Developer / Technical Lead",
-    "snippet": "✓ ANSWER A shared Global Error Handler maps Mule error types (APIKIT:BAD_REQUEST 400, HTTP:UNAUTHORIZED 401, APIKIT:NOT_FOUND 404, HTTP:TIMEOUT 504) to vars.httpStatus and returns a sanitized canonical JSON payload with correlati"
+    "snippet": "✓ ANSWER A shared Global Error Handler maps Mule error types (APIKIT:BAD_REQUEST 400, HTTP:UNAUTHORIZED 401, APIKIT:NOT_FOUND 404, HTTP:TIMEOUT 504) to vars.httpStatus and returns a sanitized canonical JSON payload with correlati",
+    "companies": [
+      "Deloitte",
+      "Hexaware",
+      "PwC"
+    ]
   },
   {
     "id": "mod-ss-q1",
@@ -2886,7 +3033,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Architect",
-    "snippet": "✓ ANSWER In strict greenfield enterprises we keep all 3 layers, but in real projects a layer can be skipped when it adds zero business value: skip Experience API when there is only one internal consumer needing no channel-spe"
+    "snippet": "✓ ANSWER In strict greenfield enterprises we keep all 3 layers, but in real projects a layer can be skipped when it adds zero business value: skip Experience API when there is only one internal consumer needing no channel-spe",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q2",
@@ -2895,7 +3048,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Architect",
-    "snippet": "✓ ANSWER Wrap the legacy mainframe behind a canonical System API (e.g., accounts-sapi) exposing clean JSON domain contracts while hiding copybooks/COBOL behind it. During migration, deploy a dual-write or strangler-fig route "
+    "snippet": "✓ ANSWER Wrap the legacy mainframe behind a canonical System API (e.g., accounts-sapi) exposing clean JSON domain contracts while hiding copybooks/COBOL behind it. During migration, deploy a dual-write or strangler-fig route ",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q3",
@@ -2904,7 +3063,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Architect",
-    "snippet": "✓ ANSWER XA transactions do not work across REST/SaaS connectors like Salesforce or SAP because they do not implement 2-Phase Commit (2PC). In real projects we use the Saga / Compensating Transaction pattern: wrap the Salesfo"
+    "snippet": "✓ ANSWER XA transactions do not work across REST/SaaS connectors like Salesforce or SAP because they do not implement 2-Phase Commit (2PC). In real projects we use the Saga / Compensating Transaction pattern: wrap the Salesfo",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q4",
@@ -2913,7 +3078,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Lead",
-    "snippet": "✓ ANSWER Until Successful retries on ANY propagated error by default, which wastes threads retrying HTTP 400/401/422 errors. To retry only transient connectivity failures, wrap the connector inside a Try scope inside Until Su"
+    "snippet": "✓ ANSWER Until Successful retries on ANY propagated error by default, which wastes threads retrying HTTP 400/401/422 errors. To retry only transient connectivity failures, wrap the connector inside a Try scope inside Until Su",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q5",
@@ -2922,7 +3093,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Lead",
-    "snippet": "✓ ANSWER Use Scatter-Gather to call all 3 System APIs in parallel, and wrap each individual route inside its own Try scope with an On Error Continue handler that returns a structured fallback JSON (e.g., {status: 'DEGRADED', "
+    "snippet": "✓ ANSWER Use Scatter-Gather to call all 3 System APIs in parallel, and wrap each individual route inside its own Try scope with an On Error Continue handler that returns a structured fallback JSON (e.g., {status: 'DEGRADED', ",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q6",
@@ -2931,7 +3108,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Lead",
-    "snippet": "✓ ANSWER In sequential For Each, processing stops immediately (fail-fast) at the first failing record unless you wrap the inner processors in a Try with On Error Continue — remaining records are never processed. In Parallel F"
+    "snippet": "✓ ANSWER In sequential For Each, processing stops immediately (fail-fast) at the first failing record unless you wrap the inner processors in a Try with On Error Continue — remaining records are never processed. In Parallel F",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q7",
@@ -2940,7 +3123,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Developer / Senior Developer",
-    "snippet": "✓ ANSWER Use the MUnit Mock When processor targeting the outbound HTTP Request or connector's doc:id, leave Then Return payload empty, and configure the Error section with the exact error typeId (such as HTTP:INTERNAL_SERVER_"
+    "snippet": "✓ ANSWER Use the MUnit Mock When processor targeting the outbound HTTP Request or connector's doc:id, leave Then Return payload empty, and configure the Error section with the exact error typeId (such as HTTP:INTERNAL_SERVER_",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q8",
@@ -2949,7 +3138,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Architect",
-    "snippet": "✓ ANSWER In 1-Way TLS (standard HTTPS), only the client verifies the server's certificate using the client's Truststore. In 2-Way TLS (mTLS), BOTH sides authenticate each other: the server also verifies the client's certifica"
+    "snippet": "✓ ANSWER In 1-Way TLS (standard HTTPS), only the client verifies the server's certificate using the client's Truststore. In 2-Way TLS (mTLS), BOTH sides authenticate each other: the server also verifies the client's certifica",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q9",
@@ -2958,7 +3153,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Developer / Senior Developer",
-    "snippet": "✓ ANSWER GET reads (safe & idempotent, 200 OK). POST creates a new resource (non-idempotent, 201 Created). PUT replaces the entire resource (idempotent, 200/204). PATCH applies a partial update (200/204). For security: Authen"
+    "snippet": "✓ ANSWER GET reads (safe & idempotent, 200 OK). POST creates a new resource (non-idempotent, 201 Created). PUT replaces the entire resource (idempotent, 200/204). PATCH applies a partial update (200/204). For security: Authen",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q10",
@@ -2967,7 +3168,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Architect",
-    "snippet": "✓ ANSWER Stream the source file or DB query using Mule 4 Repeatable File Store Streaming (never load all 5M rows into memory), feed it into a Batch Job with tuned blockSize (e.g., 500–1000), and deduplicate using either a Dat"
+    "snippet": "✓ ANSWER Stream the source file or DB query using Mule 4 Repeatable File Store Streaming (never load all 5M rows into memory), feed it into a Batch Job with tuned blockSize (e.g., 500–1000), and deduplicate using either a Dat",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q11",
@@ -2976,7 +3183,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Lead",
-    "snippet": "✓ ANSWER Use Cache Scope to memoize expensive, repeatable read responses (like product catalog or exchange rates) inside a flow using an automated Caching Strategy key. Use Object Store v2 for lightweight key-value state like"
+    "snippet": "✓ ANSWER Use Cache Scope to memoize expensive, repeatable read responses (like product catalog or exchange rates) inside a flow using an automated Caching Strategy key. Use Object Store v2 for lightweight key-value state like",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q12",
@@ -2985,7 +3198,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Senior Developer / Lead",
-    "snippet": "✓ ANSWER A Mule Domain Project shares common connector configurations (like an HTTP Listener port, JMS/VM queues, or DB connection pool) across multiple Mule apps deployed on the SAME On-Premises / Hybrid Mule Runtime. Crucia"
+    "snippet": "✓ ANSWER A Mule Domain Project shares common connector configurations (like an HTTP Listener port, JMS/VM queues, or DB connection pool) across multiple Mule apps deployed on the SAME On-Premises / Hybrid Mule Runtime. Crucia",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-tt-q13",
@@ -2994,7 +3213,13 @@
     "modTitle": "Real Company Interview Questions: Deloitte, Persistent, Genpact & Hexaware (2026)",
     "category": "Consulting & Enterprise Scenarios",
     "role": "Developer / Senior Developer",
-    "snippet": "✓ ANSWER Mule 4 resolves errors from the innermost scope outward: first a Try scope around a specific processor, then the enclosing Flow's error handler, and finally the Application's Global Error Handler (referenced via Conf"
+    "snippet": "✓ ANSWER Mule 4 resolves errors from the innermost scope outward: first a Try scope around a specific processor, then the enclosing Flow's error handler, and finally the Application's Global Error Handler (referenced via Conf",
+    "companies": [
+      "Deloitte",
+      "Genpact",
+      "Hexaware",
+      "Persistent"
+    ]
   },
   {
     "id": "mod-uu-q1",
@@ -4182,7 +4407,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Use a strict 30–45 second 4-line structure: (1) Direct answer first (1 sentence naming the exact component/pattern). (2) Technical mechanism (1–2 sentences using exact Mule 4 terms: vars, attributes, httpStatus, primaryNodeOnly, maxConcurre"
+    "snippet": "✓ ANSWER Use a strict 30–45 second 4-line structure: (1) Direct answer first (1 sentence naming the exact component/pattern). (2) Technical mechanism (1–2 sentences using exact Mule 4 terms: vars, attributes, httpStatus, primaryNodeOnly, maxConcurre",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q2",
@@ -4191,7 +4423,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER Step 1: Trace X-Correlation-ID in Anypoint Monitoring or Splunk across Experience -> Process -> System APIs to isolate the exact failing layer. Step 2: Check HTTP status + Mule error namespace (HTTP:TIMEOUT, CONNECTIVITY, MULE:EXPRESSION, 4"
+    "snippet": "✓ ANSWER Step 1: Trace X-Correlation-ID in Anypoint Monitoring or Splunk across Experience -> Process -> System APIs to isolate the exact failing layer. Step 2: Check HTTP status + Mule error namespace (HTTP:TIMEOUT, CONNECTIVITY, MULE:EXPRESSION, 4",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q3",
@@ -4200,7 +4439,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER Mule 4 uses three reactive pools (CPU_LITE, CPU_INTENSIVE, IO). High CPU with flat memory usually means expensive synchronous DataWeave loops, nested O(N^2) filter scans, regex backtracking, or excessive payload logging. Hung flows with low"
+    "snippet": "✓ ANSWER Mule 4 uses three reactive pools (CPU_LITE, CPU_INTENSIVE, IO). High CPU with flat memory usually means expensive synchronous DataWeave loops, nested O(N^2) filter scans, regex backtracking, or excessive payload logging. Hung flows with low",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q4",
@@ -4209,7 +4455,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER First identify the exact OOM variant in logs: 'Java heap space' means payload/collection bloat (e.g., reading a 1 GB CSV without streaming, caching huge payloads in RAM, or large in-memory Scatter-Gather responses). 'Metaspace' points to dy"
+    "snippet": "✓ ANSWER First identify the exact OOM variant in logs: 'Java heap space' means payload/collection bloat (e.g., reading a 1 GB CSV without streaming, caching huge payloads in RAM, or large in-memory Scatter-Gather responses). 'Metaspace' points to dy",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q5",
@@ -4218,7 +4471,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER 502 Bad Gateway at DLB/Ingress means the upstream Mule worker crashed, restarted mid-request, or closed the keep-alive TCP socket prematurely (mismatch between Ingress idle timeout and HTTP Listener timeout). 504 Gateway Timeout / HTTP:TIME"
+    "snippet": "✓ ANSWER 502 Bad Gateway at DLB/Ingress means the upstream Mule worker crashed, restarted mid-request, or closed the keep-alive TCP socket prematurely (mismatch between Ingress idle timeout and HTTP Listener timeout). 504 Gateway Timeout / HTTP:TIME",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q6",
@@ -4227,7 +4487,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER 429 errors happen when concurrent Mule workers exceed a downstream quota (e.g., Salesforce, SAP, Stripe, or Object Store v2's 10 TPS free tier). Troubleshoot by inspecting Retry-After headers, bursting threads (Parallel ForEach without maxC"
+    "snippet": "✓ ANSWER 429 errors happen when concurrent Mule workers exceed a downstream quota (e.g., Salesforce, SAP, Stripe, or Object Store v2's 10 TPS free tier). Troubleshoot by inspecting Retry-After headers, bursting threads (Parallel ForEach without maxC",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q7",
@@ -4236,7 +4503,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER 1. Offset/Limit (LIMIT 100 OFFSET 200): Simple and allows jumping to page N, but degrades sharply on deep pages (DB scans & discards skipped rows) and causes skipped/duplicate rows if records are inserted/deleted mid-run. 2. Cursor/Keyset/T"
+    "snippet": "✓ ANSWER 1. Offset/Limit (LIMIT 100 OFFSET 200): Simple and allows jumping to page N, but degrades sharply on deep pages (DB scans & discards skipped rows) and causes skipped/duplicate rows if records are inserted/deleted mid-run. 2. Cursor/Keyset/T",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q8",
@@ -4245,7 +4519,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER Avoid unbounded recursive flow-ref calls for thousands of pages (risks stack growth). Use a recursive/loop control pattern with: (1) A hard maxPages safety guard (prevents infinite loops if a vendor returns a stale token). (2) Persist lastC"
+    "snippet": "✓ ANSWER Avoid unbounded recursive flow-ref calls for thousands of pages (risks stack growth). Use a recursive/loop control pattern with: (1) A hard maxPages safety guard (prevents infinite loops if a vendor returns a stale token). (2) Persist lastC",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q9",
@@ -4254,7 +4535,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Golden rule: On Error Continue handles the error, marks the flow/scope SUCCESS, and returns HTTP 200 OK by default (unless you override vars.httpStatus). On Error Propagate handles/logs the error and RE-THROWS it upward (default HTTP 500). "
+    "snippet": "✓ ANSWER Golden rule: On Error Continue handles the error, marks the flow/scope SUCCESS, and returns HTTP 200 OK by default (unless you override vars.httpStatus). On Error Propagate handles/logs the error and RE-THROWS it upward (default HTTP 500). ",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q10",
@@ -4263,7 +4551,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER 1. Choice: Evaluates if/else conditions and runs ONLY the first matching route. 2. First Successful: Runs routes sequentially as fallbacks until one succeeds without error. 3. Scatter-Gather: Broadcasts one event in PARALLEL to multiple DIF"
+    "snippet": "✓ ANSWER 1. Choice: Evaluates if/else conditions and runs ONLY the first matching route. 2. First Successful: Runs routes sequentially as fallbacks until one succeeds without error. 3. Scatter-Gather: Broadcasts one event in PARALLEL to multiple DIF",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q11",
@@ -4272,7 +4567,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER By default, if 1 of 3 routes in Scatter-Gather (or 1 of 20 items in Parallel ForEach) fails, the entire scope throws MULE:COMPOSITE_ROUTING and discards the other successful responses! Fix: wrap each route (or the body inside Parallel ForEa"
+    "snippet": "✓ ANSWER By default, if 1 of 3 routes in Scatter-Gather (or 1 of 20 items in Parallel ForEach) fails, the entire scope throws MULE:COMPOSITE_ROUTING and discards the other successful responses! Fix: wrap each route (or the body inside Parallel ForEa",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q12",
@@ -4281,7 +4583,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER 1. 'Cannot coerce Null to String/Number': Missing field or null value hit ++, as Number, or arithmetic. Fix: guard with default (e.g., (payload.name default '') ++ ' ' ++ (payload.amt default 0)). 2. 'Type mismatch / Expected Array found Ob"
+    "snippet": "✓ ANSWER 1. 'Cannot coerce Null to String/Number': Missing field or null value hit ++, as Number, or arithmetic. Fix: guard with default (e.g., (payload.name default '') ++ ' ' ++ (payload.amt default 0)). 2. 'Type mismatch / Expected Array found Ob",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q13",
@@ -4290,7 +4599,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Everything inside a Mule flow's Process section is an Event Processor across 6 groups: (1) Connectors/Operations (HTTP Request, DB Select, Salesforce Upsert, Anypoint MQ Publish, SFTP Read). (2) Core Components (Set Payload, Set/Remove Vari"
+    "snippet": "✓ ANSWER Everything inside a Mule flow's Process section is an Event Processor across 6 groups: (1) Connectors/Operations (HTTP Request, DB Select, Salesforce Upsert, Anypoint MQ Publish, SFTP Read). (2) Core Components (Set Payload, Set/Remove Vari",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q14",
@@ -4299,7 +4615,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Propagate errors from System and Process APIs using On Error Propagate (never swallow SAP/DB failures as 200 OK). At the Experience API boundary, catch specific error types (HTTP:BAD_REQUEST, HTTP:NOT_FOUND, HTTP:TIMEOUT, ANY), set vars.htt"
+    "snippet": "✓ ANSWER Propagate errors from System and Process APIs using On Error Propagate (never swallow SAP/DB failures as 200 OK). At the Experience API boundary, catch specific error types (HTTP:BAD_REQUEST, HTTP:NOT_FOUND, HTTP:TIMEOUT, ANY), set vars.htt",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q15",
@@ -4308,7 +4631,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer",
-    "snippet": "✓ ANSWER Scatter-Gather exists strictly to broadcast a single Mule Event concurrently across multiple distinct routes and aggregate their results into one composite Object ({'0': msg0, '1': msg1}). With zero or one route there is nothing to scatter "
+    "snippet": "✓ ANSWER Scatter-Gather exists strictly to broadcast a single Mule Event concurrently across multiple distinct routes and aggregate their results into one composite Object ({'0': msg0, '1': msg1}). With zero or one route there is nothing to scatter ",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q16",
@@ -4317,7 +4647,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Three exact reasons cause this: (1) HTTP Request overwrites payload and attributes with the remote API's response — or an empty body on HTTP 204/201 — so pre-call fields like payload.orderId vanish. (2) Content-Type / MIME mismatch: backend"
+    "snippet": "✓ ANSWER Three exact reasons cause this: (1) HTTP Request overwrites payload and attributes with the remote API's response — or an empty body on HTTP 204/201 — so pre-call fields like payload.orderId vanish. (2) Content-Type / MIME mismatch: backend",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q17",
@@ -4326,7 +4663,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER No — this is a classic Mule 4 interview trap! DataWeave's lookup('flowName', payload, timeoutMs) can ONLY invoke a Flow or Private Flow, never a Subflow. Attempting to call a Subflow throws a runtime error. If you must use lookup(), wrap th"
+    "snippet": "✓ ANSWER No — this is a classic Mule 4 interview trap! DataWeave's lookup('flowName', payload, timeoutMs) can ONLY invoke a Flow or Private Flow, never a Subflow. Attempting to call a Subflow throws a runtime error. If you must use lookup(), wrap th",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q18",
@@ -4335,7 +4679,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Drive method, path, headers, and queryParams using DataWeave expressions on the HTTP Request component (e.g., method='#[vars.targetMethod default \"GET\"]', path='#[vars.targetPath]', or url='#[vars.fullTargetUrl]'). Populate headers/queryPar"
+    "snippet": "✓ ANSWER Drive method, path, headers, and queryParams using DataWeave expressions on the HTTP Request component (e.g., method='#[vars.targetMethod default \"GET\"]', path='#[vars.targetPath]', or url='#[vars.fullTargetUrl]'). Populate headers/queryPar",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q19",
@@ -4344,7 +4695,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER For single-app reuse, place .dwl modules under src/main/resources/dw/ and import them (import fn from dw::MyUtils). For enterprise multi-API reuse: (1) Create a standalone DataWeave Library project in Anypoint Code Builder / VS Code (or dw "
+    "snippet": "✓ ANSWER For single-app reuse, place .dwl modules under src/main/resources/dw/ and import them (import fn from dw::MyUtils). For enterprise multi-API reuse: (1) Create a standalone DataWeave Library project in Anypoint Code Builder / VS Code (or dw ",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q20",
@@ -4353,7 +4711,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer / Senior",
-    "snippet": "✓ ANSWER Custom DataWeave libraries eliminate copy-pasted logic across dozens of Mule 4 microservices. Key enterprise uses: (1) Shared PII masking and JSON log scrubbing. (2) Canonical data model mappings (SAP, Salesforce, Order schemas). (3) Centra"
+    "snippet": "✓ ANSWER Custom DataWeave libraries eliminate copy-pasted logic across dozens of Mule 4 microservices. Key enterprise uses: (1) Shared PII masking and JSON log scrubbing. (2) Canonical data model mappings (SAP, Salesforce, Order schemas). (3) Centra",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-yy-q21",
@@ -4362,7 +4727,14 @@
     "modTitle": "Interview Rescue Pack: Troubleshooting, Pagination, Routing & Error Handling",
     "category": "Production Scenarios & Incidents",
     "role": "Developer",
-    "snippet": "✓ ANSWER groupBy splits an Array (or Object) into a grouped Object where each key is the result of your grouping expression and each value is an Array of matching items — e.g., payload groupBy $.department. It powers sums/counts per group (paired wi"
+    "snippet": "✓ ANSWER groupBy splits an Array (or Object) into a grouped Object where each key is the result of your grouping expression and each value is an Array of matching items — e.g., payload groupBy $.department. It powers sums/counts per group (paired wi",
+    "companies": [
+      "Accenture",
+      "Capgemini",
+      "Cognizant",
+      "Infosys",
+      "TCS"
+    ]
   },
   {
     "id": "mod-zz-q1",
@@ -4371,7 +4743,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Developer / Architect",
-    "snippet": "✓ ANSWER RAML 1.0 (YAML-only, MuleSoft-originated) excels at human readability, DRY reusability (Traits, ResourceTypes, Overlays, DataTypes, SecuritySchemes), and classic MuleSoft API-led design. OpenAPI / OAS 3.0–3.2 (YAML/JSON, Linux Foundation in"
+    "snippet": "✓ ANSWER RAML 1.0 (YAML-only, MuleSoft-originated) excels at human readability, DRY reusability (Traits, ResourceTypes, Overlays, DataTypes, SecuritySchemes), and classic MuleSoft API-led design. OpenAPI / OAS 3.0–3.2 (YAML/JSON, Linux Foundation in",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q2",
@@ -4380,7 +4758,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Architect",
-    "snippet": "✓ ANSWER Step 1: Keep the HTTP contract identical (paths, methods, status codes, headers, JSON fields) so consumers see zero breaking changes. Step 2: Convert RAML DataTypes -> OAS components/schemas, Traits -> components/parameters + responses, Res"
+    "snippet": "✓ ANSWER Step 1: Keep the HTTP contract identical (paths, methods, status codes, headers, JSON fields) so consumers see zero breaking changes. Step 2: Convert RAML DataTypes -> OAS components/schemas, Traits -> components/parameters + responses, Res",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q3",
@@ -4389,7 +4773,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Architect",
-    "snippet": "✓ ANSWER Require a client-supplied Idempotency-Key header (UUID) on every POST /payments request. In Mule 4, check an atomic idempotency store (DynamoDB conditional PutItem with attribute_not_exists(id) or Redis SET NX EX — NOT single-region OSv2 fo"
+    "snippet": "✓ ANSWER Require a client-supplied Idempotency-Key header (UUID) on every POST /payments request. In Mule 4, check an atomic idempotency store (DynamoDB conditional PutItem with attribute_not_exists(id) or Redis SET NX EX — NOT single-region OSv2 fo",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q4",
@@ -4398,7 +4788,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Architect",
-    "snippet": "✓ ANSWER Decouple ingestion from SAP using Anypoint MQ. Accept valid orders quickly at the Experience API, persist/publish to an Anypoint MQ queue with MANUAL acknowledgement and a Dead Letter Queue (DLQ), and return HTTP 202 Accepted + correlationI"
+    "snippet": "✓ ANSWER Decouple ingestion from SAP using Anypoint MQ. Accept valid orders quickly at the Experience API, persist/publish to an Anypoint MQ queue with MANUAL acknowledgement and a Dead Letter Queue (DLQ), and return HTTP 202 Accepted + correlationI",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q5",
@@ -4407,7 +4803,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Architect",
-    "snippet": "✓ ANSWER XA (2PC) transactions don't work across REST APIs like Salesforce and degrade throughput with distributed locks. Instead use the Saga Pattern (or Transactional Outbox): (1) Insert the order row AND an outbox event row in the same local SQL "
+    "snippet": "✓ ANSWER XA (2PC) transactions don't work across REST APIs like Salesforce and degrade throughput with distributed locks. Instead use the Saga Pattern (or Transactional Outbox): (1) Insert the order row AND an outbox event row in the same local SQL ",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q6",
@@ -4416,7 +4818,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Architect",
-    "snippet": "✓ ANSWER Never introduce breaking changes (removing fields, renaming keys, changing types) inside the same major version. For additive changes (new optional fields), keep /v1/. For breaking changes, deploy /v2/ side-by-side alongside /v1/ on CloudHu"
+    "snippet": "✓ ANSWER Never introduce breaking changes (removing fields, renaming keys, changing types) inside the same major version. For additive changes (new optional fields), keep /v1/. For breaking changes, deploy /v2/ side-by-side alongside /v1/ on CloudHu",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q7",
@@ -4425,7 +4833,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER 'PKIX path building failed' means Mule's HTTP Request truststore does not trust the remote server's TLS certificate chain (missing Root or Intermediate CA, self-signed cert, or expired cert). Diagnose: run `openssl s_client -connect host:44"
+    "snippet": "✓ ANSWER 'PKIX path building failed' means Mule's HTTP Request truststore does not trust the remote server's TLS certificate chain (missing Root or Intermediate CA, self-signed cert, or expired cert). Diagnose: run `openssl s_client -connect host:44",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q8",
@@ -4434,7 +4848,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER By default, Mule 4 Batch Jobs continue processing healthy records even when individual records fail (up to maxFailedRecords). Failed records skip subsequent ALL-policy steps and flow into a dedicated Batch Step with acceptPolicy='ONLY_FAILU"
+    "snippet": "✓ ANSWER By default, Mule 4 Batch Jobs continue processing healthy records even when individual records fail (up to maxFailedRecords). Failed records skip subsequent ALL-policy steps and flow into a dedicated Batch Step with acceptPolicy='ONLY_FAILU",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q9",
@@ -4443,7 +4863,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Architect",
-    "snippet": "✓ ANSWER Layer 5 independent controls so no single failure exposes data: (1) Transport: TLS 1.3 + mutual TLS (mTLS) at CloudHub 2.0 Ingress / Omni Gateway for partner identity. (2) Authentication: OAuth 2.0 (Client Credentials / JWT Bearer) validate"
+    "snippet": "✓ ANSWER Layer 5 independent controls so no single failure exposes data: (1) Transport: TLS 1.3 + mutual TLS (mTLS) at CloudHub 2.0 Ingress / Omni Gateway for partner identity. (2) Authentication: OAuth 2.0 (Client Credentials / JWT Bearer) validate",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q10",
@@ -4452,7 +4878,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Architect",
-    "snippet": "✓ ANSWER Rate Limiting enforces a hard quota over a window (e.g., 1,000 req/min) and immediately rejects excess calls with HTTP 429 — protects business SLA tiers. Spike Control smooths short bursts by queuing excess requests briefly before rejecting"
+    "snippet": "✓ ANSWER Rate Limiting enforces a hard quota over a window (e.g., 1,000 req/min) and immediately rejects excess calls with HTTP 429 — protects business SLA tiers. Spike Control smooths short bursts by queuing excess requests briefly before rejecting",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q11",
@@ -4461,7 +4893,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Architect",
-    "snippet": "✓ ANSWER Resolve tenantId strictly from the verified JWT claim (client_id / tenant_id — never trust an unverified query param!). Store tenant metadata (backend URL, auth secret ref, timeout, rate tier) in a cached config store (DynamoDB/DB + Redis 5"
+    "snippet": "✓ ANSWER Resolve tenantId strictly from the verified JWT claim (client_id / tenant_id — never trust an unverified query param!). Store tenant metadata (backend URL, auth secret ref, timeout, rate tier) in a cached config store (DynamoDB/DB + Redis 5",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q12",
@@ -4470,7 +4908,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Lead",
-    "snippet": "✓ ANSWER Compare end-to-end duration against per-step span timings using OpenTelemetry / Splunk correlationId logs (add start/end timestamps around DW transforms and outbound HTTP/DB calls). (1) If gap is inside HTTP/DB call -> downstream latency, m"
+    "snippet": "✓ ANSWER Compare end-to-end duration against per-step span timings using OpenTelemetry / Splunk correlationId logs (add start/end timestamps around DW transforms and outbound HTTP/DB calls). (1) If gap is inside HTTP/DB call -> downstream latency, m",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q13",
@@ -4479,7 +4923,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Senior / Architect",
-    "snippet": "✓ ANSWER Store secrets and certs in AWS Secrets Manager / HashiCorp Vault (not static plaintext YAML in Git). Use dual-active rotation (Overlap Window): generate the NEW secret/cert alongside the OLD one so both work temporarily, update Secrets Mana"
+    "snippet": "✓ ANSWER Store secrets and certs in AWS Secrets Manager / HashiCorp Vault (not static plaintext YAML in Git). Use dual-active rotation (Overlap Window): generate the NEW secret/cert alongside the OLD one so both work temporarily, update Secrets Mana",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q14",
@@ -4488,7 +4938,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Architect",
-    "snippet": "✓ ANSWER Object Store v2 is eventually consistent across nodes for concurrent sub-100ms check-then-store calls (`contains` followed by `store` is NOT atomic!). Both replicas read `contains == false` at the same millisecond and process the webhook tw"
+    "snippet": "✓ ANSWER Object Store v2 is eventually consistent across nodes for concurrent sub-100ms check-then-store calls (`contains` followed by `store` is NOT atomic!). Both replicas read `contains == false` at the same millisecond and process the webhook tw",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-zz-q15",
@@ -4497,7 +4953,13 @@
     "modTitle": "RAML 1.0 vs OpenAPI (OAS 3.1/3.2) & Top 15 Senior Scenarios",
     "category": "Enterprise Architect Masterclass",
     "role": "Architect",
-    "snippet": "✓ ANSWER Use a 4-step consulting structure: (1) Anchor on the business requirement (SLA, volume, compliance, team skills). (2) Compare 2–3 concrete options across Cost, Latency, Resiliency, Governance & Time-to-Market. (3) State your clear recommend"
+    "snippet": "✓ ANSWER Use a 4-step consulting structure: (1) Anchor on the business requirement (SLA, volume, compliance, team skills). (2) Compare 2–3 concrete options across Cost, Latency, Resiliency, Governance & Time-to-Market. (3) State your clear recommend",
+    "companies": [
+      "Accenture",
+      "Deloitte",
+      "EPAM",
+      "PwC"
+    ]
   },
   {
     "id": "mod-aaa-q1",
@@ -4768,5 +5230,249 @@
     "category": "DataWeave 2.0 Masterclass",
     "role": "senior / architect",
     "snippet": "Because auto-scaling takes minutes, I protect fixed vCores immediately with edge Spike Control and Rate Limiting (429 Retry-After), Redis/HTTP caching for reads, async Anypoint MQ + 202 Accepted for writes, strict HTTP t"
+  },
+  {
+    "id": "mod-ccc-q1",
+    "tag": "Q1",
+    "title": "VM Queue vs JMS — What Is the Exact Difference & When Should You Choose Which?",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / senior",
+    "companies": [
+      "Deloitte",
+      "Accenture",
+      "TCS",
+      "Infosys",
+      "Capgemini",
+      "Cognizant"
+    ],
+    "snippet": "VM Queue is lightweight and only for internal communication inside a single Mule app, while JMS uses an external broker like ActiveMQ or IBM MQ for reliable cross-app queues, topics, DLQs, and XA transactions. On CloudHu"
+  },
+  {
+    "id": "mod-ccc-q2",
+    "tag": "Q2",
+    "title": "VM Queue vs Anypoint MQ — Key Differences on CloudHub 2.0",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / senior",
+    "companies": [
+      "Deloitte",
+      "PwC",
+      "Accenture",
+      "Infosys",
+      "Genpact"
+    ],
+    "snippet": "Use VM only for free, internal async handoffs inside one app. Use Anypoint MQ whenever separate CloudHub 2.0 apps must communicate reliably with FIFO ordering, exchanges, DLQs, manual acknowledgements, or monitoring."
+  },
+  {
+    "id": "mod-ccc-q3",
+    "tag": "Q3",
+    "title": "Flow vs Subflow vs Private Flow — Side-by-Side Comparison",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer",
+    "companies": [
+      "TCS",
+      "Infosys",
+      "Cognizant",
+      "Wipro",
+      "Capgemini",
+      "Hexaware"
+    ],
+    "snippet": "A Flow has both an Event Source and its own Error Handler. A Private Flow has an Error Handler but no Event Source, great for isolated error logic. A Subflow has neither — it inherits the caller's error handler and share"
+  },
+  {
+    "id": "mod-ccc-q4",
+    "tag": "Q4",
+    "title": "Batch Job vs ForEach vs Parallel ForEach — Which One Should You Use?",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / senior",
+    "companies": [
+      "Deloitte",
+      "Accenture",
+      "TCS",
+      "Infosys",
+      "Persistent",
+      "EPAM"
+    ],
+    "snippet": "Use ForEach for small sequential lists where original payload matters, Parallel ForEach with maxConcurrency for medium concurrent API fan-outs preserving order, and Batch Job for large asynchronous ETL of tens of thousan"
+  },
+  {
+    "id": "mod-ccc-q5",
+    "tag": "Q5",
+    "title": "Try Scope vs Global Error Handler — When Do You Use Each?",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / senior",
+    "companies": [
+      "Accenture",
+      "TCS",
+      "Cognizant",
+      "Capgemini",
+      "Genpact"
+    ],
+    "snippet": "I use Try Scope locally for transactions or letting one non-critical step fail gracefully inside a loop. I use a Global Error Handler app-wide to standardize JSON error responses, HTTP statuses, and logging without dupli"
+  },
+  {
+    "id": "mod-ccc-q6",
+    "tag": "Q6",
+    "title": "Runtime Fabric (RTF) vs CloudHub 2.0 — Architecture, Control & Cost Differences",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "architect",
+    "companies": [
+      "Deloitte",
+      "PwC",
+      "Accenture",
+      "EPAM",
+      "IBM"
+    ],
+    "snippet": "CloudHub 2.0 is fully managed by MuleSoft with zero Kubernetes ops overhead. Runtime Fabric runs inside your own EKS/AKS/GKE cluster, chosen when strict data residency, air-gapped networks, or sub-millisecond on-prem lat"
+  },
+  {
+    "id": "mod-ccc-q7",
+    "tag": "Q7",
+    "title": "Persistent vs Transient Queue (VM & Object Store) — Durability vs Speed",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / senior",
+    "companies": [
+      "TCS",
+      "Infosys",
+      "Wipro",
+      "Hexaware",
+      "Persistent"
+    ],
+    "snippet": "Transient stores live in memory — fast, but lost on restart. Persistent stores survive crashes at a small serialization cost, so I always choose persistent OSv2 or Anypoint MQ for watermarks, replay IDs, and business-cri"
+  },
+  {
+    "id": "mod-ccc-q8",
+    "tag": "Q8",
+    "title": "Choice Router vs First Successful — Exact Behavior Difference",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer",
+    "companies": [
+      "TCS",
+      "Cognizant",
+      "Capgemini",
+      "Genpact",
+      "Tech Mahindra"
+    ],
+    "snippet": "Choice is a conditional if/else router that picks the first matching DataWeave expression. First Successful ignores conditions and tries each route in order until one completes without throwing an error, making it ideal "
+  },
+  {
+    "id": "mod-ccc-q9",
+    "tag": "Q9",
+    "title": "RAML Trait vs ResourceType — Exact Difference with Example",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / senior",
+    "companies": [
+      "Deloitte",
+      "Accenture",
+      "Infosys",
+      "TCS",
+      "Hexaware"
+    ],
+    "snippet": "In RAML 1.0, a Trait applies reusable headers, query params, or error responses to an individual HTTP method via 'is:', whereas a ResourceType defines a full resource template across multiple methods via 'type:'."
+  },
+  {
+    "id": "mod-ccc-q10",
+    "tag": "Q10",
+    "title": "Query Params vs URI Params vs HTTP Headers — When to Use Each in REST APIs",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer",
+    "companies": [
+      "TCS",
+      "Infosys",
+      "Wipro",
+      "Cognizant",
+      "Tech Mahindra"
+    ],
+    "snippet": "URI params identify a specific resource (/orders/{id}), query params handle optional filtering, sorting, and pagination, and headers carry metadata like auth tokens, correlationId, and Idempotency-Key so sensitive values"
+  },
+  {
+    "id": "mod-ccc-q11",
+    "tag": "Q11",
+    "title": "POST vs PUT vs PATCH — Idempotency, Safety & Status Codes",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / senior",
+    "companies": [
+      "Deloitte",
+      "Accenture",
+      "Capgemini",
+      "Infosys",
+      "EPAM"
+    ],
+    "snippet": "POST creates resources and isn't idempotent without an Idempotency-Key. PUT fully replaces a resource at a known URI and is strictly idempotent. PATCH applies a partial update with only the changed fields."
+  },
+  {
+    "id": "mod-ccc-q12",
+    "tag": "Q12",
+    "title": "SOAP vs REST — When Do Enterprises Still Choose SOAP Over REST?",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer / architect",
+    "companies": [
+      "TCS",
+      "Infosys",
+      "Wipro",
+      "IBM",
+      "Genpact"
+    ],
+    "snippet": "REST wins for modern web, mobile, and lightweight JSON APIs. Enterprises still keep SOAP for strict WSDL contracts, WS-Security message-level signing, and banking/ERP integrations — in MuleSoft I wrap SOAP inside a Syste"
+  },
+  {
+    "id": "mod-ccc-q13",
+    "tag": "Q13",
+    "title": "OAuth 2.0 vs Basic Auth vs Client ID Enforcement in Anypoint API Manager",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "senior / architect",
+    "companies": [
+      "Deloitte",
+      "PwC",
+      "Accenture",
+      "Capgemini",
+      "Hexaware"
+    ],
+    "snippet": "Basic Auth sends static credentials on every call. Client ID Enforcement identifies consumer apps and unlocks SLA tiers in API Manager. OAuth 2.0 is the enterprise standard because it uses short-lived scoped tokens with "
+  },
+  {
+    "id": "mod-ccc-q14",
+    "tag": "Q14",
+    "title": "vars vs attributes vs payload — What Survives an HTTP Request or Flow-Ref?",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "developer",
+    "companies": [
+      "TCS",
+      "Infosys",
+      "Cognizant",
+      "Capgemini",
+      "Tech Mahindra",
+      "Hexaware"
+    ],
+    "snippet": "Payload holds the body and attributes hold transport metadata — both get overwritten by connectors like HTTP Request unless saved with a target variable. vars persist across flow-ref and connectors inside the event, but "
+  },
+  {
+    "id": "mod-ccc-q15",
+    "tag": "Q15",
+    "title": "Shared Space vs Private Space (CloudHub 2.0) — Networking, Security & Cost",
+    "modTitle": "Top 15 'X vs Y' MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 & More)",
+    "category": "Rapid Review & Cheat Sheets",
+    "role": "senior / architect",
+    "companies": [
+      "Deloitte",
+      "PwC",
+      "Accenture",
+      "EPAM",
+      "Persistent"
+    ],
+    "snippet": "Shared Space is multi-tenant with public endpoints only — fine for sandboxes or simple SaaS APIs. Private Space gives you an isolated CIDR network, VPN/Transit Gateway connectivity, custom TLS/mTLS certs, static IPs, and"
   }
 ]

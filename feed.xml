@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>MuleSoft 530 Interview Q&amp;As &amp; Topic Study Guides</title>
+    <title>MuleSoft 545 Interview Q&amp;As &amp; Topic Study Guides</title>
     <link>https://niranjanpotter.github.io/</link>
     <atom:link href="https://niranjanpotter.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>500 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 54 deep-dive topic modules.</description>
+    <description>500 MuleSoft 4.x scenario interview questions, live DataWeave 2.0 labs, and 55 deep-dive topic modules.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 10:00:00 +0000</lastBuildDate>
     <item>
-      <title>MuleSoft 530 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
+      <title>MuleSoft 545 Scenario Interview Q&amp;As &amp; Live DataWeave 2.0 Lab (2026)</title>
       <link>https://niranjanpotter.github.io/</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Interactive MuleSoft interview preparation hub with 500 real-world scenarios across 55 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
+      <description>Interactive MuleSoft interview preparation hub with 500 real-world scenarios across 56 modules, live DataWeave 2.0 playground, and timed mock tests.</description>
     </item>
     <item>
       <title>Advanced DataWeave 2.0 Functions &amp; Real-World Transformations — MuleSoft Interview Q&amp;A (2026)</title>
@@ -85,14 +85,14 @@
       <description>DataWeave 2.0 Complete Standard Library Reference</description>
     </item>
     <item>
-      <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 530 Q&amp;A Hub</title>
+      <title>DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 545 Q&amp;A Hub</title>
       <link>https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
       <description>29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...</description>
     </item>
     <item>
-      <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 530 Q&amp;A Hub</title>
+      <title>DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 545 Q&amp;A Hub</title>
       <link>https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html</link>
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
@@ -363,6 +363,13 @@
       <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-scatter-gather-router-deep-dive.html</guid>
       <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
       <description>Multithreaded parallel calls, composite routing, output payload structure, and partial route failure handling.</description>
+    </item>
+    <item>
+      <title>Top 15 'X vs Y' MuleSoft Interview Comparisons</title>
+      <link>https://niranjanpotter.github.io/topics/mulesoft-top-15-x-vs-y-interview-comparisons.html</link>
+      <guid isPermaLink="true">https://niranjanpotter.github.io/topics/mulesoft-top-15-x-vs-y-interview-comparisons.html</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Top 15 'X vs Y' MuleSoft Interview Comparisons</description>
     </item>
     <item>
       <title>Top 20 Interview Traps &amp; Senior Corrections (T1-T20) — MuleSoft Interview Q&amp;A (2026)</title>

@@ -26907,3 +26907,495 @@ payload map { id: $.id, total: $.total }]]&gt;&lt;/ee:set-payload&gt;
 </div>
 </div>
 </div></section>
+<section aria-labelledby="mod-ccc-title" class="blog-article" data-category="Rapid Review &amp; Cheat Sheets" data-role="Developer / Senior / Architect" id="mod-ccc">
+<div class="article-header">
+<div class="article-meta">
+<span class="badge badge-lead">Module CCC</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR / ARCHITECT]</span>
+<span class="badge badge-primary">Rapid Review &amp; Cheat Sheets</span>
+<span>⏱️ 18 min read</span>
+<span>⚖️ 15 Classic Comparisons</span>
+</div>
+<h2 class="article-title" id="mod-ccc-title">⚖️ Top 15 &#x27;X vs Y&#x27; MuleSoft Interview Comparisons (VM vs JMS, RTF vs CH2 &amp; More)</h2>
+<p class="article-excerpt">The 15 most-asked "X vs Y" differences in Deloitte, PwC, Accenture, TCS, Infosys, Cognizant, Capgemini, Genpact, Persistent, Hexaware, Wipro &amp; EPAM interviews — VM vs JMS, VM vs Anypoint MQ, Flow vs Subflow vs Private Flow, Batch vs ForEach vs Parallel ForEach, Try vs Global, RTF vs CloudHub 2.0, Persistent vs Transient, Choice vs First Successful, Trait vs ResourceType, Query vs URI vs Headers, POST vs PUT vs PATCH, SOAP vs REST, OAuth vs Basic vs Client ID, vars vs attributes vs payload, and Shared vs Private Space.</p>
+</div>
+<div class="faq-card" data-role="developer / senior" data-companies="Deloitte,Accenture,TCS,Infosys,Capgemini,Cognizant" id="mod-ccc-q1">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q1</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">VM Queue vs JMS — What Is the Exact Difference &amp; When Should You Choose Which?</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Capgemini</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Cognizant</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p"><strong>VM (Virtual Machine) Queue</strong> is an internal, lightweight, in-runtime Mule queue for communication <em>within the same Mule app</em> (or same domain on-prem). <strong>JMS (Java Message Service)</strong> is a standard external messaging protocol (ActiveMQ, IBM MQ, Artemis, Solace) used to decouple <em>different applications</em> reliably across systems.</p><ul><li><strong>Scope:</strong> VM = intra-app / same cluster; JMS = cross-app, enterprise-wide pub/sub &amp; queues.</li><li><strong>Features:</strong> VM has simple transient/persistent queues only; JMS supports topics (pub/sub), message selectors, DLQs, XA transactions, and rich broker HA.</li><li><strong>CloudHub 2.0 trap:</strong> VM persistent queues do <strong>not</strong> share across separate CloudHub 2.0 apps — use <strong>Anypoint MQ</strong> or external JMS/Kafka for inter-app messaging!</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"VM Queue is lightweight and only for internal communication inside a single Mule app, while JMS uses an external broker like ActiveMQ or IBM MQ for reliable cross-app queues, topics, DLQs, and XA transactions. On CloudHub 2.0 I use Anypoint MQ instead of VM for cross-app messaging."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" data-companies="Deloitte,PwC,Accenture,Infosys,Genpact" id="mod-ccc-q2">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q2</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">VM Queue vs Anypoint MQ — Key Differences on CloudHub 2.0</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">PwC</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Genpact</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p"><strong>VM Queue</strong> runs inside the Mule app runtime itself with minimal monitoring and no cross-app sharing. <strong>Anypoint MQ</strong> is MuleSoft's fully managed cloud messaging service built for multi-app, multi-region enterprise integrations.</p><ul><li><strong>Sharing:</strong> VM = single app only; Anypoint MQ = shared across multiple Mule apps &amp; even non-Mule apps via REST API.</li><li><strong>Reliability:</strong> Anypoint MQ adds built-in <strong>FIFO queues</strong>, <strong>Dead Letter Queues (DLQ)</strong>, message exchanges (fan-out), TTL, client-side MANUAL ack, and Anypoint Console visibility.</li><li><strong>Cost:</strong> VM is free inside your worker; Anypoint MQ is billed by API calls / add-on license.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Use VM only for free, internal async handoffs inside one app. Use Anypoint MQ whenever separate CloudHub 2.0 apps must communicate reliably with FIFO ordering, exchanges, DLQs, manual acknowledgements, or monitoring."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" data-companies="TCS,Infosys,Cognizant,Wipro,Capgemini,Hexaware" id="mod-ccc-q3">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q3</span>
+<span class="badge badge-lead">[DEVELOPER / CORE]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Flow vs Subflow vs Private Flow — Side-by-Side Comparison</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Cognizant</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Wipro</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Capgemini</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Hexaware</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Flow:</strong> Has an Event Source (HTTP Listener, Scheduler, MQ), its <strong>own Error Handler</strong>, and runs in its own execution context when invoked via <code>flow-ref</code>.</li><li><strong>Private Flow:</strong> Same as a Flow (has its <strong>own Error Handler</strong>), but has <strong>NO Event Source</strong> — invoked only via <code>flow-ref</code>. Ideal for isolating error handling for a reusable component.</li><li><strong>Subflow:</strong> Has <strong>NO Event Source</strong> and <strong>NO Error Handler</strong> — inherits the calling flow's error handler and runs synchronously in the caller's context. Best for grouping clean reusable logic steps.</li></ul><p class="doc-p"><strong>Variables rule:</strong> All <code>vars</code> passed into a Subflow or Private Flow via <code>flow-ref</code> remain accessible and any changes stay visible back in the caller (unlike crossing an HTTP Request boundary).</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"A Flow has both an Event Source and its own Error Handler. A Private Flow has an Error Handler but no Event Source, great for isolated error logic. A Subflow has neither — it inherits the caller&#x27;s error handler and shares variables cleanly via flow-ref."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" data-companies="Deloitte,Accenture,TCS,Infosys,Persistent,EPAM" id="mod-ccc-q4">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q4</span>
+<span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Batch Job vs ForEach vs Parallel ForEach — Which One Should You Use?</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Persistent</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">EPAM</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>ForEach:</strong> Sequential, synchronous, single-threaded, preserves original payload after completion (useful for small collections &lt; 100 items or strict order). One error stops the loop unless wrapped in Try.</li><li><strong>Parallel ForEach:</strong> Multi-threaded, concurrent, <strong>preserves output order</strong>, aggregates results into an array, and waits for all routes. Great for medium collections (100–2k items) calling fast APIs (always set <code>maxConcurrency</code>!).</li><li><strong>Batch Job:</strong> Asynchronous, disk/persistent queue backed, splits into <code>blockSize</code> chunks, isolates failed records cleanly (<code>ONLY_FAILURES</code>), gives summary stats in <code>On Complete</code>. Built for <strong>10k–1M+ records</strong>.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Use ForEach for small sequential lists where original payload matters, Parallel ForEach with maxConcurrency for medium concurrent API fan-outs preserving order, and Batch Job for large asynchronous ETL of tens of thousands to millions of records with failure isolation."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" data-companies="Accenture,TCS,Cognizant,Capgemini,Genpact" id="mod-ccc-q5">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q5</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Try Scope vs Global Error Handler — When Do You Use Each?</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Cognizant</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Capgemini</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Genpact</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Try Scope:</strong> Wraps a <em>specific block or connector call</em> inside a flow — ideal for local transactions (<code>transactionalAction="ALWAYS_BEGIN"</code>), swallowing a non-critical lookup error with <code>On Error Continue</code>, or isolating one step inside a <code>ForEach</code> loop so other records continue.</li><li><strong>Global Error Handler:</strong> Referenced via <code>defaultErrorHandler-ref</code> inside <code>&lt;configuration&gt;</code>; catches unhandled errors across the <em>entire application</em>, enforcing consistent HTTP status codes, JSON error envelopes, and Splunk logging without duplicating XML in every flow.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I use Try Scope locally for transactions or letting one non-critical step fail gracefully inside a loop. I use a Global Error Handler app-wide to standardize JSON error responses, HTTP statuses, and logging without duplicating handlers in every flow."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="architect" data-companies="Deloitte,PwC,Accenture,EPAM,IBM" id="mod-ccc-q6">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q6</span>
+<span class="badge badge-architect">[ARCHITECT]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Runtime Fabric (RTF) vs CloudHub 2.0 — Architecture, Control &amp; Cost Differences</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">PwC</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">EPAM</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">IBM</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Infrastructure Ownership:</strong> CloudHub 2.0 is fully MuleSoft-managed Kubernetes (zero cluster patching/upgrades). RTF runs on <em>your</em> Kubernetes cluster (EKS, AKS, GKE, OpenShift) or self-managed VMs.</li><li><strong>Data Sovereignty &amp; Latency:</strong> Choose RTF when regulatory rules (HIPAA/PCI-DSS/sovereign cloud) require payloads to stay inside your datacenter/VPC or need ultra-low local latency to on-prem ERPs.</li><li><strong>Ops Overhead:</strong> CloudHub 2.0 wins for speed and small ops teams; RTF requires a dedicated Kubernetes/SRE team for node scaling, ingress certs, and cluster upgrades.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"CloudHub 2.0 is fully managed by MuleSoft with zero Kubernetes ops overhead. Runtime Fabric runs inside your own EKS/AKS/GKE cluster, chosen when strict data residency, air-gapped networks, or sub-millisecond on-prem latency justify managing Kubernetes yourself."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" data-companies="TCS,Infosys,Wipro,Hexaware,Persistent" id="mod-ccc-q7">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q7</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Persistent vs Transient Queue (VM &amp; Object Store) — Durability vs Speed</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Wipro</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Hexaware</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Persistent</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Transient (In-Memory):</strong> Faster, zero disk/network serialization overhead, <strong>lost immediately</strong> if a worker crashes or restarts. Good for short-lived non-critical caches or intra-request temp data.</li><li><strong>Persistent:</strong> Backed by disk/persistent store; survives worker restarts and crashes, but slightly slower due to serialization and I/O. Required for critical orders, watermarks, replay IDs, and guaranteed delivery.</li></ul><p class="doc-p"><strong>CloudHub 2.0 note:</strong> Use <strong>Object Store v2</strong> (persistent) for watermarks/tokens and <strong>Anypoint MQ</strong> for persistent cross-app queues.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Transient stores live in memory — fast, but lost on restart. Persistent stores survive crashes at a small serialization cost, so I always choose persistent OSv2 or Anypoint MQ for watermarks, replay IDs, and business-critical messages."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" data-companies="TCS,Cognizant,Capgemini,Genpact,Tech Mahindra" id="mod-ccc-q8">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q8</span>
+<span class="badge badge-lead">[DEVELOPER / CORE]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Choice Router vs First Successful — Exact Behavior Difference</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Cognizant</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Capgemini</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Genpact</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Tech Mahindra</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Choice Router:</strong> Evaluates DataWeave boolean conditions (<code>when</code>) top-to-bottom and executes <strong>only the first matching branch</strong> (or <code>otherwise</code>). It is an <code>if / else if / else</code> conditional router.</li><li><strong>First Successful:</strong> Executes child routes sequentially <em>regardless of conditions</em> until <strong>one route succeeds without throwing an error</strong>. If route 1 fails with timeout/500, it automatically falls back to route 2 (active-passive failover).</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Choice is a conditional if/else router that picks the first matching DataWeave expression. First Successful ignores conditions and tries each route in order until one completes without throwing an error, making it ideal for backup failover."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" data-companies="Deloitte,Accenture,Infosys,TCS,Hexaware" id="mod-ccc-q9">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q9</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">RAML Trait vs ResourceType — Exact Difference with Example</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Hexaware</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Trait:</strong> Applies reusable behavior to a <strong>single HTTP method</strong> (e.g., <code>pageable</code> query params on <code>GET</code>, <code>errorResponses</code>, <code>client-id-required</code> headers). Applied with <code>is: [pageable]</code>.</li><li><strong>ResourceType:</strong> Defines the reusable template for an <strong>entire resource</strong> and multiple HTTP methods inside it (e.g., <code>collection</code> with both <code>GET</code> &amp; <code>POST</code>, or <code>member</code> with <code>GET/PUT/DELETE</code>). Applied with <code>type: collection</code>.</li></ul><p class="doc-p"><strong>OAS equivalent:</strong> In OpenAPI 3.1/3.2, both map to reusable <code>components/parameters</code>, <code>components/responses</code>, and <code>$ref</code> fragments.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"In RAML 1.0, a Trait applies reusable headers, query params, or error responses to an individual HTTP method via &#x27;is:&#x27;, whereas a ResourceType defines a full resource template across multiple methods via &#x27;type:&#x27;."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" data-companies="TCS,Infosys,Wipro,Cognizant,Tech Mahindra" id="mod-ccc-q10">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q10</span>
+<span class="badge badge-lead">[DEVELOPER / CORE]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Query Params vs URI Params vs HTTP Headers — When to Use Each in REST APIs</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Wipro</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Cognizant</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Tech Mahindra</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>URI Params (<code>/orders/{orderId}</code>):</strong> Identify a <strong>specific required resource</strong> in the path hierarchy.</li><li><strong>Query Params (<code>/orders?status=OPEN&amp;limit=50</code>):</strong> Optional <strong>filtering, sorting, searching, and pagination</strong>.</li><li><strong>HTTP Headers (<code>Authorization</code>, <code>X-Correlation-Id</code>, <code>Idempotency-Key</code>):</strong> <strong>Metadata</strong> — auth tokens, tracing IDs, content negotiation, and idempotency keys (never put secrets in URLs — URLs get logged in proxies/access logs!).</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"URI params identify a specific resource (/orders/{id}), query params handle optional filtering, sorting, and pagination, and headers carry metadata like auth tokens, correlationId, and Idempotency-Key so sensitive values never leak into URL logs."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" data-companies="Deloitte,Accenture,Capgemini,Infosys,EPAM" id="mod-ccc-q11">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q11</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">POST vs PUT vs PATCH — Idempotency, Safety &amp; Status Codes</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Capgemini</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">EPAM</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>POST:</strong> Creates a new resource (or triggers an action). <strong>NOT idempotent</strong> by default — repeating POST creates duplicates unless protected by an <code>Idempotency-Key</code>. Typical status: <code>201 Created</code> (or <code>202 Accepted</code> async).</li><li><strong>PUT:</strong> <strong>Full replacement</strong> of a resource at a known URI (<code>PUT /customers/101</code>). <strong>Idempotent</strong> — calling it 5 times yields the same final state. Status: <code>200 OK</code> / <code>204 No Content</code>.</li><li><strong>PATCH:</strong> <strong>Partial update</strong> (send only changed fields, e.g., <code>{ "email": "new@co.com" }</code>). Generally idempotent for field assignment (though not always for relative increments).</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"POST creates resources and isn&#x27;t idempotent without an Idempotency-Key. PUT fully replaces a resource at a known URI and is strictly idempotent. PATCH applies a partial update with only the changed fields."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / architect" data-companies="TCS,Infosys,Wipro,IBM,Genpact" id="mod-ccc-q12">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q12</span>
+<span class="badge badge-lead">[DEVELOPER / ARCHITECT]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">SOAP vs REST — When Do Enterprises Still Choose SOAP Over REST?</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Wipro</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">IBM</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Genpact</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Protocol &amp; Format:</strong> SOAP is a strict protocol using XML + WSDL contracts (supports HTTP, JMS, SMTP); REST is an architectural style over HTTP supporting lightweight JSON, XML, or binary payloads.</li><li><strong>Security &amp; Standards:</strong> SOAP includes built-in <strong>WS-Security</strong> (message-level encryption/signing), <strong>WS-ReliableMessaging</strong>, and ACID/WS-AtomicTransaction — making it common in legacy banking, telecom, SAP, and government systems.</li><li><strong>MuleSoft pattern:</strong> Wrap legacy SOAP backends using the <strong>Web Service Consumer</strong> connector inside a <strong>System API</strong> and expose clean JSON REST (or OAS 3.2 MCP tools) upstream.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"REST wins for modern web, mobile, and lightweight JSON APIs. Enterprises still keep SOAP for strict WSDL contracts, WS-Security message-level signing, and banking/ERP integrations — in MuleSoft I wrap SOAP inside a System API and expose clean REST upstream."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="senior / architect" data-companies="Deloitte,PwC,Accenture,Capgemini,Hexaware" id="mod-ccc-q13">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q13</span>
+<span class="badge badge-senior">[SENIOR / ARCHITECT]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">OAuth 2.0 vs Basic Auth vs Client ID Enforcement in Anypoint API Manager</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">PwC</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Capgemini</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Hexaware</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Basic Auth:</strong> Static Base64-encoded username/password sent on every request. Zero token expiry or scoping — weak for production APIs.</li><li><strong>Client ID Enforcement:</strong> Verifies app identity (<code>client_id</code> + <code>client_secret</code>) against Exchange/API Manager contracts and enables SLA tiers/analytics. Better than Basic Auth, but still static long-lived secrets.</li><li><strong>OAuth 2.0 (JWT / Client Credentials / Auth Code):</strong> Short-lived bearer tokens with fine-grained <strong>scopes</strong>, centralized revocation, zero shared passwords, and standard support for external IdPs (Okta, Entra ID, Ping). Recommended for all external and sensitive APIs.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Basic Auth sends static credentials on every call. Client ID Enforcement identifies consumer apps and unlocks SLA tiers in API Manager. OAuth 2.0 is the enterprise standard because it uses short-lived scoped tokens with external IdPs like Okta or Entra ID."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" data-companies="TCS,Infosys,Cognizant,Capgemini,Tech Mahindra,Hexaware" id="mod-ccc-q14">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q14</span>
+<span class="badge badge-lead">[DEVELOPER / CORE]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">vars vs attributes vs payload — What Survives an HTTP Request or Flow-Ref?</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">TCS</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Infosys</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Cognizant</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Capgemini</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Tech Mahindra</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Hexaware</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong><code>payload</code>:</strong> The main message body. <strong>Overwritten</strong> after an HTTP Request, DB Select, or Transform Message (use <code>target</code> attribute to preserve the original payload!).</li><li><strong><code>attributes</code>:</strong> Transport metadata (HTTP headers, queryParams, uriParams, statusCode). <strong>Overwritten</strong> by the next connector response! Save anything needed later (like <code>correlationId</code> or <code>uriParams.id</code>) into a variable immediately.</li><li><strong><code>vars</code>:</strong> Custom Mule variables. <strong>Survive</strong> across <code>flow-ref</code> (Subflow &amp; Private Flow) and connector calls inside the same Mule event — do <strong>not</strong> cross external HTTP/MQ boundaries unless passed explicitly as headers/body.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Payload holds the body and attributes hold transport metadata — both get overwritten by connectors like HTTP Request unless saved with a target variable. vars persist across flow-ref and connectors inside the event, but never cross external HTTP calls."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="senior / architect" data-companies="Deloitte,PwC,Accenture,EPAM,Persistent" id="mod-ccc-q15">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q15</span>
+<span class="badge badge-architect">[SENIOR / ARCHITECT]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module CCC</span>
+</div>
+<h3 class="q-title">Shared Space vs Private Space (CloudHub 2.0) — Networking, Security &amp; Cost</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px 0;"><span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Deloitte</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">PwC</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Accenture</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">EPAM</span> <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;">Persistent</span></div>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Crisp Comparison &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">⚖️ X vs Y Comparison</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<ul><li><strong>Shared Space:</strong> Multi-tenant MuleSoft-managed regional cluster. Public HTTPS endpoint only — no VPN, no Transit Gateway, no custom domain/mTLS ingress, no static outbound IP. Great for dev sandboxes or simple public SaaS-to-SaaS integrations.</li><li><strong>Private Space:</strong> Dedicated isolated virtual network (CIDR block) per org/environment with <strong>IPsec VPN / AWS Transit Gateway</strong> to on-prem ERPs, private internal endpoints, custom TLS/mTLS ingress certs, static egress IPs, and firewall rules. Standard for enterprise PROD.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Shared Space is multi-tenant with public endpoints only — fine for sandboxes or simple SaaS APIs. Private Space gives you an isolated CIDR network, VPN/Transit Gateway connectivity, custom TLS/mTLS certs, static IPs, and internal endpoints required for enterprise production."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>

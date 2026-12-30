@@ -1,4 +1,4 @@
-# MuleSoft Interview Hub (530 Q&As · 104 DataWeave Labs)
+# MuleSoft Interview Hub (545 Q&As · 104 DataWeave Labs)
 
 A high-performance, mobile-optimized static knowledge hub containing **485 real-world scenario-based MuleSoft interview questions**, **104 solved DataWeave 2.0 coding exercises**, Interactive Learning Studio, architectural diagrams, and live DataWeave 2.0 playground.
 
@@ -11,7 +11,7 @@ A high-performance, mobile-optimized static knowledge hub containing **485 real-
 
 ```text
 niranjanpotter.github.io/
-├── index.html                 # Main knowledge hub with 55 modules & 530 Q&A cards
+├── index.html                 # Main knowledge hub with 56 modules & 545 Q&A cards
 ├── sitemap.xml                # Canonical XML sitemap for search engine indexing
 ├── robots.txt                 # Search engine crawler policies and sitemap pointer
 ├── 404.html                   # Custom brand-consistent 404 error page
