@@ -4588,5 +4588,140 @@
     "category": "DataWeave 2.0 Masterclass",
     "role": "senior / architect",
     "snippet": "For enterprise polish I use dw::util::Values (mask, update, path), Coercions for safe parsing, Timer to benchmark scripts, Diff for change detection, and Math helpers. Shared DWL helpers go into a versioned Exchange cust"
+  },
+  {
+    "id": "mod-bbb-q1",
+    "tag": "Q1",
+    "title": "DW Lab: Remove Specific Elements from an Array (arr - 2 - 'b') and Keys from an Object (payload - 'code')",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer",
+    "snippet": "In DataWeave 2.0 I use the minus operator to drop single elements or keys cleanly, and double-minus (--) to subtract a whole list of values or keys in one expression without extra filter loops."
+  },
+  {
+    "id": "mod-bbb-q2",
+    "tag": "Q2",
+    "title": "DW Lab: Swap or Reorder Words in a String ('Mule Hello' -> 'Hello Mule', 'Mule world Hello' -> 'Hello Mule world')",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer",
+    "snippet": "I split the string on whitespace, reverse words with the [-1 to 0] slice or reorder by index position, and rejoin with joinBy. Using regex whitespace splitting avoids empty tokens on messy input."
+  },
+  {
+    "id": "mod-bbb-q3",
+    "tag": "Q3",
+    "title": "DW Lab: Find the Most Frequently Occurring Character in a String",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "I strip whitespace, split into characters, groupBy character, project each group's key and sizeOf via pluck, and pick the winner with maxBy $.count in one linear pass."
+  },
+  {
+    "id": "mod-bbb-q4",
+    "tag": "Q4",
+    "title": "DW Lab: Split '192,88.99.0/25' on Multiple Delimiters (Comma, Period, Slash) Using Regex",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer",
+    "snippet": "DataWeave's splitBy takes a regex directly, so /[,.\\/]/ splits commas, dots, and slashes in a single pass. Adding a plus quantifier collapses repeated delimiters without blank elements."
+  },
+  {
+    "id": "mod-bbb-q5",
+    "tag": "Q5",
+    "title": "DW Lab: Get Current Timestamp in IST (now() >> 'IST') and Format a LocalDateTime String",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer",
+    "snippet": "I convert timezones using the >> operator with IANA zone IDs like Asia/Kolkata for reliability, and coerce strings to LocalDateTime before applying { format: ... } masks."
+  },
+  {
+    "id": "mod-bbb-q6",
+    "tag": "Q6",
+    "title": "DW Lab: Calculate Year of Birth from Age & Generate Sequential Keys ('user 1', 'user 2', ...)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer",
+    "snippet": "I compute birth years dynamically using now().year minus age and build dynamic sequential keys with ('user ' ++ (index + 1)), always parenthesizing index math so ++ concatenation never hits precedence errors."
+  },
+  {
+    "id": "mod-bbb-q7",
+    "tag": "Q7",
+    "title": "DW Lab: Remove All Empty & Null Values from an Object (null, '', [], {}) — filterObject vs skipNullOn",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "skipNullOn='everywhere' removes only nulls, not empty strings, arrays, or objects. To strip all empty fields while safely keeping 0 and false, I use filterObject checking v != null, '', [], and {}."
+  },
+  {
+    "id": "mod-bbb-q8",
+    "tag": "Q8",
+    "title": "DW Lab: Convert JSON Array to XML Emitting an Empty <skill/> Tag When Missing or Null",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "In XML output, setting skill: u.skill default null emits a self-closing <skill/> tag when the field is absent, and wrapping the map in parentheses expands array items into repeated <user> elements."
+  },
+  {
+    "id": "mod-bbb-q9",
+    "tag": "Q9",
+    "title": "DW Lab: Aggregate Duplicate Items (Total Order Value per Item & Total Population per Country)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "To sum duplicate items or group totals per country, I groupBy the key field, iterate groups via pluck, and apply sum() directly over the multi-value selector like grp.orderValue."
+  },
+  {
+    "id": "mod-bbb-q10",
+    "tag": "Q10",
+    "title": "DW Lab: Filter Repeating XML Elements Using the Multi-Value Selector (.*)",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer",
+    "snippet": "With XML payloads I always use the multi-value selector (.*) instead of single-dot access, because single-dot returns only the first element while .* safely returns an array even for a single record."
+  },
+  {
+    "id": "mod-bbb-q11",
+    "tag": "Q11",
+    "title": "DW Lab: Parse Delimited Key-Value String ('UID=101;PN=ABC;ENV=PROD;') into Structured JSON",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer / senior",
+    "snippet": "I split on semicolons, filter out blank trailing tokens, split each pair on equals (or substringBefore/After when values contain '='), and fold them into a JSON object with reduce."
+  },
+  {
+    "id": "mod-bbb-q12",
+    "tag": "Q12",
+    "title": "DW Lab: Filter by Custom Date Format (dd/MM/yyyy > 1966-12-31) & Replace Company Name Across Records",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "developer",
+    "snippet": "I always coerce non-ISO strings using as Date { format: 'dd/MM/yyyy' } before comparing to a date literal so alphabetical sorting bugs never happen, and use the update operator with replace for clean field updates."
+  },
+  {
+    "id": "mod-bbb-q13",
+    "tag": "Q13",
+    "title": "Scenario: A Batch Job of 1,000,000 Records Fails at Record 800,000 — How Do You Make It Resumable Without Reprocessing Everything?",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "senior / architect",
+    "snippet": "I don't trust a single 1M-record run to never restart. I chunk sorted inputs, checkpoint the committed watermark in persistent Object Store v2 or SQL, make writes idempotent by external ID, and isolate bad rows with ONLY"
+  },
+  {
+    "id": "mod-bbb-q14",
+    "tag": "Q14",
+    "title": "Scenario: How Do You Modernize Legacy FTP, JMS, and MQ Integrations Without a Risky Big-Bang Rewrite?",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "architect",
+    "snippet": "I avoid big-bang rewrites with an incremental Strangler-Fig API-led rollout: wrap legacy backends in System APIs, extract logic into Process APIs, shadow-run to prove parity, and cut over one domain at a time with instan"
+  },
+  {
+    "id": "mod-bbb-q15",
+    "tag": "Q15",
+    "title": "Scenario: Users Double-Click 'Submit Order' (or Mobile Retries on Slow 4G) — How Do You Prevent Duplicate Orders?",
+    "modTitle": "DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As)",
+    "category": "DataWeave 2.0 Masterclass",
+    "role": "senior / architect",
+    "snippet": "Disabling the UI button alone never stops network retries. I require a client-generated Idempotency-Key, claim it atomically in Redis SET NX, DynamoDB conditional write, or SQL UNIQUE, and replay the original order respo"
   }
 ]

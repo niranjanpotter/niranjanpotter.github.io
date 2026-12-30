@@ -26189,3 +26189,580 @@ output application/json
 </div>
 </div>
 </section>
+<section aria-labelledby="mod-bbb-title" class="blog-article" data-category="DataWeave 2.0 Masterclass" data-role="Developer / Senior / Architect" id="mod-bbb">
+<div class="article-header">
+<div class="article-meta">
+<span class="badge badge-lead">Module BBB</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR / ARCHITECT]</span>
+<span class="badge badge-primary">DataWeave 2.0 Masterclass</span>
+<span>⏱️ 25 min read</span>
+<span>💻 12 DW Labs + 3 Scenarios</span>
+</div>
+<h2 class="article-title" id="mod-bbb-title">🧪 DataWeave 2.0 Practice Lab — Part 3 &amp; Enterprise Scenarios (15 Verified Q&amp;As)</h2>
+<p class="article-excerpt">15 deduplicated, verified additions covering array/object subtraction, string reordering, most-frequent character, regex multi-split, IST timezone shift, empty-value filtering, XML &lt;skill/&gt; output, multi-value .* selector, duplicate-key aggregation, delimited key-value parsing, custom date filtering, resumable 1M-row Batch Jobs, Strangler-Fig legacy modernization, and double-click idempotency.</p>
+</div>
+<div class="faq-card" data-role="developer" id="mod-bbb-q1">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q1</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Remove Specific Elements from an Array (arr - 2 - &#x27;b&#x27;) and Keys from an Object (payload - &#x27;code&#x27;)</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Use DataWeave 2.0's built-in subtraction operator (<code>-</code>) for both arrays (removes all matching values) and objects (removes matching keys) without writing verbose filters:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var arr = [1, 2, 3, "a", "b"]
+var obj = { id: 101, code: "TEMP", data: "raw", status: "OK" }
+---
+{
+  cleanArr: arr - 2 - "b",          // [1, 3, "a"]
+  cleanObj: obj - "code" - "data"   // { "id": 101, "status": "OK" }
+}</code></pre><p class="doc-p"><strong>Multi-remove shortcut:</strong> For removing many values from an array or many keys from an object, use <code>--</code>: <code>arr -- [2, "b"]</code> and <code>obj -- ["code", "data"]</code>.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"In DataWeave 2.0 I use the minus operator to drop single elements or keys cleanly, and double-minus (--) to subtract a whole list of values or keys in one expression without extra filter loops."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" id="mod-bbb-q2">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q2</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Swap or Reorder Words in a String (&#x27;Mule Hello&#x27; -&gt; &#x27;Hello Mule&#x27;, &#x27;Mule world Hello&#x27; -&gt; &#x27;Hello Mule world&#x27;)</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Split on spaces, reorder using negative slice indexing (<code>[-1 to 0]</code>) or explicit index positions, and rejoin:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var s1 = "Mule Hello"
+var w  = "Mule world Hello" splitBy " "
+---
+{
+  reversed:  (s1 splitBy " ")[-1 to 0] joinBy " ",   // "Hello Mule"
+  reordered: [w[-1], w[0], w[1]] joinBy " "          // "Hello Mule world"
+}</code></pre><p class="doc-p"><strong>Safety tip:</strong> Guard against multiple spaces by trimming first or splitting with regex <code>/\s+/</code> so empty tokens do not sneak into the output.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I split the string on whitespace, reverse words with the [-1 to 0] slice or reorder by index position, and rejoin with joinBy. Using regex whitespace splitting avoids empty tokens on messy input."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" id="mod-bbb-q3">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q3</span>
+<span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Find the Most Frequently Occurring Character in a String</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Split into individual characters, ignore spaces if needed, group by character, and pick the group with the largest count using <code>maxBy</code>:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var text   = "mulesoft integration" replace " " with ""
+var groups = (text splitBy "") groupBy $
+var top    = (groups pluck ((v, k) -&gt; { char: k as String, count: sizeOf(v) })) maxBy $.count
+---
+top   // { "char": "t", "count": 3 }</code></pre><p class="doc-p"><code>maxBy $.count</code> is cleaner and safer than sorting the entire array just to take <code>[-1]</code>, and returns <code>null</code> safely on an empty input.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I strip whitespace, split into characters, groupBy character, project each group&#x27;s key and sizeOf via pluck, and pick the winner with maxBy $.count in one linear pass."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" id="mod-bbb-q4">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q4</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Split &#x27;192,88.99.0/25&#x27; on Multiple Delimiters (Comma, Period, Slash) Using Regex</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p"><code>splitBy</code> accepts a regex character class directly, letting you break mixed network/file delimiters in one shot:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+---
+"192,88.99.0/25" splitBy (/[,.\/]/)
+// Output: ["192", "88", "99", "0", "25"]</code></pre><p class="doc-p">Use <code>/[,.\/]+/</code> (with <code>+</code>) if consecutive delimiters like <code>,,</code> could appear and you want to avoid empty strings.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"DataWeave&#x27;s splitBy takes a regex directly, so /[,.\/]/ splits commas, dots, and slashes in a single pass. Adding a plus quantifier collapses repeated delimiters without blank elements."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" id="mod-bbb-q5">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q5</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Get Current Timestamp in IST (now() &gt;&gt; &#x27;IST&#x27;) and Format a LocalDateTime String</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Use the timezone shift operator (<code>&gt;&gt;</code>) for accurate zone conversion (handles UTC offsets cleanly) and format strings for downstream APIs or databases:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var raw = "2026-12-30T10:15:30.456"
+---
+{
+  istNow:    (now() &gt;&gt; "IST") as String { format: "yyyy-MM-dd HH:mm:ss" },
+  istIso:    now() &gt;&gt; "Asia/Kolkata",
+  formatted: (raw as LocalDateTime) as String { format: "yyyy-MM-dd HH:mm:ss.S" }
+}</code></pre><p class="doc-p"><strong>Best practice:</strong> Prefer IANA zone IDs like <code>"Asia/Kolkata"</code> over 3-letter abbreviations in production because abbreviations can be ambiguous across regions (e.g., CST/IST).</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I convert timezones using the &gt;&gt; operator with IANA zone IDs like Asia/Kolkata for reliability, and coerce strings to LocalDateTime before applying { format: ... } masks."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" id="mod-bbb-q6">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q6</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Calculate Year of Birth from Age &amp; Generate Sequential Keys (&#x27;user 1&#x27;, &#x27;user 2&#x27;, ...)</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Compute dynamic years off <code>now().year</code> and <strong>parenthesize</strong> <code>(index + 1)</code> before string concatenation (common DataWeave precedence trap!):</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var people = [{ name: "Asha", age: 29 }, { name: "Ravi", age: 34 }]
+---
+people map ((item, index) -&gt; {
+  ("user " ++ (index + 1)): item.name,
+  birthYear: now().year - item.age
+})
+// [{ "user 1": "Asha", "birthYear": 1997 }, { "user 2": "Ravi", "birthYear": 1992 }]</code></pre><p class="doc-p"><strong>Bug avoided:</strong> Writing <code>"user " ++ index + 1</code> fails to compile because <code>++</code> binds before <code>+</code>. Always wrap <code>(index + 1)</code> in parentheses.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I compute birth years dynamically using now().year minus age and build dynamic sequential keys with (&#x27;user &#x27; ++ (index + 1)), always parenthesizing index math so ++ concatenation never hits precedence errors."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" id="mod-bbb-q7">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q7</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Remove All Empty &amp; Null Values from an Object (null, &#x27;&#x27;, [], {}) — filterObject vs skipNullOn</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p"><code>output application/json skipNullOn="everywhere"</code> drops <strong>only</strong> <code>null</code> values — it keeps <code>""</code>, <code>[]</code>, and <code>{}</code>. Combine with <code>filterObject</code> to strip all empty values cleanly:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var inputObj = { name: "Mule", nick: "", tags: [], meta: {}, note: null, active: true }
+---
+inputObj filterObject ((v, k) -&gt; v != null and v != "" and v != [] and v != {})
+// Output: { "name": "Mule", "active": true }</code></pre><p class="doc-p"><strong>Bonus:</strong> Notice booleans (<code>false</code>) and numbers (<code>0</code>) are preserved properly — unlike a naive <code>!isEmpty(v)</code> which would fail on non-collection types.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"skipNullOn=&#x27;everywhere&#x27; removes only nulls, not empty strings, arrays, or objects. To strip all empty fields while safely keeping 0 and false, I use filterObject checking v != null, &#x27;&#x27;, [], and {}."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" id="mod-bbb-q8">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q8</span>
+<span class="badge badge-lead">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Convert JSON Array to XML Emitting an Empty &lt;skill/&gt; Tag When Missing or Null</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">In DataWeave XML output, assigning <code>null</code> emits a self-closing empty element (<code>&lt;skill/&gt;</code>) as long as <code>skipNullOn</code> is NOT enabled:</p><pre class="code-block"><code>%dw 2.0
+output application/xml
+var users = [{ name: "Ava", skill: "Mule 4" }, { name: "Ben" }]
+---
+{
+  users: {
+    (users map (u) -&gt; {
+      user: {
+        name: u.name,
+        skill: u.skill default null
+      }
+    })
+  }
+}
+/* Output:
+&lt;users&gt;
+  &lt;user&gt;&lt;name&gt;Ava&lt;/name&gt;&lt;skill&gt;Mule 4&lt;/skill&gt;&lt;/user&gt;
+  &lt;user&gt;&lt;name&gt;Ben&lt;/name&gt;&lt;skill/&gt;&lt;/user&gt;
+&lt;/users&gt; */</code></pre><p class="doc-p">Note the parentheses around <code>(users map ...)</code> — required when expanding an array into repeated XML sibling tags.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"In XML output, setting skill: u.skill default null emits a self-closing &lt;skill/&gt; tag when the field is absent, and wrapping the map in parentheses expands array items into repeated &lt;user&gt; elements."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" id="mod-bbb-q9">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q9</span>
+<span class="badge badge-senior">[DEVELOPER / SENIOR]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Aggregate Duplicate Items (Total Order Value per Item &amp; Total Population per Country)</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">This classic live-coding pattern uses <code>groupBy</code> followed by <code>valuesOf</code> (or <code>pluck</code>) and <code>sum</code>:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var orders = [
+  { item: "Book", orderValue: 20 },
+  { item: "Pen",  orderValue: 5 },
+  { item: "Book", orderValue: 30 }
+]
+---
+orders groupBy $.item pluck ((grp, key) -&gt; {
+  item: key as String,
+  total: sum(grp.orderValue)
+})
+// [{ "item": "Book", "total": 50 }, { "item": "Pen", "total": 5 }]</code></pre><p class="doc-p">Exact same pattern computes total population per country: <code>cities groupBy $.country pluck ((g, c) -&gt; { country: c as String, population: sum(g.population) })</code>.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"To sum duplicate items or group totals per country, I groupBy the key field, iterate groups via pluck, and apply sum() directly over the multi-value selector like grp.orderValue."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" id="mod-bbb-q10">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q10</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Filter Repeating XML Elements Using the Multi-Value Selector (.*)</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">In XML, single-dot selection (<code>payload.employees.employee</code>) returns only the <strong>first</strong> matching tag. Always use <code>.*</code> to collect all sibling tags into an array before filtering:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+---
+(payload.employees.*employee default []) filter ($.firstName == "Carlo")</code></pre><p class="doc-p"><strong>Gotcha:</strong> Even when an XML file has only one <code>&lt;employee&gt;</code>, <code>.*employee</code> still safely returns an array of size 1, preventing <code>filter</code> type errors.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"With XML payloads I always use the multi-value selector (.*) instead of single-dot access, because single-dot returns only the first element while .* safely returns an array even for a single record."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer / senior" id="mod-bbb-q11">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q11</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Parse Delimited Key-Value String (&#x27;UID=101;PN=ABC;ENV=PROD;&#x27;) into Structured JSON</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Real legacy APIs, mainframe headers, and syslog lines often send <code>key=value;</code> strings. Guard against the <strong>trailing semicolon</strong> empty token with <code>filter !isBlank($)</code>:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var raw = "UID=101;PN=ABC;ENV=PROD;"
+---
+(raw splitBy ";")
+  filter (!isBlank($))
+  map ($ splitBy "=")
+  reduce ((pair, acc = {}) -&gt; acc ++ { (trim(pair[0])): trim(pair[1] default "") })
+// Output: { "UID": "101", "PN": "ABC", "ENV": "PROD" }</code></pre><p class="doc-p"><strong>Edge case:</strong> If a value itself can contain <code>=</code> (e.g., Base64 tokens), use <code>substringBefore</code> / <code>substringAfter</code> from <code>dw::core::Strings</code> instead of <code>splitBy "="</code>.</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I split on semicolons, filter out blank trailing tokens, split each pair on equals (or substringBefore/After when values contain &#x27;=&#x27;), and fold them into a JSON object with reduce."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="developer" id="mod-bbb-q12">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q12</span>
+<span class="badge badge-lead">[DEVELOPER / DW LAB]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">DW Lab: Filter by Custom Date Format (dd/MM/yyyy &gt; 1966-12-31) &amp; Replace Company Name Across Records</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Parse non-ISO date strings with explicit <code>{ format: "dd/MM/yyyy" }</code> before comparing against a DataWeave date literal (<code>|1966-12-31|</code>), and use <code>replace ... with ...</code> for clean string updates:</p><pre class="code-block"><code>%dw 2.0
+output application/json
+var rows = [
+  { name: "Sam", dob: "15/08/1965", company: "Epam" },
+  { name: "Mia", dob: "01/04/1992", company: "Epam" }
+]
+---
+rows
+  filter ((r) -&gt; (r.dob as Date { format: "dd/MM/yyyy" }) &gt; |1966-12-31|)
+  map ((r) -&gt; r update {
+    case .company -&gt; $ replace "Epam" with "Accenture"
+  })
+// [{ "name": "Mia", "dob": "01/04/1992", "company": "Accenture" }]</code></pre><p class="doc-p">Never compare raw <code>"dd/MM/yyyy"</code> strings alphabetically — <code>"02/01/2026" &gt; "15/12/1999"</code> evaluates to <code>false</code> as strings!</p>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I always coerce non-ISO strings using as Date { format: &#x27;dd/MM/yyyy&#x27; } before comparing to a date literal so alphabetical sorting bugs never happen, and use the update operator with replace for clean field updates."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="senior / architect" id="mod-bbb-q13">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q13</span>
+<span class="badge badge-architect">[SENIOR / ARCHITECT]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">Scenario: A Batch Job of 1,000,000 Records Fails at Record 800,000 — How Do You Make It Resumable Without Reprocessing Everything?</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Mule Batch tracks record states internally for the running job, <strong>but</strong> if a worker crashes mid-run or a deployment restarts, you need an external checkpoint design:</p><ul><li><strong>Chunked ingestion with watermark:</strong> Feed records into the Batch Job in sorted ID/timestamp chunks (e.g., 50k per run), saving the last committed chunk watermark in <strong>persistent Object Store v2</strong> or a SQL control table.</li><li><strong>Idempotent target writes:</strong> Always upsert by business External ID (or DB <code>UNIQUE</code> key) so re-running the boundary chunk never creates duplicate records.</li><li><strong>Isolate bad records:</strong> Use a second Batch Step with <code>acceptPolicy="ONLY_FAILURES"</code> to route failed rows + error reasons into a DLQ or S3 error CSV instead of halting good records.</li><li><strong>On Complete summary:</strong> Log <code>payload.successfulRecords</code> and <code>payload.failedRecords</code> from <code>BatchJobResult</code> to Splunk/OpenTelemetry and trigger an alert if failures exceed your SLA threshold.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I don&#x27;t trust a single 1M-record run to never restart. I chunk sorted inputs, checkpoint the committed watermark in persistent Object Store v2 or SQL, make writes idempotent by external ID, and isolate bad rows with ONLY_FAILURES to a DLQ or S3."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="architect" id="mod-bbb-q14">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q14</span>
+<span class="badge badge-architect">[ARCHITECT SCENARIO]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">Scenario: How Do You Modernize Legacy FTP, JMS, and MQ Integrations Without a Risky Big-Bang Rewrite?</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Use the incremental <strong>Strangler-Fig + API-led Connectivity</strong> approach rather than turning off working legacy pipelines overnight:</p><ul><li><strong>Phase 1 — Wrap (System APIs):</strong> Put thin Mule 4 System APIs in front of the existing mainframe, DB, or ERP so new consumers stop calling FTP/JMS directly.</li><li><strong>Phase 2 — Decouple (Process APIs):</strong> Move orchestration and validation rules into reusable Process APIs backed by <strong>Anypoint MQ</strong> for reliable event delivery.</li><li><strong>Phase 3 — Shadow &amp; Dual-Run:</strong> Run the new Mule flow in parallel against the legacy batch/MQ flow for 1–2 billing cycles, comparing outputs with reconciliation metrics.</li><li><strong>Phase 4 — Cut Over by Domain:</strong> Migrate one business capability or partner at a time using Experience API routing and feature flags, keeping instant rollback ready until legacy decommissioning completes.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"I avoid big-bang rewrites with an incremental Strangler-Fig API-led rollout: wrap legacy backends in System APIs, extract logic into Process APIs, shadow-run to prove parity, and cut over one domain at a time with instant rollback."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="faq-card" data-role="senior / architect" id="mod-bbb-q15">
+<div class="faq-header">
+<div class="faq-meta-row">
+<span class="q-tag">Q15</span>
+<span class="badge badge-senior">[SENIOR / LEAD]</span>
+<span class="q-read-time">⏱️ 2 min read</span>
+<span style="font-size:0.75rem; color:var(--text-dim); margin-left:auto;">Module BBB</span>
+</div>
+<h3 class="q-title">Scenario: Users Double-Click &#x27;Submit Order&#x27; (or Mobile Retries on Slow 4G) — How Do You Prevent Duplicate Orders?</h3>
+<div class="faq-action-bar">
+<button aria-expanded="false" class="reveal-answer-btn" onclick="toggleAnswerDrawer(this)">
+<span class="reveal-btn-icon">👁️</span>
+<span class="reveal-btn-text">Reveal Verified Answer, Code &amp; 30-Sec Pitch</span>
+</button>
+<span style="font-size:0.75rem; color:var(--text-dim);">💻 DW Lab + Scenarios</span>
+</div>
+</div>
+<div class="answer-drawer">
+<div class="answer-drawer-inner">
+<div class="answer-body-content">
+<div class="answer-badge-tag"><span class="badge badge-success">✓ SENIOR MODEL ANSWER</span></div>
+<p class="doc-p">Separate UI convenience from true backend safety:</p><ul><li><strong>Frontend guard:</strong> Disable the submit button briefly (helps UX, never sufficient alone because network retries bypass the UI).</li><li><strong>Backend Idempotency-Key:</strong> Require clients to generate a UUID <code>Idempotency-Key</code> header once per logical order and reuse it across retries.</li><li><strong>Atomic claim:</strong> Atomically insert the key in <strong>Redis (<code>SET key payload NX EX 86400</code>)</strong>, <strong>DynamoDB (<code>attribute_not_exists</code>)</strong>, or a <strong>SQL <code>UNIQUE</code> constraint</strong> before creating the order (do <em>not</em> use non-atomic OSv2 <code>contains</code> + <code>store</code> for concurrent double-clicks!).</li><li><strong>Replay original response:</strong> If the key already exists, return the stored <code>200/201</code> order response instead of creating a second record.</li></ul>
+<div class="callout callout-verbal interview-pitch-card">
+<div class="callout-header"><span class="callout-icon">🎯</span><strong>Say It Like This (30 Sec AI-Ready Pitch)</strong></div>
+<div class="callout-body">"Disabling the UI button alone never stops network retries. I require a client-generated Idempotency-Key, claim it atomically in Redis SET NX, DynamoDB conditional write, or SQL UNIQUE, and replay the original order response on duplicates."</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
