@@ -1,13 +1,13 @@
-# MuleSoft 525 Interview Q&As — Full AI Reference (55 Pages, Updated Dec 2026)
+# MuleSoft 530 Interview Q&As — Full AI Reference (55 Pages, Updated Dec 2026)
 Canonical Root: https://niranjanpotter.github.io/
 Author: Niranjan Potter (https://www.linkedin.com/in/niranjan-potter-551b49171)
 Companion Production Blog (69 Guides): https://mulesoft.niranjanpotter.dpdns.org/
 Companion Tools & Radar: https://niranjanpotter.dpdns.org/
 
 ---
-## 1. Interactive MuleSoft 525 Interview Workbench
+## 1. Interactive MuleSoft 530 Interview Workbench
 URL: https://niranjanpotter.github.io/
-Quick Summary: 525 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 55 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.
+Quick Summary: 530 scenario-based MuleSoft 4.x / Agentforce / CloudHub 2.0 interview questions across 55 curriculum modules, with DataWeave 2.0 browser playground, Error Handling Simulator, vCore Calculator, and Timed Mock Interviews.
 
 ---
 ## 2. Advanced DataWeave 2.0 Functions & Real-World Transformations — MuleSoft Interview Q&A (2026)
@@ -70,13 +70,13 @@ Summary: DataWeave 2.0 Complete Standard Library Reference
 Key Topics Covered: 📚 DataWeave 2.0 Complete Standard Library Reference (All Modules & Functions) | dw::Core Hidden Gems: unzip, scan, find, replace, match, matches, contains, startsWith, isBlank | dw::Core I/O, Math & Object Helpers: read, write, readUrl, fail, abs, minBy, entriesOf, pow | dw::core::Arrays Complete Guide: join, leftJoin, outerJoin, partition, slice, drop, dropWhile, take, takeWhile | dw::core::Arrays Predicates & Lookups: every, some, indexOf, firstWith, indexWhere | dw::core::Objects Complete Guide: mergeWith, entrySet, keySet, valueSet, everyEntry, someEntry, takeWhile
 
 ---
-## 12. DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 525 Q&A Hub
+## 12. DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | MuleSoft 530 Q&A Hub
 URL: https://niranjanpotter.github.io/topics/dataweave-2-0-hands-on-practice-lab-29-solved-questions.html
 Summary: 29 practical, interview-ready DataWeave 2.0 coding exercises with sample Input payloads, copy-paste DW 2.0 solutions, Expected Outputs, and key functions (...
 Key Topics Covered: 💻 DataWeave 2.0 Hands-On Practice Lab (29 Solved Coding Exercises) | Split an array of integers into Odd and Even buckets | Swap keys and values in an array of single-key objects | Reverse the word order of a sentence | Filter an array of objects by a field value (e.g., Year > 2023) | Keep only even numbers using the built-in isEven helper
 
 ---
-## 13. DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 525 Q&A Hub
+## 13. DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | MuleSoft 530 Q&A Hub
 URL: https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-2-75-solved-challenges.html
 Summary: 75 unique, interview-ready DataWeave 2.0 challenges completing our 104-exercise DataWeave Lab: string/object tricks, recursion, dw::util::Tree, dw::util::V...
 Key Topics Covered: 💻 DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challenges) | Convert an array of 'k:v' strings into an array of objects | Self-lookup manager name inside the same employee array | Group SKU codes by the 4-digit year embedded inside each string | Build 4-character incremental prefix chunks from a string | Filter objects by city and join matching names into a CSV string
@@ -85,7 +85,7 @@ Key Topics Covered: 💻 DataWeave 2.0 Practice Lab — Part 2 (75 Solved Challe
 ## 14. DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios
 URL: https://niranjanpotter.github.io/topics/dataweave-2-0-practice-lab-part-3-scenarios-medium.html
 Summary: DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios
-Key Topics Covered: 🧪 DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (15 Verified Q&As) | DW Lab: Remove Specific Elements from an Array (arr - 2 - 'b') and Keys from an Object (payload - 'code') | DW Lab: Swap or Reorder Words in a String ('Mule Hello' -> 'Hello Mule', 'Mule world Hello' -> 'Hello Mule world') | DW Lab: Find the Most Frequently Occurring Character in a String | DW Lab: Split '192,88.99.0/25' on Multiple Delimiters (Comma, Period, Slash) Using Regex | DW Lab: Get Current Timestamp in IST (now() >> 'IST') and Format a LocalDateTime String
+Key Topics Covered: 🧪 DataWeave 2.0 Practice Lab — Part 3 & Enterprise Scenarios (20 Verified Q&As) | DW Lab: Remove Specific Elements from an Array (arr - 2 - 'b') and Keys from an Object (payload - 'code') | DW Lab: Swap or Reorder Words in a String ('Mule Hello' -> 'Hello Mule', 'Mule world Hello' -> 'Hello Mule world') | DW Lab: Find the Most Frequently Occurring Character in a String | DW Lab: Split '192,88.99.0/25' on Multiple Delimiters (Comma, Period, Slash) Using Regex | DW Lab: Get Current Timestamp in IST (now() >> 'IST') and Format a LocalDateTime String
 
 ---
 ## 15. DataWeave 2.0 Reference & Core Operators — Interview Questions & Scenarios (2026)
